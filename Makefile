@@ -8,6 +8,32 @@ LIB_DIR		:= lib
 GAME_DIR	:= games
 DISPLAY_DIR	:= graphics
 
+SHARED_SRC	:= $(ROOT)/shared/src/
+
+GAME_SRC	:= api/Plugin.cpp render_obj/Objects.cpp\
+ render_obj/Transform.cpp
+GAME_INCLUDES	:= api/ event/ render_obj/
+
+GAME_SRC	:= $(addprefix $(SHARED_SRC), $(GAME_SRC))
+GAME_INCLUDES	:= $(addprefix $(SHARED_SRC), $(GAME_INCLUDES))
+GAME_INCLUDES	:= $(addprefix -I , $(GAME_INCLUDES))
+
+DISPLAY_SRC		:= api/CacheManager.cpp api/Plugin.cpp\
+ render_obj/Objects.cpp render_obj/Transform.cpp
+DISPLAY_INCLUDES	:= api/ event/ render_obj/
+
+DISPLAY_SRC	:= $(addprefix $(SHARED_SRC), $(DISPLAY_SRC))
+DISPLAY_INCLUDES	:= $(addprefix $(SHARED_SRC), $(DISPLAY_INCLUDES))
+DISPLAY_INCLUDES	:= $(addprefix -I , $(DISPLAY_INCLUDES))
+
+CORE_SRC		:= api/Plugin.cpp event/EventManager.cpp\
+ render_obj/Objects.cpp render_obj/Transform.cpp
+CORE_INCLUDES	:= api/ event/ render_obj/
+
+CORE_SRC	:= $(addprefix $(SHARED_SRC), $(CORE_SRC))
+CORE_INCLUDES	:= $(addprefix $(SHARED_SRC), $(CORE_INCLUDES))
+CORE_INCLUDES	:= $(addprefix -I , $(CORE_INCLUDES))
+
 all: core games graphicals
 
 core: arcade
@@ -15,16 +41,19 @@ games: $(GAME_LIST)
 graphicals: $(DISPLAY_LIST)
 
 $(GAME_LIST):
+	SRC="$(GAME_SRC)" INCLUDES="$(GAME_INCLUDES)" \
 	$(MAKE) -C $(GAME_DIR)/$@/ arcade_$@.so
 	$(RM) $(LIB_DIR)/arcade_$@.so
 	ln -s $(ROOT)/$(GAME_DIR)/$@/arcade_$@.so $(LIB_DIR)/arcade_$@.so
 
 arcade:
+	SRC="$(CORE_SRC)" INCLUDES="$(CORE_INCLUDES)" \
 	$(MAKE) -C $(CORE_DIR)/ $@
 	$(RM) $@
 	ln -s $(ROOT)/$(CORE_DIR)/$@ $@
 
 $(DISPLAY_LIST):
+	SRC="$(DISPLAY_SRC)" INCLUDES="$(DISPLAY_INCLUDES)" \
 	$(MAKE) -C $(DISPLAY_DIR)/$@/ arcade_$@.so
 	$(RM) $(LIB_DIR)/arcade_$@.so
 	ln -s $(ROOT)/$(DISPLAY_DIR)/$@/arcade_$@.so $(LIB_DIR)/arcade_$@.so
