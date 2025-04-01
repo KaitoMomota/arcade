@@ -1,11 +1,11 @@
 #ifndef IGAMEMODULE_HPP_
 #define IGAMEMODULE_HPP_
 
-#include "IDisplayModule.hpp"
 #include "IModule.hpp"
 #include "Inputs.hpp"
 #include <vector>
 
+class IDisplayModule;
 class Listener;
 
 class IGameModule : public IModule {
