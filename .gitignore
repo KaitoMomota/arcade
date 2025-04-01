@@ -16,3 +16,4 @@ unit_tests*
 /arcade
 /core/arcade
 lib/*
+*.so

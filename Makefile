@@ -65,12 +65,14 @@ clean:
 fclean:
 	$(MAKE) -C $(CORE_DIR) fclean
 	$(subst *, , $(addprefix $(MAKE)*-C*$(GAME_DIR)/,\
-	$(addsuffix *fclean;, $(GAME_LIST))))
+		$(addsuffix *fclean;, $(GAME_LIST))))
 	$(subst *, , $(addprefix $(MAKE)*-C*$(DISPLAY_DIR)/,\
-	$(addsuffix *fclean;, $(DISPLAY_LIST))))
+		$(addsuffix *fclean;, $(DISPLAY_LIST))))
 	$(RM) arcade
 	$(RM) $(GAME_LIST)
 	$(RM) $(DISPLAY_LIST)
 clear: clean fclean
 
-.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear
+re: clear all
+
+.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear arcade re
