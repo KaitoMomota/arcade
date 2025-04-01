@@ -41,6 +41,7 @@ games: $(GAME_LIST)
 graphicals: $(DISPLAY_LIST)
 
 $(GAME_LIST):
+	@mkdir -p $(ROOT)/$(LIB_DIR)
 	SRC="$(GAME_SRC)" INCLUDES="$(GAME_INCLUDES)" \
 	$(MAKE) -C $(GAME_DIR)/$@/ arcade_$@.so
 	$(RM) $(LIB_DIR)/arcade_$@.so
@@ -53,6 +54,7 @@ arcade:
 	ln -s $(ROOT)/$(CORE_DIR)/$@ $@
 
 $(DISPLAY_LIST):
+	@mkdir -p $(ROOT)/$(LIB_DIR)
 	SRC="$(DISPLAY_SRC)" INCLUDES="$(DISPLAY_INCLUDES)" \
 	$(MAKE) -C $(DISPLAY_DIR)/$@/ arcade_$@.so
 	$(RM) $(LIB_DIR)/arcade_$@.so
@@ -62,12 +64,13 @@ clean:
 	find -name "*.o" -exec $(RM) {} +
 fclean:
 	$(MAKE) -C $(CORE_DIR) fclean
-	$(MAKE) -C $(GAME_DIR) fclean
-	$(MAKE) -C $(DISPLAY_DIR) fclean
+	$(subst *, , $(addprefix $(MAKE)*-C*$(GAME_DIR)/,\
+	$(addsuffix *fclean;, $(GAME_LIST))))
+	$(subst *, , $(addprefix $(MAKE)*-C*$(DISPLAY_DIR)/,\
+	$(addsuffix *fclean;, $(DISPLAY_LIST))))
 	$(RM) arcade
 	$(RM) $(GAME_LIST)
 	$(RM) $(DISPLAY_LIST)
 clear: clean fclean
-
 
 .PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear
