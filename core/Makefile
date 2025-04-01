@@ -13,8 +13,13 @@ CPPFLAGS	:= -I .
 LDFLAGS	:=
 CPPFLAGS	+= $(INCLUDES)
 
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
+
 %.o:	%.cpp
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
+fclean:
+	$(RM) $(NAME)
+
+.PHONY: fclean

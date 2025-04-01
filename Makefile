@@ -58,7 +58,16 @@ $(DISPLAY_LIST):
 	$(RM) $(LIB_DIR)/arcade_$@.so
 	ln -s $(ROOT)/$(DISPLAY_DIR)/$@/arcade_$@.so $(LIB_DIR)/arcade_$@.so
 
-clear:
+clean:
 	find -name "*.o" -exec $(RM) {} +
+fclean:
+	$(MAKE) -C $(CORE_DIR) fclean
+	$(MAKE) -C $(GAME_DIR) fclean
+	$(MAKE) -C $(DISPLAY_DIR) fclean
+	$(RM) arcade
+	$(RM) $(GAME_LIST)
+	$(RM) $(DISPLAY_LIST)
+clear: clean fclean
+
 
 .PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear
