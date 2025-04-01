@@ -57,12 +57,14 @@ Position &Position::operator+=(const Position &other)
 {
     this->_x += other.getX();
     this->_y += other.getY();
+    return *this;
 }
 
 Position &Position::operator-=(const Position &other)
 {
     this->_x -= other.getX();
     this->_y -= other.getY();
+    return *this;
 }
 
 Position Position::operator+(const Position &other)
@@ -99,11 +101,13 @@ double Rotation::getDegrees() const
 Rotation &Rotation::operator+=(double degrees)
 {
     this->_degrees += degrees;
+    return *this;
 }
 
 Rotation &Rotation::operator-=(double degrees)
 {
    this->_degrees -= degrees;
+   return *this;
 }
 
 Rotation Rotation::operator+(double degrees)

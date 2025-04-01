@@ -67,7 +67,7 @@ void Text::setFontPath(const std::string &fontPath)
 
 const std::string &Text::getFontPath() const
 {
-    return this->_fontPath == std::nullopt ? "" : *this->_fontPath;
+    return this->_fontPath == std::nullopt ? this->defaultPath : *this->_fontPath;
 }
 
 Transform &Text::getTransform()
@@ -115,7 +115,7 @@ const Transform &Rectangle::getTransform() const
 
 void Rectangle::setColor(Color::ColorID color)
 {
-    this->_colorID = _colorID;
+    this->_colorID = color;
 }
 
 Color::ColorID Rectangle::getColor() const

@@ -19,14 +19,14 @@ class WindowResizeEvent;
  */
 class Listener {
 public:
-    virtual void onKeyPressed(IGameModule *game, KeyPressedEvent *event) {};
-    virtual void onKeyReleased(IGameModule *game, KeyReleasedEvent *event) {};
-    virtual void onMouseButtonPressed(IGameModule *game, MouseButtonPressedEvent *event) {};
-    virtual void onMouseButtonReleased(IGameModule *game, MouseButtonReleasedEvent *event) {};
-    virtual void onMouseMove(IGameModule *game, MouseMoveEvent *event) {};
-    virtual void onWindowClosed(IGameModule *game, WindowClosedEvent *event) {};
-    virtual void onWindowMove(IGameModule *game, WindowMoveEvent *event) {};
-    virtual void onWindowResize(IGameModule *game, WindowResizeEvent *event) {};
+    virtual void onKeyPressed(IGameModule *, KeyPressedEvent *) {};
+    virtual void onKeyReleased(IGameModule *, KeyReleasedEvent *) {};
+    virtual void onMouseButtonPressed(IGameModule *, MouseButtonPressedEvent *) {};
+    virtual void onMouseButtonReleased(IGameModule *, MouseButtonReleasedEvent *) {};
+    virtual void onMouseMove(IGameModule *, MouseMoveEvent *) {};
+    virtual void onWindowClosed(IGameModule *, WindowClosedEvent *) {};
+    virtual void onWindowMove(IGameModule *, WindowMoveEvent *) {};
+    virtual void onWindowResize(IGameModule *, WindowResizeEvent *) {};
 };
 
 #endif /* !LISTENER_HPP_ */
