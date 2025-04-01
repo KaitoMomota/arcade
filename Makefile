@@ -58,4 +58,7 @@ $(DISPLAY_LIST):
 	$(RM) $(LIB_DIR)/arcade_$@.so
 	ln -s $(ROOT)/$(DISPLAY_DIR)/$@/arcade_$@.so $(LIB_DIR)/arcade_$@.so
 
-.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST)
+clear:
+	find -name "*.o" -exec $(RM) {} +
+
+.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear
