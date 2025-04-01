@@ -12,28 +12,18 @@ class IGameModule : public IModule {
 public:
     IGameModule() = default;
     virtual ~IGameModule() = default;
-    /**
-     * @brief Change or set the display in runtime
-     * @param dsp (@ref IDisplayModule &)
-     * -- The displaymodule to set it to  
-     * @note It should really change nothing for the game itself
-     * It will just change the variable inside the \ref `AGameModule`
-     */
-    virtual void setDisplay(IDisplayModule &dsp) = 0;
+
     /**
      * @brief The main update method
      * @note This method will update a single frame and call the
-     * necessary functions/methods to draw on the display module.  
-     * The core *should* after call @ref IDisplayModule::display
-     * @warning Beware that the display *must* be set before calling
-     * this method.
+     * necessary functions/methods to draw on the display module.
      */
-    virtual void run() = 0;
+    virtual void run(IDisplayModule &dsp) = 0;
     /**
      * @brief The method that stops the game
      * @important plz explain why it is not the destructor
      */
-    virtual void stop() = 0;
+    virtual void stop(IDisplayModule &dsp) = 0;
 
     /**
      * @brief Return the list of listeners
