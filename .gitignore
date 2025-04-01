@@ -1,0 +1,15 @@
+*.o
+.vscode
+*~
+#*#
+vgcore.*
+*.nts
+chipsets
+/compile_commands.json
+/.cache/
+unit_tests*
+/test_1
+/test
+/output.txt
+/log.bin
+/ram
