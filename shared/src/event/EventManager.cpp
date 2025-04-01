@@ -1,0 +1,52 @@
+#include "EventManager.hpp"
+
+void EventManager::pollEvents(IDisplayModule *display)
+{
+    std::queue<IEvent *> e = display->pollEvents();
+
+    while (!e.empty()) {
+        this->_events.push(e.front());
+        e.pop();
+    }
+}
+
+void EventManager::clear()
+{
+    this->_listeners.clear();
+}
+
+void EventManager::registerGameListeners(IGameModule *game)
+{
+    for (Listener *l : game->getGameListeners())
+        this->registerListener(l);
+}
+
+void EventManager::registerListener(Listener *listener)
+{
+    this->_listeners.push_back(listener);
+}
+
+void EventManager::unregisterListener(Listener *listener)
+{
+    for (auto it = this->_listeners.begin(); it != this->_listeners.end(); it++) {
+        if (*it == listener)
+            this->_listeners.erase(it);
+    }
+}
+
+void EventManager::transmitEvents(IGameModule *game)
+{
+    IEvent *e = nullptr;
+
+    while (this->_events.empty()) {
+        e = this->_events.front();
+        for (Listener *l : this->_listeners)
+            this->transmitEvent(game, e, l);
+        this->_events.pop();
+    }
+}
+
+void EventManager::transmitEvent(IGameModule *game, IEvent *event, Listener *l)
+{
+    event->dispatch(game, l);
+}
