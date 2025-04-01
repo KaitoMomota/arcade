@@ -13,3 +13,5 @@ unit_tests*
 /output.txt
 /log.bin
 /ram
+/arcade
+/core/arcade

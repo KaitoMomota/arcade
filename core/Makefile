@@ -1,7 +1,7 @@
 
 NAME	:= arcade
 
-LOCAL_SRC	:=
+LOCAL_SRC	:= main.cpp
 LOCAL_SRC	:= $(addprefix src/, $(LOCAL_SRC))
 
 SRC	+= $(LOCAL_SRC)
@@ -13,8 +13,8 @@ CPPFLAGS	:= -I .
 LDFLAGS	:=
 CPPFLAGS	+= $(INCLUDES)
 
-%.cpp:	%.o
+%.o:	%.cpp
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^

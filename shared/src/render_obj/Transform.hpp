@@ -130,7 +130,7 @@ public:
     /**
      * Default constructor, set degrees to 0
      */
-    Rotation();
+    Rotation() = default;
     
     /**
      * Constructor, set internal degrees value to degrees
