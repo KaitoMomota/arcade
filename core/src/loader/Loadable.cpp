@@ -1,0 +1,24 @@
+#include <dlfcn.h>
+#include "Loadable.hpp"
+
+Loadable::Loadable(const std::filesystem::path &p)
+{
+    this->dl = dlopen(p.c_str(), RTLD_LAZY);
+}
+
+bool Loadable::isOpen() const
+{
+    return this->dl != 0;
+}
+
+void *Loadable::resolve(const std::string &symbol) const
+{
+    return dlsym(this->dl, symbol.c_str());
+}
+
+void Loadable::close()
+{
+    if (this->isOpen())
+        dlclose(this->dl);
+    this->dl = 0;
+}
