@@ -90,7 +90,8 @@ public:
      */
     virtual void setGridSize(std::size_t x, std::size_t y) = 0;
 
-    virtual void setColorPalette(const std::map<Color::ColorID, Color::color_t> &colorPalette) = 0;
+    virtual void setColorPalette(const std::map<Color::ColorID, Color::color_t>
+                                 &colorPalette) = 0;
 };
 
 #endif /* !IDISPLAYMODULE_HPP_ */
