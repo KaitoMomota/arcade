@@ -17,3 +17,5 @@ unit_tests*
 /core/arcade
 lib/*
 *.so
+/latex/
+/html/
