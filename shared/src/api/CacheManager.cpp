@@ -10,7 +10,7 @@ CacheManager<TSprite, TFont>::~CacheManager()
 }
 
 template <typename TSprite, typename TFont>
-TSprite &CacheManager<TSprite, TFont>::cacheSprite(const std::string &assetPath)
+TSprite CacheManager<TSprite, TFont>::cacheSprite(const std::string &assetPath)
 {
     TSprite sprite;
 
@@ -22,7 +22,7 @@ TSprite &CacheManager<TSprite, TFont>::cacheSprite(const std::string &assetPath)
 }
 
 template <typename TSprite, typename TFont>
-TFont &CacheManager<TSprite, TFont>::cacheFont(const std::string &fontPath)
+TFont CacheManager<TSprite, TFont>::cacheFont(const std::string &fontPath)
 {
     TFont font;
 

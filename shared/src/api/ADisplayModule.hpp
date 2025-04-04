@@ -19,7 +19,7 @@ public:
     // I cannot do draw as I would need to template this class
 
     void setGridSize(std::size_t x, std::size_t y);
-    void setColorPalete(const std::map<Color::ColorID, Color::color_t>
+    void setColorPalette(const std::map<Color::ColorID, Color::color_t>
                         &colorPalette);
 protected:
     std::pair<std::size_t, std::size_t> _gridSize;

@@ -18,7 +18,7 @@ public:
      * This method will return the cached sprite, or if there are none,
      * will create a new one and cache it.
      */
-    TSprite &cacheSprite(const std::string &assetPath);
+    TSprite cacheSprite(const std::string &assetPath);
     /**
      * @brief Caches a single font
      * @param fontPath (const @ref std::string &) -- the path without the extension
@@ -28,7 +28,7 @@ public:
      * This method will return the cached font, or if there are none,
      * will create a new one and cache it.
      */
-    TFont &cacheFont(const std::string &fontPath);
+    TFont cacheFont(const std::string &fontPath);
 protected:
     /**
      * @brief This method returns a new sprite with the path given in parameter
@@ -45,12 +45,12 @@ protected:
      * @brief This method is used to delete a sprite
      * @note She will be called by the destructor @ref ~CacheManager
      */
-    virtual void deleteSprite(TSprite &sprite) = 0;
+    virtual void deleteSprite(TSprite sprite) = 0;
     /**
      * @brief This method is used to delete a font
      * @note She will be called by the destructor @ref ~CacheManager
      */
-    virtual void deleteFont(TFont &font) = 0;
+    virtual void deleteFont(TFont font) = 0;
 private:
     std::map<std::string, TSprite> _spriteCache;
     std::map<std::string, TFont> _fontCache;

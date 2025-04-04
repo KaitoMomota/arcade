@@ -1,7 +1,7 @@
 ROOT	:= $(shell 'pwd')
 
 GAME_LIST	:= minesweeper
-DISPLAY_LIST	:= sdl2 ncurses vulkan
+DISPLAY_LIST	:= sdl2 ncurses allegro5
 
 CORE_DIR	:= core
 LIB_DIR		:= lib

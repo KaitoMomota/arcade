@@ -9,9 +9,11 @@ void arcade_select_menu()
 
 void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp)
 {
+    dsp->clear();
     m.pollEvents(dsp);
     m.transmitEvents(game);
     game->run(*dsp);
+    dsp->display();
 }
 
 int main(void)

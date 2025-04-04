@@ -1,4 +1,4 @@
-NAME	:= arcade_vulkan.so
+NAME	:= arcade_allegro5.so
 
 LOCAL_SRC	:=
 LOCAL_SRC	:= $(addprefix src/, $(LOCAL_SRC))
@@ -7,7 +7,7 @@ SRC	+= $(LOCAL_SRC)
 OBJ	:= $(SRC:.cpp=.o)
 
 CC	:= g++
-CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
+CFLAGS	+= -fPIC -std=c++20 -Wall -Wextras -lallegro
 CPPFLAGS	:= -I .
 LDFLAGS	:=
 CPPFLAGS	+= $(INCLUDES)

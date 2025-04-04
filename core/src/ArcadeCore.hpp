@@ -8,6 +8,9 @@
     #include "IGameModule.hpp"
     #include "loader/ArcadeLoader.hpp"
 
+    #define WINDOW_X 1440
+    #define WINDOW_Y 960
+
 class ArcadeCore {
     public:
         ArcadeLoader &getLoader() {
@@ -17,6 +20,7 @@ class ArcadeCore {
         void setGraphics(IDisplayModule *dsp) {
             this->resetGraphics();
             this->currentDisplay = dsp;
+            dsp->init(WINDOW_X, WINDOW_Y);
         }
 
         void setGame(IGameModule *game) {
@@ -25,14 +29,11 @@ class ArcadeCore {
             eventManager.registerGameListeners(game);
         }
 
-        void injectModule(IModule *m) {
-            IDisplayModule *dsp = dynamic_cast<IDisplayModule *>(m);
-            IGameModule *game = dynamic_cast<IGameModule *>(m);
-
-            if(dsp)
-                this->setGraphics(dsp);
-            if (game)
-                this->setGame(game);
+        void inject(IGameModule *g, IDisplayModule *d) {
+            if (g && g != this->currentGame)
+                this->setGame(g);
+            if (d && d != this->currentDisplay)
+                this->setGraphics(d);
         }
 
         void resetGame() {
@@ -46,6 +47,8 @@ class ArcadeCore {
         }
 
         void resetGraphics() {
+            if (this->currentDisplay)
+                this->currentDisplay->destroy();
             this->currentDisplay = nullptr;
         }
 
