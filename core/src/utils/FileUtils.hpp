@@ -13,6 +13,10 @@ class FileUtils {
 
             return ifs && ifs.is_open() && std::filesystem::exists(p) && std::filesystem::is_regular_file(p);
         }
+
+        static bool doesFolderExist(const std::string &path) {
+            return std::filesystem::exists(path) && std::filesystem::is_directory(path);
+        }
 };
 
 #endif /* !FILEUTILS_HPP_ */

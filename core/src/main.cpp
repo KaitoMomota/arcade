@@ -1,11 +1,34 @@
 #include <iostream>
-#include "loader/ArcadeLoader.hpp"
+#include "logger/Logger.hpp"
+#include "ArcadeCore.hpp"
+
+void arcade_select_menu()
+{
+    return;
+}
+
+void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp)
+{
+    m.pollEvents(dsp);
+    m.transmitEvents(game);
+    game->run(*dsp);
+}
 
 int main(void)
 {
-    ArcadeLoader l;
+    ArcadeCore ac;
 
-    l.loadLibrary("lib/arcade_minesweeper.so");
-    std::cout << "Hello, Marvin!" << std::endl;
-    return 1;
+    ac.getLoader().loadFolder(LIBRARY_FOLDER);
+    if (!ac.getLoader().hasMinimum()) {
+        LOG_ERR << "Loader could not load the required minimum libraries "
+        "to start, needed one game library and one display library. Aborting.." << std::endl;
+        return 1;
+    }
+    while (true) {
+        if (!ac.canPlay())
+            arcade_select_menu();
+        else
+            arcade_play(ac.getEventManager(), ac.getGame(), ac.getDisplay());
+    }
+    return 0;
 }

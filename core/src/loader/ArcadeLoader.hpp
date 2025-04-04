@@ -7,15 +7,17 @@
 
 class ArcadeLoader {
     public:
+        bool loadFolder(const std::string &path);
         bool loadLibrary(const std::string &path);
+        bool hasMinimum();
         IModule *getModuleByName(const std::string &name);
-        IModule *getGraphics();
-        IModule *getGames();
+        std::vector<IModule *> getGraphics();
+        std::vector<IModule *> getGames();
         ~ArcadeLoader();
     private:
         IModule *resolveModule(const Loadable *l) const;
-        bool addLibrary(Loadable *l, IModule *);
-        std::vector<Loadable *> loadedLibraries;
+        bool addLibrary(std::unique_ptr<Loadable> &l, IModule *);
+        std::vector<std::unique_ptr<Loadable>> loadedLibraries;
         std::vector<IModule *> loadedModules;
 };
 

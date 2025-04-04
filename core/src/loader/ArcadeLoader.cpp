@@ -6,6 +6,19 @@
 #include "../utils/FileUtils.hpp"
 #include "ArcadeLoader.hpp"
 
+bool ArcadeLoader::loadFolder(const std::string &path)
+{
+    bool result = true;
+
+    if (!FileUtils::doesFolderExist(path)) {
+        LOG << path << " does not exist, could not load any library." << std::endl;
+        return false;
+    }
+    for (const auto &entry : std::filesystem::directory_iterator(path))
+        result = this->loadLibrary(entry.path()) && result;
+    return result;
+}
+
 bool ArcadeLoader::loadLibrary(const std::string &path)
 {
     std::unique_ptr<Loadable> l = nullptr;
@@ -25,13 +38,55 @@ bool ArcadeLoader::loadLibrary(const std::string &path)
         LOG_ERR << "Could not load " << path << ": Unknown library." << std::endl;
         return false;
     }
-    return this->addLibrary(l.get(), mod);
+    return this->addLibrary(l, mod);
+}
+
+bool ArcadeLoader::hasMinimum()
+{
+    return this->getGraphics().size() > 0 && this->getGames().size() > 0;
+}
+
+IModule *ArcadeLoader::getModuleByName(const std::string &name)
+{
+    for (IModule *m : this->loadedModules) {
+        if (m->getPlugin().getName() == name)
+            return m;
+    }
+    return nullptr;
+}
+
+std::vector<IModule *> ArcadeLoader::getGraphics()
+{
+    std::vector<IModule *> g;
+
+    for (IModule *m : this->loadedModules) {
+        IDisplayModule *dsp = dynamic_cast<IDisplayModule *>(m);
+        if(dsp)
+            g.push_back(dsp);
+    }
+    return g;
+}
+
+std::vector<IModule *> ArcadeLoader::getGames()
+{
+    std::vector<IModule *> g;
+
+    for (IModule *m : this->loadedModules) {
+        IGameModule *game = dynamic_cast<IGameModule *>(m);
+        if(game)
+            g.push_back(game);
+    }
+    return g;
 }
 
 ArcadeLoader::~ArcadeLoader()
 {
     for (IModule *m : this->loadedModules)
         delete m;
+    for (std::unique_ptr<Loadable> &l : this->loadedLibraries) {
+        l->close();
+        l.reset();
+    }
 }
 
 IModule *ArcadeLoader::resolveModule(const Loadable *l) const
@@ -45,9 +100,9 @@ IModule *ArcadeLoader::resolveModule(const Loadable *l) const
     return nullptr;
 }
 
-bool ArcadeLoader::addLibrary(Loadable *l, IModule *m)
+bool ArcadeLoader::addLibrary(std::unique_ptr<Loadable> &l, IModule *m)
 {
-    this->loadedLibraries.push_back(l);
+    this->loadedLibraries.push_back(std::move(l));
     this->loadedModules.push_back(m);
     LOG << "Loaded library \"" << m->getPlugin().getName() << "\" by " << m->getPlugin().getAuthor() << "!" << std::endl;
     return true;
