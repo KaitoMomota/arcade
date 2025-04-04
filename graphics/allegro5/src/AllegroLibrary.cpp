@@ -1,12 +1,20 @@
+#include "Color.hpp"
 #include "AllegroLibrary.hpp"
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_font.h>
-#include "Color.hpp"
 #include <allegro5/allegro_ttf.h>
+#include <allegro5/allegro_primitives.h>
 
 AllegroLibrary::AllegroLibrary() : pl(Plugin("Allegro", "5", "KaitoMomota", ""))
 {
     return;
+}
+
+void AllegroLibrary::toggleEvents()
+{
+    al_register_event_source(this->eventQueue, al_get_mouse_event_source());
+    al_register_event_source(this->eventQueue, al_get_keyboard_event_source());
+    al_register_event_source(this->eventQueue, al_get_display_event_source(this->dsp));
 }
 
 const Plugin &AllegroLibrary::getPlugin() const
@@ -18,11 +26,16 @@ void AllegroLibrary::init(int x, int y)
 {
     al_init();
     this->dsp = al_create_display(x, y);
+    this->eventQueue = al_create_event_queue();
     this->width = x;
     this->height = y;
     al_set_window_title(this->dsp, "Allegro5");
     al_init_font_addon();
     al_init_ttf_addon();
+    al_init_primitives_addon();
+    al_install_mouse();
+    al_install_keyboard();
+    this->toggleEvents();
 }
 
 void AllegroLibrary::clear()
@@ -30,11 +43,10 @@ void AllegroLibrary::clear()
     al_clear_to_color(al_map_rgb(0,0,0));
 }
 
-
 void AllegroLibrary::draw(const Sprite &sprite)
 {
-    ALLEGRO_BITMAP *img = this->cache.cacheSprite(sprite.getAssetPath());
-    Position p = sprite.getTransform().getPosition();
+    ALLEGRO_BITMAP *img = this->cache.cacheSprite(sprite);
+    const Position &p = sprite.getTransform().getPosition();
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;
 
@@ -43,13 +55,27 @@ void AllegroLibrary::draw(const Sprite &sprite)
 
 void AllegroLibrary::draw(const Text &text)
 {
-    ALLEGRO_FONT *font = this->cache.cacheFont(text.getFontPath());
+    ALLEGRO_FONT *font = this->cache.cacheFont(text);
     Color::color_t &m = this->_colorPaletteMap[text.getColor()];
-    Position p = text.getTransform().getPosition();
+    const Position &p = text.getTransform().getPosition();
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;
 
     al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, 0, text.getText().c_str());
+}
+
+void AllegroLibrary::draw(const Rectangle &rectangle)
+{
+    const Position &p = rectangle.getTransform().getPosition();
+    const Size &s = rectangle.getTransform().getSize();
+    Color::color_t &m = this->_colorPaletteMap[rectangle.getColor()];
+    double xPosition = (p.getX() * this->width) / this->_gridSize.first;
+    double yPosition = (p.getY() * this->height) / this->_gridSize.second;
+    double width = (s.getX() * this->width) / this->_gridSize.first;
+    double height = (s.getY() * this->height) / this->_gridSize.second;
+
+    al_draw_filled_rectangle(xPosition, yPosition, xPosition + width,
+        yPosition + height, al_map_rgb(m.r, m.g, m.b));
 }
 
 void AllegroLibrary::display()
@@ -62,14 +88,54 @@ void AllegroLibrary::destroy()
     al_destroy_display(dsp);
 }
 
-// Events
+// Events (Rewrite maybe one day [?])
 std::queue<IEvent *> AllegroLibrary::pollEvents()
 {
-    return std::queue<IEvent *>();
+    std::queue<IEvent *> toReturn;
+    ALLEGRO_EVENT e;
+
+    while (al_get_next_event(this->eventQueue, &e)) {
+        switch (e.type) {
+            case ALLEGRO_EVENT_MOUSE_BUTTON_DOWN:
+                toReturn.push(new MouseButtonPressedEvent(e.mouse.button == 1 ?
+                    ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
+                    e.mouse.x, e.mouse.y));
+                break;
+            case ALLEGRO_EVENT_MOUSE_BUTTON_UP:
+                toReturn.push(new MouseButtonReleasedEvent(e.mouse.button == 1 ?
+                    ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
+                    e.mouse.x, e.mouse.y));
+                break;
+            case ALLEGRO_EVENT_KEY_UP:
+                toReturn.push(new KeyPressedEvent(this->getArcadeKeyByKeyCode
+                    (e.keyboard.keycode)));
+                break;
+            case ALLEGRO_EVENT_KEY_DOWN:
+                toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
+                    (e.keyboard.keycode)));
+                break;
+            case ALLEGRO_EVENT_MOUSE_AXES:
+                toReturn.push(new MouseMoveEvent(Position(e.mouse.x, e.mouse.y)));
+                break;
+            case ALLEGRO_EVENT_DISPLAY_CLOSE:
+                toReturn.push(new WindowClosedEvent());
+                break;
+            case ALLEGRO_EVENT_DISPLAY_RESIZE:
+                toReturn.push(new WindowResizeEvent(Size(e.display.width, e.display.height)));
+                break;
+        }
+    }
+    return toReturn;
 }
 
 // Keys
 ArcadeKey AllegroLibrary::getArcadeKeyByKeyCode(int keyCode)
 {
-    return ArcadeKey();
+    return this->keyMap.contains(keyCode) ? this->keyMap.at(keyCode) :
+        ArcadeKey::UNKNOWN;
+}
+
+extern "C" IDisplayModule *getGraphics()
+{
+    return new AllegroLibrary();
 }

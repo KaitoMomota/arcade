@@ -3,6 +3,7 @@
 
 #include <map>
 #include <string>
+#include "../render_obj/Objects.hpp"
 
 template<typename TSprite, typename TFont>
 class CacheManager {
@@ -11,35 +12,35 @@ public:
     ~CacheManager();
     /**
      * @brief Caches a single sprite
-     * @param assetPath (const @ref std::string &) -- the path without the extension
+     * @param sp (const @ref Sprite) -- the sprite
      * @return @ref TSprite & -- The sprite (as a template) either new or cached
      * @note Implementation : call @ref createSprite to create a sprite and
      * put it in the map.  
      * This method will return the cached sprite, or if there are none,
      * will create a new one and cache it.
      */
-    TSprite cacheSprite(const std::string &assetPath);
+    TSprite cacheSprite(const Sprite &sp);
     /**
      * @brief Caches a single font
-     * @param fontPath (const @ref std::string &) -- the path without the extension
+     * @param f (const @ref Text) -- the text that has the font
      * @return @ref TFont & -- The font (as a template) either new or cached
      * @note Implementation : call @ref createFont to create a font and
      * put it in the map.  
      * This method will return the cached font, or if there are none,
      * will create a new one and cache it.
      */
-    TFont cacheFont(const std::string &fontPath);
+    TFont cacheFont(const Text &f);
 protected:
     /**
      * @brief This method returns a new sprite with the path given in parameter
      * @important This method must be overriten by inheritance
      */
-    virtual TSprite createSprite(const std::string &assetPath) = 0;
+    virtual TSprite createSprite(const Sprite &sp) = 0;
     /**
      * @brief This method returns a new font with the path given in parameter
      * @important This method must be overriten by inheritance
      */
-    virtual TFont createFont(const std::string &fontPath) = 0;
+    virtual TFont createFont(const Text &f) = 0;
 
     /**
      * @brief This method is used to delete a sprite

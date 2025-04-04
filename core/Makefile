@@ -11,11 +11,11 @@ OBJ	:= $(SRC:.cpp=.o)
 CC	:= g++
 CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
 CPPFLAGS	:= -I .
-LDFLAGS	:=
+LDFLAGS	:= -lallegro_image -lallegro_main -lallegro_ttf -lallegro_font -lallegro_audio -lallegro -lallegro_primitives
 CPPFLAGS	+= $(INCLUDES)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 %.o:	%.cpp
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<

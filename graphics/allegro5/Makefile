@@ -1,15 +1,17 @@
 NAME	:= arcade_allegro5.so
+LOCAL_SRC_FILE := src.mk
 
-LOCAL_SRC	:=
+-include	$(LOCAL_SRC_FILE)
+
 LOCAL_SRC	:= $(addprefix src/, $(LOCAL_SRC))
 
 SRC	+= $(LOCAL_SRC)
 OBJ	:= $(SRC:.cpp=.o)
 
 CC	:= g++
-CFLAGS	+= -fPIC -std=c++20 -Wall -Wextras -lallegro
+CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
 CPPFLAGS	:= -I .
-LDFLAGS	:=
+LDFLAGS	:= -lallegro_image -lallegro_main -lallegro_ttf -lallegro_font -lallegro_audio -lallegro -lallegro_primitives
 CPPFLAGS	+= $(INCLUDES)
 
 $(NAME): $(OBJ)

@@ -1,22 +1,13 @@
 #include "AllegroCache.hpp"
 
-AllegroCache::AllegroCache()
+ALLEGRO_BITMAP *AllegroCache::createSprite(const Sprite &sp)
 {
-    
+    return al_load_bitmap(sp.getAssetPath().c_str());
 }
 
-AllegroCache::~AllegroCache()
+ALLEGRO_FONT *AllegroCache::createFont(const Text &f)
 {
-}
-
-ALLEGRO_BITMAP *AllegroCache::createSprite(const std::string &assetPath)
-{
-    return al_load_bitmap(assetPath.c_str());
-}
-
-ALLEGRO_FONT *AllegroCache::createFont(const std::string &fontPath)
-{
-    return al_load_bitmap_font(fontPath.c_str());
+    return al_load_font(f.getFontPath().c_str(), f.getTransform().getSize().getY(), 0);
 }
 
 void AllegroCache::deleteSprite(ALLEGRO_BITMAP *sprite)

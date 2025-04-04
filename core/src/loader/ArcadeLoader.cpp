@@ -30,7 +30,7 @@ bool ArcadeLoader::loadLibrary(const std::string &path)
     }
     l = std::make_unique<Loadable>(std::filesystem::path(path));
     if (!l->isOpen()) {
-        LOG_ERR << "Could not load " << path << ": Not a shared library." << std::endl;
+        LOG_ERR << "Could not load " << path << ": " << l->getError() << std::endl;
         return false;
     }
     mod = this->resolveModule(l.get());

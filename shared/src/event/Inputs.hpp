@@ -63,6 +63,7 @@ enum ArcadeKey {
     J,
     K,
     L,
+    M,
     N,
     O,
     P,

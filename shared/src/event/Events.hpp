@@ -19,7 +19,7 @@ public:
     virtual void dispatch(IGameModule *game, Listener *listener) = 0;
 };
 
-class KeyPressedEvent : IEvent {
+class KeyPressedEvent : public IEvent {
 public:
     KeyPressedEvent(ArcadeKey key) : _key(key) {};
     ArcadeKey getKey() const { return this->_key; }
@@ -31,6 +31,7 @@ private:
 };
 
 class KeyReleasedEvent : public KeyPressedEvent {
+public:
     KeyReleasedEvent(ArcadeKey key) : KeyPressedEvent(key) {};
     virtual void dispatch(IGameModule *game, Listener *listener) {
         listener->onKeyReleased(game, this);
@@ -39,18 +40,20 @@ class KeyReleasedEvent : public KeyPressedEvent {
 
 class MouseButtonPressedEvent : public IEvent {
 public:
-    MouseButtonPressedEvent(ArcadeMouseButton btn) : _btn(btn) {};
+    MouseButtonPressedEvent(ArcadeMouseButton btn, double x, double y) : _btn(btn), _pos(x, y) {};
     ArcadeMouseButton getButton() const { return this->_btn; }
+    const Position &getPosition() const { return this->_pos; }
     virtual void dispatch(IGameModule *game, Listener *listener) {
         listener->onMouseButtonPressed(game, this);
     }
 private:
     ArcadeMouseButton _btn;
+    Position _pos;
 };
 
 class MouseButtonReleasedEvent : public MouseButtonPressedEvent {
 public:
-    MouseButtonReleasedEvent(ArcadeMouseButton btn) : MouseButtonPressedEvent(btn) {};
+    MouseButtonReleasedEvent(ArcadeMouseButton btn, double x, double y) : MouseButtonPressedEvent(btn, x, y) {};
     virtual void dispatch(IGameModule *game, Listener *listener) {
         listener->onMouseButtonReleased(game, this);
     }

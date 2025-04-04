@@ -3,7 +3,7 @@
 
 Loadable::Loadable(const std::filesystem::path &p)
 {
-    this->dl = dlopen(p.c_str(), RTLD_LAZY);
+    this->dl = dlopen(p.c_str(), RTLD_LAZY | RTLD_GLOBAL);
 }
 
 bool Loadable::isOpen() const
@@ -14,6 +14,11 @@ bool Loadable::isOpen() const
 void *Loadable::resolve(const std::string &symbol) const
 {
     return dlsym(this->dl, symbol.c_str());
+}
+
+const char *Loadable::getError() const
+{
+    return dlerror();
 }
 
 void Loadable::close()

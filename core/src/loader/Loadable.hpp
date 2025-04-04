@@ -5,10 +5,10 @@
 
 class Loadable {
     public:
-        Loadable() = default;
         Loadable(const std::filesystem::path &p);
         bool isOpen() const;
         void *resolve(const std::string &symbol) const;
+        const char *getError() const;
         void close();
     private:
         void *dl = 0;

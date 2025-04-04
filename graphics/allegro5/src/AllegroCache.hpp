@@ -7,8 +7,8 @@
 
 class AllegroCache : public CacheManager<ALLEGRO_BITMAP *, ALLEGRO_FONT *> {
     protected:
-        ALLEGRO_BITMAP *createSprite(const std::string &assetPath);
-        ALLEGRO_FONT *createFont(const std::string &fontPath);
+        ALLEGRO_BITMAP *createSprite(const Sprite &sp);
+        ALLEGRO_FONT *createFont(const Text &f);
         void deleteSprite(ALLEGRO_BITMAP *sprite);
         void deleteFont(ALLEGRO_FONT *font);
 };
