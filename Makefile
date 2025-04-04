@@ -75,4 +75,10 @@ clear: clean fclean
 
 re: clear all
 
-.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear arcade re
+valgrind: clear
+	CFLAGS="-g3" $(MAKE) all
+
+libasan: clear
+	CFLAGS="-g3 -fsanitize=address" $(MAKE) all
+
+.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear arcade re valgrind
