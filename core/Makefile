@@ -9,7 +9,7 @@ SRC	+= $(LOCAL_SRC)
 OBJ	:= $(SRC:.cpp=.o)
 
 CC	:= g++
-CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra -g3
+CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
 CPPFLAGS	:= -I .
 LDFLAGS	:=
 CPPFLAGS	+= $(INCLUDES)
