@@ -3,9 +3,9 @@
 
 int main(void)
 {
-    ArcadeLoader *l;
+    ArcadeLoader l;
 
-    l->loadLibrary("lib/arcade_minesweeper.so");
+    l.loadLibrary("lib/arcade_minesweeper.so");
     std::cout << "Hello, Marvin!" << std::endl;
     return 1;
 }

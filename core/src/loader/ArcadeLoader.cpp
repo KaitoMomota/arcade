@@ -30,8 +30,6 @@ bool ArcadeLoader::loadLibrary(const std::string &path)
 
 ArcadeLoader::~ArcadeLoader()
 {
-    for (Loadable *l : this->loadedLibraries)
-        l->close();
     for (IModule *m : this->loadedModules)
         delete m;
 }
@@ -49,8 +47,8 @@ IModule *ArcadeLoader::resolveModule(const Loadable *l) const
 
 bool ArcadeLoader::addLibrary(Loadable *l, IModule *m)
 {
-    // this->loadedLibraries.push_back(l);
-    //this->loadedModules.push_back(m);
+    this->loadedLibraries.push_back(l);
+    this->loadedModules.push_back(m);
     LOG << "Loaded library \"" << m->getPlugin().getName() << "\" by " << m->getPlugin().getAuthor() << "!" << std::endl;
     return true;
 }
