@@ -19,3 +19,5 @@ lib/*
 *.so
 /latex/
 /html/
+/test.cpp
+/a.out

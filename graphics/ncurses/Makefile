@@ -1,6 +1,6 @@
 NAME	:= arcade_ncurses.so
 
-LOCAL_SRC	:=
+LOCAL_SRC	:= NCursesDisplayModule.cpp
 LOCAL_SRC	:= $(addprefix src/, $(LOCAL_SRC))
 
 SRC	+= $(LOCAL_SRC)
@@ -9,7 +9,7 @@ OBJ	:= $(SRC:.cpp=.o)
 CC	:= g++
 CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
 CPPFLAGS	:= -I .
-LDFLAGS	:=
+LDFLAGS	:= -lncurses
 CPPFLAGS	+= $(INCLUDES)
 
 $(NAME): $(OBJ)

@@ -9,7 +9,7 @@ void ADisplayModule::setGridSize(std::size_t x, std::size_t y)
 }
 
 void ADisplayModule::setColorPalette(const std::map<Color::ColorID,
-                                    Color::color_t> &colorPalette)
+                                     Color::color_t> &colorPalette)
 {
     this->_colorPaletteMap = colorPalette;
 }

@@ -20,7 +20,7 @@ public:
 
     void setGridSize(std::size_t x, std::size_t y);
     void setColorPalette(const std::map<Color::ColorID, Color::color_t>
-                        &colorPalette);
+                         &colorPalette);
 protected:
     std::pair<std::size_t, std::size_t> _gridSize;
     std::map<Color::ColorID, Color::color_t> _colorPaletteMap;
