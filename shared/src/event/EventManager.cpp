@@ -38,7 +38,7 @@ void EventManager::transmitEvents(IGameModule *game)
 {
     IEvent *e = nullptr;
 
-    while (this->_events.empty()) {
+    while (!this->_events.empty()) {
         e = this->_events.front();
         for (Listener *l : this->_listeners)
             this->transmitEvent(game, e, l);
