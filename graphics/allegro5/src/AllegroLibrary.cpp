@@ -47,12 +47,12 @@ void AllegroLibrary::clear()
 void AllegroLibrary::draw(const Sprite &sprite)
 {
     ALLEGRO_BITMAP *img = cache.cacheSprite(sprite);
-    if (!img)
-        return;
     const Position &p = sprite.getTransform().getPosition();
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;
 
+    if (!img)
+        return;
     al_draw_bitmap(img, xPosition, yPosition, 0);
 }
 
@@ -64,6 +64,8 @@ void AllegroLibrary::draw(const Text &text)
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;
 
+    if (!font)
+        return;
     al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, ALLEGRO_ALIGN_CENTRE, text.getText().c_str());
 }
 

@@ -3,7 +3,7 @@
 
 ALLEGRO_BITMAP *AllegroCache::createSprite(const Sprite &sp)
 {
-    return al_load_bitmap(sp.getAssetPath().c_str());
+    return al_load_bitmap((sp.getAssetPath() + ".png").c_str());
 }
 
 ALLEGRO_FONT *AllegroCache::createFont(const Text &f)
