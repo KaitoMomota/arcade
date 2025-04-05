@@ -19,7 +19,16 @@ public:
      * This method will return the cached sprite, or if there are none,
      * will create a new one and cache it.
      */
-    TSprite cacheSprite(const Sprite &sp);
+    TSprite cacheSprite(const Sprite &sp) {
+        TSprite sprite;
+        std::string assetPath = sp.getAssetPath();
+    
+        if (this->_spriteCache.contains(assetPath))
+            return this->_spriteCache[assetPath];
+        sprite = this->createSprite(sp);
+        this->_spriteCache[assetPath] = sprite;
+        return sprite;
+    }
     /**
      * @brief Caches a single font
      * @param f (const @ref Text) -- the text that has the font
@@ -29,8 +38,16 @@ public:
      * This method will return the cached font, or if there are none,
      * will create a new one and cache it.
      */
-    TFont cacheFont(const Text &f);
-protected:
+    TFont cacheFont(const Text &f) {
+        TFont font;
+        std::string fontPath = f.getFontPath();
+    
+        if (this->_fontCache.contains(fontPath))
+            return this->_fontCache[fontPath];
+        font = this->createFont(f);
+        this->_fontCache[fontPath] = font;
+        return font;
+    }
     /**
      * @brief This method returns a new sprite with the path given in parameter
      * @important This method must be overriten by inheritance

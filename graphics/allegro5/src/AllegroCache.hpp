@@ -1,12 +1,13 @@
 #ifndef ALLEGROCACHE_HPP_
     #define ALLEGROCACHE_HPP_
 
-    #include <allegro5/allegro_image.h>
+    #include <allegro5/allegro.h>
     #include <allegro5/allegro_font.h>
+    #include <allegro5/allegro_image.h>
     #include "CacheManager.hpp"
 
 class AllegroCache : public CacheManager<ALLEGRO_BITMAP *, ALLEGRO_FONT *> {
-    protected:
+    public:
         ALLEGRO_BITMAP *createSprite(const Sprite &sp);
         ALLEGRO_FONT *createFont(const Text &f);
         void deleteSprite(ALLEGRO_BITMAP *sprite);

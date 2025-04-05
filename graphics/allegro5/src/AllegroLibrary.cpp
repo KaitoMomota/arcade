@@ -2,7 +2,6 @@
 #include "AllegroLibrary.hpp"
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_font.h>
-#include <allegro5/allegro_ttf.h>
 #include <allegro5/allegro_primitives.h>
 
 AllegroLibrary::AllegroLibrary() : pl(Plugin("Allegro", "5", "KaitoMomota", ""))
@@ -31,7 +30,7 @@ void AllegroLibrary::init(int x, int y)
     this->height = y;
     al_set_window_title(this->dsp, "Allegro5");
     al_init_font_addon();
-    al_init_ttf_addon();
+    al_init_image_addon();
     al_init_primitives_addon();
     al_install_mouse();
     al_install_keyboard();
@@ -45,7 +44,9 @@ void AllegroLibrary::clear()
 
 void AllegroLibrary::draw(const Sprite &sprite)
 {
-    ALLEGRO_BITMAP *img = this->cache.cacheSprite(sprite);
+    ALLEGRO_BITMAP *img = cache.cacheSprite(sprite);
+    if (!img)
+        return;
     const Position &p = sprite.getTransform().getPosition();
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;

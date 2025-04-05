@@ -76,7 +76,7 @@ private:
 
 class WindowClosedEvent : public IEvent {
 public:
-    WindowClosedEvent();
+    WindowClosedEvent() {};
     virtual void dispatch(IGameModule *game, Listener *listener) {
         listener->onWindowClosed(game, this);
     }

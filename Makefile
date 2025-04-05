@@ -18,7 +18,7 @@ GAME_SRC	:= $(addprefix $(SHARED_SRC), $(GAME_SRC))
 GAME_INCLUDES	:= $(addprefix $(SHARED_SRC), $(GAME_INCLUDES))
 GAME_INCLUDES	:= $(addprefix -I , $(GAME_INCLUDES))
 
-DISPLAY_SRC		:= api/CacheManager.cpp api/Plugin.cpp\
+DISPLAY_SRC		:= api/Plugin.cpp\
  render_obj/Objects.cpp render_obj/Transform.cpp api/ADisplayModule.cpp
 DISPLAY_INCLUDES	:= api/ event/ render_obj/
 
