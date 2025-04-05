@@ -159,6 +159,11 @@ Size &Transform::getSize()
     return this->_size;
 }
 
+const Size &Transform::getSize() const
+{
+    return this->_size;
+}
+
 Rotation &Transform::getRotation()
 {
     return this->_rotation;
