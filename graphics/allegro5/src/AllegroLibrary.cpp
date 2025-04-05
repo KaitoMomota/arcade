@@ -2,6 +2,7 @@
 #include "AllegroLibrary.hpp"
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_font.h>
+#include <allegro5/allegro_ttf.h>
 #include <allegro5/allegro_primitives.h>
 
 AllegroLibrary::AllegroLibrary() : pl(Plugin("Allegro", "5", "KaitoMomota", ""))
@@ -32,6 +33,7 @@ void AllegroLibrary::init(int x, int y)
     al_init_font_addon();
     al_init_image_addon();
     al_init_primitives_addon();
+    al_init_ttf_addon();
     al_install_mouse();
     al_install_keyboard();
     this->toggleEvents();
@@ -62,7 +64,7 @@ void AllegroLibrary::draw(const Text &text)
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;
 
-    al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, 0, text.getText().c_str());
+    al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, ALLEGRO_ALIGN_CENTRE, text.getText().c_str());
 }
 
 void AllegroLibrary::draw(const Rectangle &rectangle)
