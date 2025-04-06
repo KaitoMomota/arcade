@@ -4,9 +4,12 @@
 #include "ADisplayModule.hpp"
 #include "Events.hpp"
 #include "Inputs.hpp"
+#include "KeyEventManager.hpp"
 #include "NCursesCache.hpp"
 #include "Objects.hpp"
 #include <cstddef>
+#include <iterator>
+#include <sys/types.h>
 
 std::size_t const NCURSES_COLOR_OFFSET = 16;
 std::size_t const NCURSES_COLOR_OFFSET_BACKGROUND = 16;
@@ -16,6 +19,8 @@ std::size_t const NCURSES_COLOR_OFFSET_BACKGROUND = 16;
 class NCursesDisplayModule : public ADisplayModule
 {
 public:
+    NCursesDisplayModule() : _keyEventManager(_currentEvents) {}
+
     // x and y will be ignored for the ncurses part.
     void init(int x, int y);
 
@@ -29,18 +34,23 @@ public:
 
     void destroy();
 
-    std::queue<IEvent *> pollEvents() { return {}; }
+    std::queue<IEvent *> pollEvents();
 
-    ArcadeKey getArcadeKeyByKeyCode(int) { return {}; }
+    ArcadeKey getArcadeKeyByKeyCode(int);
 
     const Plugin &getPlugin() const { return this->_plugin; }
 protected:
+    void manageEvents();
+    void manageSingleEvent(int c);
+    void manageSingleMouseEvent();
     void loadColorPalette(void);
 private:
     Plugin _plugin = Plugin("ncurses", "0.0.1", "Mani Gillier", "");
     NCursesCacheManager _cacheManager = {};
     std::size_t x_off = 0;
     std::size_t y_off = 0;
+    std::queue<IEvent *> _currentEvents;
+    KeyEventManager _keyEventManager;
 };
 
 #endif /* NCURSES_DISPLAY_MODULE_HPP_ */

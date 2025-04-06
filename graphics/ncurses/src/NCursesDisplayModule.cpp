@@ -2,11 +2,16 @@
 #include <cstdint>
 #include <fstream>
 #include <ios>
+#include <iostream>
 #include <ncurses.h>
 #include <ostream>
+#include <sys/select.h>
+#include <unistd.h>
 
 #include "NCursesDisplayModule.hpp"
 #include "Color.hpp"
+#include "Events.hpp"
+#include "Inputs.hpp"
 #include "Objects.hpp"
 #include "Transform.hpp"
 
@@ -26,6 +31,10 @@ void NCursesDisplayModule::init(int x, int y)
     (void) curs_set(0);
     // Starts the color
     (void) start_color();
+    // getch is non-blocking
+    (void) nodelay(stdscr, true);
+    mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, NULL);
+    mouseinterval(0);
 }
 
 void NCursesDisplayModule::destroy()
@@ -65,6 +74,16 @@ void NCursesDisplayModule::display()
     }
     attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
     refresh();
+}
+
+std::queue<IEvent *> NCursesDisplayModule::pollEvents()
+{
+    this->manageEvents();
+    std::queue<IEvent *> return_value = _currentEvents;
+
+    while (!_currentEvents.empty())
+        _currentEvents.pop();
+    return return_value;
 }
 
 void NCursesDisplayModule::draw(const Text &text)
@@ -130,6 +149,178 @@ void NCursesDisplayModule::loadColorPalette(void)
                    , NCURSES_COLOR_CONVERT(color.second.g)
                    , NCURSES_COLOR_CONVERT(color.second.b));
     }
+}
+
+void NCursesDisplayModule::manageEvents()
+{
+    int c = getch();
+
+    while (c != ERR) {
+        this->manageSingleEvent(c);
+        c = getch();
+    }
+    _keyEventManager.updateKeys();
+}
+
+static const std::map<int, ArcadeKey> _keyEvents = {
+    {KEY_ENTER, RETURN},
+    {KEY_BACKSPACE, BACKSPACE},
+    {KEY_BTAB, TAB},
+    {' ', SPACE},
+    {'!', EXCLAIM},
+    {'"', QUOTEDBL},
+    {'#', HASH},
+    {'%', PERCENT},
+    {'$', DOLLAR},
+    {'&', AMPERSAND},
+    {'\'', QUOTE},
+    {'(', LEFTPAREN},
+    {')', RIGHTPAREN},
+    {'*', ASTERISK},
+    {'+', PLUS},
+    {',', COMMA},
+    {'-', MINUS},
+    {'.', PERIOD},
+    {'/', SLASH},
+    {'0', ZERO},
+    {'1', ONE},
+    {'2', TWO},
+    {'3', THREE},
+    {'4', FOUR},
+    {'5', FIVE},
+    {'6', SIX},
+    {'7', SEVEN},
+    {'8', EIGHT},
+    {'9', NINE},
+    {':', COLON},
+    {';', SEMICOLON},
+    {'<', LESS},
+    {'=', EQUALS},
+    {'>', GREATER},
+    {'?', QUESTION},
+    {'@', AT},
+    {'[', LEFTBRACKET},
+    {'\\', BACKSLASH},
+    {']', RIGHTBRACKET},
+    {'^', CARET},
+    {'_', UNDERSCORE},
+    {'`', BACKQUOTE},
+    {'A', A},
+    {'B', B},
+    {'C', C},
+    {'D', D},
+    {'E', E},
+    {'F', F},
+    {'G', G},
+    {'H', H},
+    {'I', I},
+    {'J', J},
+    {'K', K},
+    {'L', L},
+    {'M', M},
+    {'N', N},
+    {'O', O},
+    {'P', P},
+    {'Q', Q},
+    {'R', R},
+    {'S', S},
+    {'T', T},
+    {'U', U},
+    {'V', V},
+    {'W', W},
+    {'X', X},
+    {'Y', Y},
+    {'Z', Z},
+    {'a', A},
+    {'b', B},
+    {'c', C},
+    {'d', D},
+    {'e', E},
+    {'f', F},
+    {'g', G},
+    {'h', H},
+    {'i', I},
+    {'j', J},
+    {'k', K},
+    {'l', L},
+    {'m', M},
+    {'n', N},
+    {'o', O},
+    {'p', P},
+    {'q', Q},
+    {'r', R},
+    {'s', S},
+    {'t', T},
+    {'u', U},
+    {'v', V},
+    {'w', W},
+    {'x', X},
+    {'y', Y},
+    {'z', Z},
+    {KEY_F(1), F1},
+    {KEY_F(2), F2},
+    {KEY_F(3), F3},
+    {KEY_F(4), F4},
+    {KEY_F(5), F5},
+    {KEY_F(6), F6},
+    {KEY_F(7), F7},
+    {KEY_F(8), F8},
+    {KEY_F(9), F9},
+    {KEY_F(10), F10},
+    {KEY_F(11), F11},
+    {KEY_F(12), F12},
+    {KEY_PRINT, PRINTSCREEN},
+    {KEY_SUSPEND, PAUSE},
+    {KEY_IC, INSERT},
+    {KEY_HOME, HOME},
+    {KEY_DC, DELETE},
+    {KEY_END, END},
+    {KEY_RIGHT, RIGHT},
+    {KEY_LEFT, LEFT},
+    {KEY_DOWN, DOWN},
+    {KEY_UP, UP}
+};
+
+ArcadeKey NCursesDisplayModule::getArcadeKeyByKeyCode(int code)
+{
+    if (_keyEvents.contains(code))
+        return _keyEvents.at(code);
+    return UNKNOWN;
+}
+
+void NCursesDisplayModule::manageSingleEvent(int c)
+{
+    ArcadeKey key;
+
+    switch (c) {
+    case KEY_MOUSE:
+        this->manageSingleMouseEvent();
+        return;
+    default:
+        key = this->getArcadeKeyByKeyCode(c);
+        if (key == UNKNOWN)
+            return;
+        _keyEventManager.tickKey(key);
+    };
+}
+
+void NCursesDisplayModule::manageSingleMouseEvent()
+{
+    MEVENT event;
+    int result = getmouse(&event);
+
+    if (result == ERR)
+        return;
+    switch (event.bstate) {
+    case BUTTON1_PRESSED:
+        _currentEvents.push(new MouseButtonPressedEvent(MOUSE1, event.x, event.y));
+        break;
+    case BUTTON1_RELEASED:
+        _currentEvents.push(new MouseButtonReleasedEvent(MOUSE1, event.x, event.y));
+        break;
+    default:
+        break;
+    };
 }
 
 extern "C" IDisplayModule *getGraphics()
