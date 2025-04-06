@@ -12,4 +12,5 @@ void ADisplayModule::setColorPalette(const std::map<Color::ColorID,
                                      Color::color_t> &colorPalette)
 {
     this->_colorPaletteMap = colorPalette;
+    this->loadColorPalette();
 }

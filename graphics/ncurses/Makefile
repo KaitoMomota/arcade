@@ -1,6 +1,6 @@
 NAME	:= arcade_ncurses.so
 
-LOCAL_SRC	:= NCursesDisplayModule.cpp
+LOCAL_SRC	:= NCursesDisplayModule.cpp NCursesCache.cpp
 LOCAL_SRC	:= $(addprefix src/, $(LOCAL_SRC))
 
 SRC	+= $(LOCAL_SRC)
