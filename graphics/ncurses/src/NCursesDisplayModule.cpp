@@ -39,3 +39,8 @@ void NCursesDisplayModule::draw(const Text &text)
 
     mvaddstr(pos.getY(), pos.getX(), text.getText().c_str());
 }
+
+extern "C" IDisplayModule *getGraphics()
+{
+    return new NCursesDisplayModule();
+}

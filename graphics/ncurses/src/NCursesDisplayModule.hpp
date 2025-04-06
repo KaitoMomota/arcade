@@ -26,10 +26,11 @@ public:
 
     ArcadeKey getArcadeKeyByKeyCode(int keyCode) { return {}; }
 
-    const Plugin &getPlugin() const { return {}; }
+    const Plugin &getPlugin() const { return this->_plugin; }
 protected:
     void loadColorPalette(void) {}
 private:
+    Plugin _plugin = Plugin("ncurses", "0.0.1", "Mani Gillier", "");
 };
 
 #endif /* NCURSES_DISPLAY_MODULE_HPP_ */
