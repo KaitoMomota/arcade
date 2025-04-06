@@ -8,8 +8,8 @@
     #include "IGameModule.hpp"
     #include "loader/ArcadeLoader.hpp"
 
-    #define WINDOW_X 1440
-    #define WINDOW_Y 960
+    #define WINDOW_X 1400
+    #define WINDOW_Y 600
 
 class ArcadeCore {
     public:

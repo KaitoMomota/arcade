@@ -31,7 +31,7 @@ public:
 
     std::queue<IEvent *> pollEvents() { return {}; }
 
-    ArcadeKey getArcadeKeyByKeyCode(int keyCode) { return {}; }
+    ArcadeKey getArcadeKeyByKeyCode(int) { return {}; }
 
     const Plugin &getPlugin() const { return this->_plugin; }
 protected:
@@ -39,6 +39,8 @@ protected:
 private:
     Plugin _plugin = Plugin("ncurses", "0.0.1", "Mani Gillier", "");
     NCursesCacheManager _cacheManager = {};
+    std::size_t x_off = 0;
+    std::size_t y_off = 0;
 };
 
 #endif /* NCURSES_DISPLAY_MODULE_HPP_ */

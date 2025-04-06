@@ -38,10 +38,32 @@ void NCursesDisplayModule::clear()
     attron(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::BACKGROUND, Color::BACKGROUND)));
     erase();
     attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::BACKGROUND, Color::BACKGROUND)));
+    this->x_off = (COLS - (this->_gridSize.first * 2)) / 2;
+    this->y_off = (LINES - this->_gridSize.second) / 2;
 }
 
 void NCursesDisplayModule::display()
 {
+    attron(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
+    for (std::size_t x = x_off - 1; x < (COLS - x_off) + 1; x++) {
+        if (x == x_off - 1) {
+            mvaddch(y_off - 1, x, ACS_ULCORNER);
+            mvaddch(LINES - y_off, x, ACS_LLCORNER);
+            continue;
+        }
+        if (x == COLS - x_off) {
+            mvaddch(y_off - 1, x, ACS_URCORNER);
+            mvaddch(LINES - y_off, x, ACS_LRCORNER);
+            continue;
+        }
+        mvaddch(y_off - 1, x, ACS_HLINE);
+        mvaddch(LINES - y_off, x, ACS_HLINE);
+    }
+    for (std::size_t y = y_off; y < (LINES - y_off); y++) {
+        mvaddch(y, x_off - 1, ACS_VLINE);
+        mvaddch(y, COLS - x_off, ACS_VLINE);
+    }
+    attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
     refresh();
 }
 
@@ -51,7 +73,7 @@ void NCursesDisplayModule::draw(const Text &text)
     short color_nbr = NCURSES_COLOR_NUMBER(text.getColor(), Color::BACKGROUND);
 
     attron(COLOR_PAIR(color_nbr));
-    mvaddstr(pos.getY(), pos.getX(), text.getText().c_str());
+    mvaddstr(pos.getY() + y_off, pos.getX() * 2 + x_off, text.getText().c_str());
     attroff(COLOR_PAIR(color_nbr));
 }
 
@@ -62,7 +84,7 @@ void NCursesDisplayModule::draw(const Sprite &sprite)
 
     attron(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
     for (std::size_t i = 0; i < text.size(); i++)
-        mvaddstr(pos.getY() + i, pos.getX(), text[i].c_str());
+        mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, text[i].c_str());
     attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
 }
 
@@ -73,11 +95,11 @@ void NCursesDisplayModule::draw(const Rectangle &rect)
     std::string str = {};
     short color_nbr = NCURSES_COLOR_NUMBER(rect.getColor(), rect.getColor());
 
-    for (std::size_t i = 0; i < size.getX(); i++)
+    for (std::size_t i = 0; i < size.getX() * 2; i++)
         str.push_back(ACS_BLOCK);
     attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < size.getY(); i++)
-        mvaddstr(pos.getY() + i, pos.getX(), str.c_str());
+        mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, str.c_str());
     attroff(COLOR_PAIR(color_nbr));
 }
 
