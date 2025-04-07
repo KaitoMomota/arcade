@@ -133,7 +133,6 @@ public:
      */
     void operator=(const Text &text);
 private:
-    const std::string defaultPath = "fonts/default";
     std::string _text;
     std::optional<std::string> _fontPath;
     Transform _transform;
