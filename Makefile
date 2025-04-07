@@ -74,7 +74,8 @@ fclean:
 	$(RM) $(DISPLAY_LIST)
 clear: clean fclean
 
-re: clear all
+re: clear
+	$(MAKE) all -j
 
 valgrind: clear
 	CFLAGS="-g3" $(MAKE) all
