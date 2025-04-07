@@ -116,11 +116,11 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
                     e.mouse.x, e.mouse.y));
                 break;
             case ALLEGRO_EVENT_KEY_UP:
-                toReturn.push(new KeyPressedEvent(this->getArcadeKeyByKeyCode
+                toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
                     (e.keyboard.keycode)));
                 break;
             case ALLEGRO_EVENT_KEY_DOWN:
-                toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
+                toReturn.push(new KeyPressedEvent(this->getArcadeKeyByKeyCode
                     (e.keyboard.keycode)));
                 break;
             case ALLEGRO_EVENT_MOUSE_AXES:
