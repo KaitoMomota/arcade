@@ -48,7 +48,7 @@ void NCursesDisplayModule::clear()
     erase();
     attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::BACKGROUND, Color::BACKGROUND)));
     this->x_off = (COLS - (this->_gridSize.first * 2)) / 2;
-    this->y_off = (LINES - this->_gridSize.second) / 2;
+    this->y_off = ((LINES - this->_gridSize.second) - 1) / 2;
 }
 
 void NCursesDisplayModule::display()
@@ -57,18 +57,18 @@ void NCursesDisplayModule::display()
     for (std::size_t x = x_off - 1; x < (COLS - x_off) + 1; x++) {
         if (x == x_off - 1) {
             mvaddch(y_off - 1, x, ACS_ULCORNER);
-            mvaddch(LINES - y_off - 1, x, ACS_LLCORNER);
+            mvaddch(LINES - y_off - 2 + (LINES % 2), x, ACS_LLCORNER);
             continue;
         }
         if (x == COLS - x_off) {
             mvaddch(y_off - 1, x, ACS_URCORNER);
-            mvaddch(LINES - y_off - 1, x, ACS_LRCORNER);
+            mvaddch(LINES - y_off - 2 + (LINES % 2), x, ACS_LRCORNER);
             continue;
         }
         mvaddch(y_off - 1, x, ACS_HLINE);
-        mvaddch(LINES - y_off - 1, x, ACS_HLINE);
+        mvaddch(LINES - y_off - 2 + (LINES % 2), x, ACS_HLINE);
     }
-    for (std::size_t y = y_off; y < (LINES - y_off) - 1; y++) {
+    for (std::size_t y = y_off; y < (LINES - y_off) - 2 + (LINES % 2); y++) {
         mvaddch(y, x_off - 1, ACS_VLINE);
         mvaddch(y, COLS - x_off, ACS_VLINE);
     }
