@@ -83,4 +83,9 @@ valgrind: clear
 libasan: clear
 	CFLAGS="-g3 -fsanitize=address" $(MAKE) all
 
-.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear arcade re valgrind
+alias:
+	@git config --local alias.poulet "pull --rebase" --replace-all
+	@echo "git poulet is your friend :)"
+
+.PHONY: core games graphicals $(GAME_LIST) $(DISPLAY_LIST) clear arcade re valgrind\
+ alias
