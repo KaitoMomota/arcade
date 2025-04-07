@@ -48,6 +48,7 @@ public:
         this->_fontCache[fontPath] = font;
         return font;
     }
+protected:
     /**
      * @brief This method returns a new sprite with the path given in parameter
      * @important This method must be overriten by inheritance
