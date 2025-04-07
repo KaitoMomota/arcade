@@ -22,3 +22,4 @@ lib/*
 /test.cpp
 /a.out
 /file
+.DS_Store
