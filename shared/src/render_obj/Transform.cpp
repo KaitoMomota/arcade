@@ -2,7 +2,8 @@
 
 Position::Position()
 {
-    return;
+    this->_x = 0.0f;
+    this->_y = 0.0f;
 }
 
 Position::Position(double x, double y)
@@ -85,7 +86,7 @@ void Position::operator=(const Position &other)
 
 Rotation::Rotation()
 {
-    this->_degrees = 0.0;
+    this->_degrees = 0.0f;
 }
 
 Rotation::Rotation(double degrees)

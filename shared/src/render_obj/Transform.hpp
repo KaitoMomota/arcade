@@ -267,9 +267,9 @@ public:
      */
     const Rotation &getRotation() const;
 private:
-    Position _position;
-    Rotation _rotation;
-    Size  _size;
+    Position _position = {};
+    Rotation _rotation = {};
+    Size _size = {};
 };
 
 

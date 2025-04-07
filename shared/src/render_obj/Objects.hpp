@@ -58,7 +58,7 @@ public:
     void operator=(const Sprite &other);
 private:
     std::string _assetPath;
-    Transform _transform;
+    Transform _transform = {};
 };
 
 /**
@@ -134,7 +134,7 @@ public:
 private:
     std::string _text;
     std::string _fontPath;
-    Transform _transform;
+    Transform _transform = {};
     Color::ColorID _colorID;
 };
 
@@ -185,7 +185,7 @@ public:
      */
     void operator=(const Rectangle &rectangle);
 private:
-    Transform _transform;
+    Transform _transform = {};
     Color::ColorID _colorID;
     bool _fill = false;
 };

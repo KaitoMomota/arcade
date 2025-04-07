@@ -57,18 +57,18 @@ void NCursesDisplayModule::display()
     for (std::size_t x = x_off - 1; x < (COLS - x_off) + 1; x++) {
         if (x == x_off - 1) {
             mvaddch(y_off - 1, x, ACS_ULCORNER);
-            mvaddch(LINES - y_off, x, ACS_LLCORNER);
+            mvaddch(LINES - y_off - 1, x, ACS_LLCORNER);
             continue;
         }
         if (x == COLS - x_off) {
             mvaddch(y_off - 1, x, ACS_URCORNER);
-            mvaddch(LINES - y_off, x, ACS_LRCORNER);
+            mvaddch(LINES - y_off - 1, x, ACS_LRCORNER);
             continue;
         }
         mvaddch(y_off - 1, x, ACS_HLINE);
-        mvaddch(LINES - y_off, x, ACS_HLINE);
+        mvaddch(LINES - y_off - 1, x, ACS_HLINE);
     }
-    for (std::size_t y = y_off; y < (LINES - y_off); y++) {
+    for (std::size_t y = y_off; y < (LINES - y_off) - 1; y++) {
         mvaddch(y, x_off - 1, ACS_VLINE);
         mvaddch(y, COLS - x_off, ACS_VLINE);
     }
@@ -309,6 +309,10 @@ void NCursesDisplayModule::manageSingleMouseEvent()
     MEVENT event;
     int result = getmouse(&event);
 
+    event.x -= x_off;
+    event.x /= 2;
+    event.y -= y_off;
+    std::cerr << "Mouse (" << event.x << ", " << event.y << ")" << std::endl;
     if (result == ERR)
         return;
     switch (event.bstate) {
