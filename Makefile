@@ -62,7 +62,7 @@ $(DISPLAY_LIST):
 	ln -s $(ROOT)/$(DISPLAY_DIR)/$@/arcade_$@.so $(LIB_DIR)/arcade_$@.so
 
 clean:
-	find -name "*.o" -exec $(RM) {} +
+	find . -name "*.o" -exec $(RM) {} \;
 fclean:
 	$(MAKE) -C $(CORE_DIR) fclean
 	$(subst *, , $(addprefix $(MAKE)*-C*$(GAME_DIR)/,\

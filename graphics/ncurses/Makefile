@@ -9,8 +9,8 @@ OBJ	:= $(SRC:.cpp=.o)
 
 CC	:= g++
 CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
-CPPFLAGS	:= -I .
-LDFLAGS	:= -lncurses
+CPPFLAGS	+= -I .
+LDFLAGS	+= -lncurses
 CPPFLAGS	+= $(INCLUDES)
 
 $(NAME): $(OBJ)
