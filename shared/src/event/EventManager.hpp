@@ -2,6 +2,7 @@
 #define EVENTMANAGER_HPP_
 
 #include "IDisplayModule.hpp"
+#include "GUI.hpp"
 
 class EventManager {
 public:
@@ -29,9 +30,17 @@ public:
      */
     void unregisterListener(Listener *listener);
     /**
-     * @brief Transmit all events from a game
+     * @brief Transmit all events from a game and the main gui
      */
-    void transmitEvents(IGameModule *game);
+    void transmitEvents(GUI *gui, IGameModule *game);
+    /**
+     * @brief Register all listeners from the GUI and put them in the list
+     */
+    void registerGuiListeners(GUI *gui);
+    /**
+     * @brief Register all listeners from the GUI and put them in the list
+     */
+    void registerGuiListener(Listener *listener);
 private:
     /**
      * @brief Transmit a single event to a game via a listener
@@ -39,6 +48,7 @@ private:
     void transmitEvent(IGameModule *game, IEvent *event, Listener *l);
     std::queue<IEvent *> _events;
     std::vector<Listener *> _listeners;
+    std::vector<Listener *> _listenersGui;
 };
 
 #endif /* !EVENTMANAGER_HPP_ */

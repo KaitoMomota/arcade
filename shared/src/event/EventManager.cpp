@@ -34,7 +34,7 @@ void EventManager::unregisterListener(Listener *listener)
     }
 }
 
-void EventManager::transmitEvents(IGameModule *game)
+void EventManager::transmitEvents(GUI *gui, IGameModule *game)
 {
     IEvent *e = nullptr;
 
@@ -42,6 +42,8 @@ void EventManager::transmitEvents(IGameModule *game)
         e = this->_events.front();
         for (Listener *l : this->_listeners)
             this->transmitEvent(game, e, l);
+        for (Listener *l: this->_listenersGui)
+            this->transmitEvent(gui, e, l);
         this->_events.pop();
     }
 }
