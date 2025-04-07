@@ -6,6 +6,7 @@
 class Loadable {
     public:
         Loadable(const std::filesystem::path &p);
+        ~Loadable();
         bool isOpen() const;
         void *resolve(const std::string &symbol) const;
         const char *getError() const;

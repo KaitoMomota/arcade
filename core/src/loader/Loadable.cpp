@@ -6,6 +6,11 @@ Loadable::Loadable(const std::filesystem::path &p)
     this->dl = dlopen(p.c_str(), RTLD_LAZY | RTLD_GLOBAL);
 }
 
+Loadable::~Loadable()
+{
+    this->close();
+}
+
 bool Loadable::isOpen() const
 {
     return this->dl != 0;
