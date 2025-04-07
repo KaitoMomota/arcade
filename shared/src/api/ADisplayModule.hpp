@@ -29,6 +29,12 @@ protected:
      * For example, in ncurses, calls @ref init_pair
      */
     virtual void loadColorPalette(void) = 0;
+
+    /**
+     * @brief Maps an ArcadeKey to a key code
+     * @return ArcadeKe
+     */
+    virtual ArcadeKey getArcadeKeyByKeyCode(int keyCode) = 0;
 };
 
 #endif /* ADISPLAYMODULE_HPP_ */

@@ -75,13 +75,6 @@ public:
      */
     virtual std::queue<IEvent *> pollEvents() = 0;
 
-
-    /**
-     * @brief Maps an ArcadeKey to a key code
-     * @return ArcadeKe
-     */
-    virtual ArcadeKey getArcadeKeyByKeyCode(int keyCode) = 0;
-
     /**
      * @brief set the grid size
      * @param x the number of cells in the width

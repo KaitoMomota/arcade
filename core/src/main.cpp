@@ -27,7 +27,7 @@ int main(void)
         return 1;
     }
     // TO REMOVE:
-    ac.inject((IGameModule *) ac.getLoader().getGames()[0], (IDisplayModule *) ac.getLoader().getGraphics()[0]);
+    ac.inject((IGameModule *) ac.getLoader().getGames()[0], (IDisplayModule *) ac.getLoader().getGraphics()[1]);
     while (true) {
         if (!ac.canPlay())
             arcade_select_menu();

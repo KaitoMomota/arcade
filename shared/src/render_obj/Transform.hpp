@@ -115,8 +115,8 @@ public:
      */
     void operator=(const Position &other);
 private:
-    double _x;
-    double _y;
+    double _x = 0.0;
+    double _y = 0.0;
 };
 
 typedef Position Size;
@@ -202,7 +202,7 @@ public:
      */
     void operator=(double degrees);
 private:
-    double _degrees;
+    double _degrees = 0.0f;
 };
 
 /**
