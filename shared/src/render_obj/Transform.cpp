@@ -83,6 +83,11 @@ void Position::operator=(const Position &other)
     this->_y = other.getY();
 }
 
+Rotation::Rotation()
+{
+    this->_degrees = 0.0;
+}
+
 Rotation::Rotation(double degrees)
 {
     this->_degrees = degrees;

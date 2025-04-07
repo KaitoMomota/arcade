@@ -28,7 +28,7 @@ DISPLAY_INCLUDES	:= $(addprefix $(SHARED_SRC), $(DISPLAY_INCLUDES))
 DISPLAY_INCLUDES	:= $(addprefix -I , $(DISPLAY_INCLUDES))
 
 CORE_SRC		:= api/Plugin.cpp event/EventManager.cpp\
- render_obj/Objects.cpp render_obj/Transform.cpp
+ render_obj/Objects.cpp render_obj/Transform.cpp api/GUI.cpp
 CORE_INCLUDES	:= api/ event/ render_obj/
 
 CORE_SRC	:= $(addprefix $(SHARED_SRC), $(CORE_SRC))

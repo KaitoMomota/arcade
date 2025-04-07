@@ -36,7 +36,7 @@ void Sprite::operator=(const Sprite &other)
     this->_transform = other.getTransform();
 }
 
-Text::Text(const std::string &text, const std::optional<std::string> &fontPath,
+Text::Text(const std::string &text, const std::string &fontPath,
     Color::ColorID color) : _text(text), _fontPath(fontPath), _colorID(color)
 {
     return;
@@ -67,7 +67,7 @@ void Text::setFontPath(const std::string &fontPath)
 
 const std::string &Text::getFontPath() const
 {
-    return this->_fontPath == std::nullopt ? this->defaultPath : *this->_fontPath;
+    return this->_fontPath;
 }
 
 Transform &Text::getTransform()

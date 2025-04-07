@@ -75,8 +75,7 @@ public:
     /**
      *  Base constructor, sets a text and a fontPath if specified, otherwise use default
      */
-    Text(const std::string &text, const std::optional<std::string> &fontPath = std::nullopt, Color::ColorID color=Color::WHITE);
-
+    Text(const std::string &text, const std::string &fontPath, Color::ColorID color=Color::WHITE);
     /**
      * Copy constructor
      */
@@ -134,7 +133,7 @@ public:
     void operator=(const Text &text);
 private:
     std::string _text;
-    std::optional<std::string> _fontPath;
+    std::string _fontPath;
     Transform _transform;
     Color::ColorID _colorID;
 };
