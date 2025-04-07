@@ -59,7 +59,10 @@ void AllegroLibrary::draw(const Sprite &sprite)
 void AllegroLibrary::draw(const Text &text)
 {
     // CHANGE HERE FONT Y SIZE
-    ALLEGRO_FONT *font = this->cache.cacheFont(text);
+    Text x = text;
+
+    x.getTransform().getSize().setY(x.getTransform().getSize().getY() * this->_gridSize.second);
+    ALLEGRO_FONT *font = this->cache.cacheFont(x);
     Color::color_t &m = this->_colorPaletteMap[text.getColor()];
     const Position &p = text.getTransform().getPosition();
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
