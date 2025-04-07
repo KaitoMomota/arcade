@@ -9,7 +9,8 @@ template<typename TSprite, typename TFont>
 class CacheManager {
 public:
     CacheManager() = default;
-    ~CacheManager();
+    
+    ~CacheManager() {};
     /**
      * @brief Caches a single sprite
      * @param sp (const @ref Sprite) -- the sprite
