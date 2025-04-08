@@ -27,21 +27,27 @@ class ArcadeCore {
             this->resetGame();
             this->currentGame = game;
             eventManager.registerGameListeners(game);
+            game->init();
         }
 
         void inject(IGameModule *g, IDisplayModule *d) {
+            std::pair<int, int> gridSize;
+
             if (g && g != this->currentGame)
                 this->setGame(g);
             if (d && d != this->currentDisplay)
                 this->setGraphics(d);
+            if (this->currentGame && this->currentDisplay) {
+                gridSize = this->currentGame->getGridSize();
+                this->currentDisplay->setColorPalette(this->currentGame->getColorPalette());
+                this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
+            }
         }
 
         void resetGame() {
             if (this->currentGame) {
                 for (Listener *l : this->currentGame->getGameListeners())
                     this->eventManager.unregisterListener(l);
-                if (this->currentDisplay)
-                    this->currentGame->stop(*this->currentDisplay);
             }
             this->currentGame = nullptr;
         }

@@ -3,7 +3,9 @@
 
 #include "IModule.hpp"
 #include "Inputs.hpp"
+#include "Color.hpp"
 #include <vector>
+#include <map>
 
 class IDisplayModule;
 class Listener;
@@ -14,22 +16,38 @@ public:
     virtual ~IGameModule() = default;
 
     /**
+     * @brief DO THE DOCUMENTATION
+     */
+    virtual void init() = 0;
+
+    /**
      * @brief The main update method
      * @note This method will update a single frame and call the
      * necessary functions/methods to draw on the display module.
      */
     virtual void run(IDisplayModule &dsp) = 0;
     /**
-     * @brief The method that stops the game
-     * @important plz explain why it is not the destructor
+     * @brief Return the grid size
+     * Will be used to display positions in a generic manner
      */
-    virtual void stop(IDisplayModule &dsp) = 0;
+    virtual std::pair<std::size_t, std::size_t> getGridSize() = 0;
+
+    /**
+     * @brief Return the color palette
+     * Will be used to display colors
+     */
+    virtual std::map<Color::ColorID, Color::color_t> getColorPalette() = 0;
 
     /**
      * @brief Return the list of listeners
      * Will be used to dispatch the events to those listeners.
      */
     virtual std::vector<Listener *> &getGameListeners() = 0;
+
+    /**
+     * @brief DO THE DOCUMENTATION
+     */
+    virtual int getScore() const = 0;
 };
 
 #endif /* !IGAMEMODULE_HPP_ */
