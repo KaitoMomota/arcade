@@ -69,7 +69,7 @@ void ArcadeMainGUI::createButtons()
     }
     p = Position(60, 0);
     for (IModule *m : this->core->getLoader().getGames()) {
-        this->games.push_back(ModuleSelectionButton(m, p, s, Color::ColorID::RED));
+        this->games.push_back(ModuleSelectionButton(m, p, s, Color::ColorID::PURPLE));
         p += Position(0, 10);
     }
 }
