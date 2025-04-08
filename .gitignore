@@ -18,7 +18,6 @@ unit_tests*
 lib/*
 *.so
 /latex/
-/html/
 /test.cpp
 /a.out
 /file
