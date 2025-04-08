@@ -7,6 +7,7 @@
     #include "IDisplayModule.hpp"
     #include "IGameModule.hpp"
     #include "loader/ArcadeLoader.hpp"
+    #include "gui/ArcadeMainGUI.hpp"
 
     #define WINDOW_X 1400
     #define WINDOW_Y 600
@@ -17,6 +18,10 @@ class ArcadeCore {
             return this->l;
         }
 
+        ~ArcadeCore() {
+            delete this->mainGui;
+        }
+
         void setGraphics(IDisplayModule *dsp) {
             this->resetGraphics();
             this->currentDisplay = dsp;
@@ -24,9 +29,14 @@ class ArcadeCore {
         }
 
         void setGame(IGameModule *game) {
+            GUI *gui = dynamic_cast<GUI *>(game);
+
             this->resetGame();
             this->currentGame = game;
-            eventManager.registerGameListeners(game);
+            if (gui)
+                eventManager.registerGuiListeners(gui);
+            else
+                eventManager.registerGameListeners(game);
             game->init();
         }
 
@@ -45,9 +55,14 @@ class ArcadeCore {
         }
 
         void resetGame() {
+            GUI *gui = nullptr;
+
             if (this->currentGame) {
-                for (Listener *l : this->currentGame->getGameListeners())
-                    this->eventManager.unregisterListener(l);
+                gui = dynamic_cast<GUI *>(gui);
+                if (gui)
+                    this->eventManager.unregisterGuiListeners(gui);
+                else
+                    this->eventManager.unregisterGameListeners(this->currentGame);
             }
             this->currentGame = nullptr;
         }
@@ -74,7 +89,12 @@ class ArcadeCore {
             return this->eventManager;
         }
 
+        ArcadeMainGUI *getMainGUI() {
+            return this->mainGui;
+        }
+
     private:
+        ArcadeMainGUI *mainGui = new ArcadeMainGUI(this);
         EventManager eventManager;
         ArcadeLoader l;
         IGameModule *currentGame = nullptr;

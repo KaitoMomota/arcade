@@ -19,6 +19,7 @@ void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp)
 int main(void)
 {
     ArcadeCore ac;
+    ArcadeMainGUI *mainGui = ac.getMainGUI();
 
     ac.getLoader().loadFolder(LIBRARY_FOLDER);
     if (!ac.getLoader().hasMinimum()) {
@@ -27,10 +28,10 @@ int main(void)
         return 1;
     }
     // TO REMOVE:
-    ac.inject((IGameModule *) ac.getLoader().getGames()[0], (IDisplayModule *) ac.getLoader().getGraphics()[0]);
+    ac.inject(mainGui, (IDisplayModule *) ac.getLoader().getGraphics()[0]);
     while (true) {
-        if (!ac.canPlay())
-            arcade_select_menu();
+        if (!ac.canPlay() || mainGui->isVisible())
+            arcade_play(ac.getEventManager(), mainGui, ac.getDisplay());
         else
             arcade_play(ac.getEventManager(), ac.getGame(), ac.getDisplay());
     }

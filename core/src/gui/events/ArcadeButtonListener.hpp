@@ -5,7 +5,7 @@
 
 class ArcadeButtonListener : public Listener {
 public:
-
+    virtual void onKeyPressed(IGameModule *game, KeyPressedEvent *event);
 };
 
 #endif /* !ARCADEBUTTONLISTENER_HPP_ */

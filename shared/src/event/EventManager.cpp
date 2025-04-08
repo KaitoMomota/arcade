@@ -21,6 +21,12 @@ void EventManager::registerGameListeners(IGameModule *game)
         this->registerListener(l);
 }
 
+void EventManager::unregisterGameListeners(IGameModule *game)
+{
+    for (Listener *l : game->getGameListeners())
+        this->unregisterListener(l);
+}
+
 void EventManager::registerListener(Listener *listener)
 {
     this->_listeners.push_back(listener);
@@ -45,6 +51,31 @@ void EventManager::transmitEvents(GUI *gui, IGameModule *game)
         for (Listener *l: this->_listenersGui)
             this->transmitEvent(gui, e, l);
         this->_events.pop();
+    }
+}
+
+void EventManager::registerGuiListeners(GUI *gui)
+{
+    for (Listener *l : gui->getGameListeners())
+        this->registerGuiListener(l);
+}
+
+void EventManager::registerGuiListener(Listener *l)
+{
+    this->_listenersGui.push_back(l);
+}
+
+void EventManager::unregisterGuiListeners(GUI *gui)
+{
+    for (Listener *l : gui->getGameListeners())
+        this->unregisterGuiListener(l);
+}
+
+void EventManager::unregisterGuiListener(Listener *listener)
+{
+    for (auto it = this->_listenersGui.begin(); it != this->_listenersGui.end(); it++) {
+        if (*it == listener)
+            this->_listenersGui.erase(it);
     }
 }
 
