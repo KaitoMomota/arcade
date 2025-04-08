@@ -22,3 +22,4 @@ lib/*
 /a.out
 /file
 .DS_Store
+/error

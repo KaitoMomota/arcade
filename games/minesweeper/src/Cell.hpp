@@ -11,18 +11,30 @@ public:
     enum State {
         HIDDEN = 0,
         EXPLODED,
+        FLAGGED,
         REVEALED
     };
 
-    void onClick();
-    State getStatus();
-    std::uint8_t getBombNeighbourCount();
+    /* Game run method */
+    void onLeftClick();
+    void onRightClick();
+    State getStatus() { return _state; }
+    bool shouldRevealAround();
 
     /* Admin methods */
-    bool isBomb();
-    void setBomb();
+    bool isBomb() { return _isBomb; }
+    void setBomb() { _isBomb = true; }
+    void setBombNeighbourCount(std::size_t count)
+    { _bombNeighbourCount = count; }
+protected:
+    void safeReveal();
+    void reveal();
+    void explode();
 private:
-    bool _isBomb;
+    std::size_t _x;
+    std::size_t _y;
+    std::size_t _bombNeighbourCount = 0;
+    bool _isBomb = false;
     State _state = HIDDEN;
 };
 
