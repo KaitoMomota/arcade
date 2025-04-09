@@ -376,6 +376,12 @@ void NCursesDisplayModule::manageSingleMouseEvent()
     case BUTTON1_RELEASED:
         _currentEvents.push(new MouseButtonReleasedEvent(MOUSE1, event.x, event.y));
         break;
+    case BUTTON3_PRESSED:
+        _currentEvents.push(new MouseButtonPressedEvent(MOUSE2, event.x, event.y));
+        break;
+    case BUTTON3_RELEASED:
+        _currentEvents.push(new MouseButtonReleasedEvent(MOUSE2, event.x, event.y));
+        break;
     default:
         break;
     };

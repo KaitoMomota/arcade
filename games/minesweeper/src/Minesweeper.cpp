@@ -1,6 +1,7 @@
 #include "Minesweeper.hpp"
 #include "IDisplayModule.hpp"
 #include "MinesweeperGame.hpp"
+#include <iostream>
 
 Minesweeper::Minesweeper()
 {
@@ -33,6 +34,7 @@ void Minesweeper::manageLeftClick(std::size_t x, std::size_t y)
 
 void Minesweeper::manageRightClick(std::size_t x, std::size_t y)
 {
+    std::cerr << "RIGHT CLICK 1" << std::endl;
     game.manageRightClick(x, y);
 }
 

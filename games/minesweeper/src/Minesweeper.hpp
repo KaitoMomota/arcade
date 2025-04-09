@@ -28,7 +28,11 @@ private:
     Plugin pl = Plugin("Minesweeper", "0.0.1", "Mani Gillier", "");
     gridSize_t _gridSize = {20, 20};
     colorPalette_t _palette = {
-        {Color::BACKGROUND, {0, 0, 0, 255}}
+        {Color::BACKGROUND, {0, 0, 0, 255}},
+        {Color::WHITE, {255, 255, 255, 255}},
+        {Color::PURPLE, {255, 0, 255, 255}},
+        {Color::GREEN, {0, 255, 0, 255}},
+        {Color::RED, {255, 0, 0, 255}},
     };
     std::vector<Listener *> _listeners = {};
 

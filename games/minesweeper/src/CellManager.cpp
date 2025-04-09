@@ -26,6 +26,7 @@ void CellManager::manageLeftClick(std::size_t x, std::size_t y)
     _cells[x][y].onLeftClick();
     switch (_cells[x][y].getStatus()) {
     case Cell::REVEALED:
+        std::cerr << "REVEALING" << std::endl;
         this->safeRevealCell(x, y);
         break;
     case Cell::EXPLODED:
@@ -38,6 +39,7 @@ void CellManager::manageLeftClick(std::size_t x, std::size_t y)
 
 void CellManager::manageRightClick(std::size_t x, std::size_t y)
 {
+    std::cerr << "RIGHT CLICK 3" << std::endl;
     _cells[x][y].onRightClick();
 }
 
@@ -56,8 +58,6 @@ void CellManager::safeRevealCell(std::size_t x, std::size_t y)
     std::size_t size_x = _cells.size();
     std::size_t size_y = size_x > 0 ? _cells[0].size() : 0;
 
-    if (_cells[x][y].getStatus() == Cell::REVEALED)
-        return;
     _cells[x][y].safeReveal();
     if (!_cells[x][y].shouldRevealAround())
         return;
@@ -70,8 +70,11 @@ void CellManager::safeRevealCell(std::size_t x, std::size_t y)
     if (y < size_y - 1)
         end_y = y + 1;
     for (std::size_t i = start_x; i <= end_x; i++)
-        for (std::size_t j = start_y; j <= end_y; j++)
+        for (std::size_t j = start_y; j <= end_y; j++) {
+            if (_cells[i][j].getStatus() != Cell::HIDDEN)
+                continue;
             this->safeRevealCell(i, j);
+        }
 }
 
 void CellManager::showBombs()
@@ -112,12 +115,55 @@ void CellManager::setRandomBombs(std::size_t count,
         count = temp.size();
     for (std::size_t i = 0; i < count; i++)
         temp[i]->setBomb();
+    computeBombNeighbourCount();
     for (auto &line : _cells) {
         for (auto &cell : line)
             if (cell.isBomb())
                 std::cerr << "X";
             else
                 std::cerr << "O";
+        std::cerr << std::endl;
+    }
+}
+
+std::size_t CellManager::countBombNeighbours(std::size_t x, std::size_t y)
+{
+    std::size_t start_x = x;
+    std::size_t end_x = x;
+    std::size_t start_y = y;
+    std::size_t end_y = y;
+    std::size_t size_x = _cells.size();
+    std::size_t size_y = size_x > 0 ? _cells[0].size() : 0;
+    std::size_t count = 0;
+
+    if (x > 0)
+        start_x = x - 1;
+    if (x < size_x - 1)
+        end_x = x + 1;
+    if (y > 0)
+        start_y = y - 1;
+    if (y < size_y - 1)
+        end_y = y + 1;
+    for (std::size_t i = start_x; i <= end_x; i++)
+        for (std::size_t j = start_y; j <= end_y; j++) {
+            if (i == x && j == y)
+                continue;
+            count += _cells[i][j].isBomb();
+        }
+    return count;
+}
+
+void CellManager::computeBombNeighbourCount()
+{
+    for (std::size_t i = 0; i < _cells.size(); i++) {
+        for (std::size_t j = 0; j < _cells[i].size(); j++) {
+            if (_cells[i][j].isBomb()) {
+                std::cerr << "X\t";
+                continue;
+            }
+            _cells[i][j].setBombNeighbourCount(countBombNeighbours(i, j));
+            std::cerr << countBombNeighbours(i, j) << "\t";
+        }
         std::cerr << std::endl;
     }
 }

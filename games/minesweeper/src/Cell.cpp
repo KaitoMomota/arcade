@@ -21,6 +21,8 @@ void Cell::onLeftClick()
 
 void Cell::onRightClick()
 {
+    std::cerr << "I'm cell " << _x << " " << _y << ". Got RIGHT touched !"
+              << std::endl;
     switch (this->getStatus()) {
     case HIDDEN:
         this->_state = FLAGGED;
@@ -67,6 +69,19 @@ void Cell::draw(IDisplayModule &dsp)
 
     rect.getTransform().getPosition().setPosition(_x, _y);
     rect.getTransform().getSize().setPosition(1.f, 1.f);
-    rect.setColor(Color::WHITE);
+    switch (_state) {
+    case HIDDEN:
+        rect.setColor(Color::PURPLE);
+        break;
+    case EXPLODED:
+        rect.setColor(Color::RED);
+        break;
+    case FLAGGED:
+        rect.setColor(Color::GREEN);
+        break;
+    default:
+        rect.setColor(Color::WHITE);
+        break;
+    }
     dsp.draw(rect);
 }

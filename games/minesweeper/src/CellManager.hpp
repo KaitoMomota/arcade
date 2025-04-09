@@ -18,6 +18,8 @@ public:
 
     void setRandomBombs(std::size_t count,
                          std::size_t x, std::size_t y);
+    void computeBombNeighbourCount();
+    std::size_t countBombNeighbours(std::size_t x, std::size_t y);
 
     bool isExploded() { return _isExploded; }
     bool checkForWin();
