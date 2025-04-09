@@ -11,13 +11,17 @@ public:
     void manageLeftClick(std::size_t x, std::size_t y);
     void manageRightClick(std::size_t x, std::size_t y);
 
-    void updateAfterClick(std::size_t x, std::size_t y);
-
     void explode();
     void safeRevealCell(std::size_t x, std::size_t y);
     void showBombs();
+
+    void setRandomBombs(std::size_t count,
+                         std::size_t x, std::size_t y);
+
+    bool isExploded() { return _isExploded; }
 protected:
 private:
+    bool _isExploded = false;
     std::vector<std::vector<Cell>> _cells = {};
 };
 

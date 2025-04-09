@@ -26,10 +26,10 @@ public:
     void setBomb() { _isBomb = true; }
     void setBombNeighbourCount(std::size_t count)
     { _bombNeighbourCount = count; }
-protected:
     void safeReveal();
-    void reveal();
     void explode();
+protected:
+    void reveal();
 private:
     std::size_t _x;
     std::size_t _y;
