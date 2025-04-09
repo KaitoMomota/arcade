@@ -21,6 +21,11 @@ public:
      * @brief Register all listeners from the game and put them in the list
      */
     void registerGameListeners(IGameModule *game);
+
+    /**
+     * @brief Unregister all listeners from the game
+     */
+    void unregisterGameListeners(IGameModule *game);
     /**
      * @brief Register a single listener in the list
      */
@@ -29,6 +34,7 @@ public:
      * @brief Remove a listener from the listener list
      */
     void unregisterListener(Listener *listener);
+    
     /**
      * @brief Transmit all events from a game and the main gui
      */
@@ -38,9 +44,17 @@ public:
      */
     void registerGuiListeners(GUI *gui);
     /**
-     * @brief Register all listeners from the GUI and put them in the list
+     * @brief Register a single listener in the list
      */
-    void registerGuiListener(Listener *listener);
+    void registerGuiListener(Listener *l);
+    /**
+     * @brief Unregister all listeners from the GUI
+     */
+    void unregisterGuiListeners(GUI *gui);
+    /**
+     * @brief Remove a listener from the GUI listener list
+     */
+    void unregisterGuiListener(Listener *listener);
 private:
     /**
      * @brief Transmit a single event to a game via a listener

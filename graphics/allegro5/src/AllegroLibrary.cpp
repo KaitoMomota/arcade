@@ -1,4 +1,5 @@
 #include "Color.hpp"
+#include <iostream>
 #include "AllegroLibrary.hpp"
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_font.h>
@@ -58,7 +59,6 @@ void AllegroLibrary::draw(const Sprite &sprite)
 
 void AllegroLibrary::draw(const Text &text)
 {
-    // CHANGE HERE FONT Y SIZE
     Text x = text;
 
     x.getTransform().getSize().setY(x.getTransform().getSize().getY() * this->_gridSize.second);
@@ -70,7 +70,7 @@ void AllegroLibrary::draw(const Text &text)
 
     if (!font)
         return;
-    al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, ALLEGRO_ALIGN_CENTRE, text.getText().c_str());
+    al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, 0, text.getText().c_str());
 }
 
 void AllegroLibrary::draw(const Rectangle &rectangle)
@@ -95,6 +95,7 @@ void AllegroLibrary::display()
 void AllegroLibrary::destroy()
 {
     al_destroy_display(dsp);
+    this->dsp = nullptr;
 }
 
 // Events (Rewrite maybe one day [?])
@@ -108,12 +109,14 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
             case ALLEGRO_EVENT_MOUSE_BUTTON_DOWN:
                 toReturn.push(new MouseButtonPressedEvent(e.mouse.button == 1 ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
-                    e.mouse.x, e.mouse.y));
+                    (e.mouse.x * this->width) / this->_gridSize.first,
+                    (e.mouse.y * this->height) / this->_gridSize.second));
                 break;
             case ALLEGRO_EVENT_MOUSE_BUTTON_UP:
                 toReturn.push(new MouseButtonReleasedEvent(e.mouse.button == 1 ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
-                    e.mouse.x, e.mouse.y));
+                    (e.mouse.x * this->width) / this->_gridSize.first,
+                    (e.mouse.y * this->height) / this->_gridSize.second));
                 break;
             case ALLEGRO_EVENT_KEY_UP:
                 toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
@@ -124,7 +127,9 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
                     (e.keyboard.keycode)));
                 break;
             case ALLEGRO_EVENT_MOUSE_AXES:
-                toReturn.push(new MouseMoveEvent(Position(e.mouse.x, e.mouse.y)));
+                toReturn.push(new MouseMoveEvent(Position(
+                    (e.mouse.x * this->width) / this->_gridSize.first,
+                    (e.mouse.y * this->height) / this->_gridSize.second)));
                 break;
             case ALLEGRO_EVENT_DISPLAY_CLOSE:
                 toReturn.push(new WindowClosedEvent());
@@ -137,7 +142,6 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
     return toReturn;
 }
 
-// Keys
 ArcadeKey AllegroLibrary::getArcadeKeyByKeyCode(int keyCode)
 {
     return this->keyMap.contains(keyCode) ? this->keyMap.at(keyCode) :

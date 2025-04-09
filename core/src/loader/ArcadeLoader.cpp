@@ -24,6 +24,8 @@ bool ArcadeLoader::loadLibrary(const std::string &path)
     std::unique_ptr<Loadable> l = nullptr;
     IModule *mod = nullptr;
 
+    if (hasLoaded(path))
+        return true;
     if (!FileUtils::doesFileExist(path)) {
         LOG_ERR << "Could not load " << path << ": Path not found." << std::endl;
         return false;
@@ -39,6 +41,24 @@ bool ArcadeLoader::loadLibrary(const std::string &path)
         return false;
     }
     return this->addLibrary(l, mod);
+}
+
+bool ArcadeLoader::hasLoaded(const std::string &path)
+{
+    for (std::unique_ptr<Loadable> &l : this->loadedLibraries) {
+        if (l->getPath() == path)
+            return true;
+    }
+    return false;
+}
+
+IModule *ArcadeLoader::getModuleByLibraryPath(const std::string &path)
+{
+    for (std::size_t i = 0; i < this->loadedLibraries.size(); i++) {
+        if (this->loadedLibraries[i]->getPath() == path)
+            return this->loadedModules[i];
+    }
+    return nullptr;
 }
 
 bool ArcadeLoader::hasMinimum()

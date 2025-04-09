@@ -3,10 +3,24 @@
 
     #define LIBRARY_FOLDER "lib"
 
+    // Errors
+    #define NO_ARGS "Need to specify the graphical library to start the arcade" \
+        " core with."
+    #define BAD_LAUNCH_TIME_GRAPHICAL_LIBRARY "Specified graphical library" \
+        " to start the arcade core with was erroneous, aborting.."
+    #define COULD_NOT_LOAD_MINIMUM "Loader could not load the required " \
+        " minimum libraries to start, needed one game library and one " \
+        " display library. Aborting.."
+    #define LAUNCH_TIME_GRAPHICAL_LIBRARY_IS_GAME "Specified graphical " \
+        " to start the arcade core with was a game module, specify a " \
+        " graphical module, aborting.."
+    #define FOUND_LAUNCH_TIME_LIBRARY "Found specified launch library"
+
     #include "EventManager.hpp"
     #include "IDisplayModule.hpp"
     #include "IGameModule.hpp"
     #include "loader/ArcadeLoader.hpp"
+    #include "gui/ArcadeMainGUI.hpp"
 
     #define WINDOW_X 1400
     #define WINDOW_Y 600
@@ -17,6 +31,10 @@ class ArcadeCore {
             return this->l;
         }
 
+        ~ArcadeCore() {
+            delete this->mainGui;
+        }
+
         void setGraphics(IDisplayModule *dsp) {
             this->resetGraphics();
             this->currentDisplay = dsp;
@@ -24,9 +42,14 @@ class ArcadeCore {
         }
 
         void setGame(IGameModule *game) {
+            GUI *gui = dynamic_cast<GUI *>(game);
+
             this->resetGame();
             this->currentGame = game;
-            eventManager.registerGameListeners(game);
+            if (gui)
+                eventManager.registerGuiListeners(gui);
+            else
+                eventManager.registerGameListeners(game);
             game->init();
         }
 
@@ -45,16 +68,19 @@ class ArcadeCore {
         }
 
         void resetGame() {
+            GUI *gui = nullptr;
+
             if (this->currentGame) {
-                for (Listener *l : this->currentGame->getGameListeners())
-                    this->eventManager.unregisterListener(l);
+                gui = dynamic_cast<GUI *>(gui);
+                if (gui)
+                    this->eventManager.unregisterGuiListeners(gui);
+                else
+                    this->eventManager.unregisterGameListeners(this->currentGame);
             }
             this->currentGame = nullptr;
         }
 
         void resetGraphics() {
-            if (this->currentDisplay)
-                this->currentDisplay->destroy();
             this->currentDisplay = nullptr;
         }
 
@@ -74,7 +100,12 @@ class ArcadeCore {
             return this->eventManager;
         }
 
+        ArcadeMainGUI *getMainGUI() {
+            return this->mainGui;
+        }
+
     private:
+        ArcadeMainGUI *mainGui = new ArcadeMainGUI(this);
         EventManager eventManager;
         ArcadeLoader l;
         IGameModule *currentGame = nullptr;

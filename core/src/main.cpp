@@ -2,37 +2,56 @@
 #include "logger/Logger.hpp"
 #include "ArcadeCore.hpp"
 
-void arcade_select_menu()
+void arcade_play(ArcadeCore &core, IGameModule *game, IDisplayModule *dsp, GUI *gui)
 {
-    return;
-}
-
-void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp)
-{
-    m.pollEvents(dsp);
-    m.transmitEvents(nullptr, game);
+    core.getEventManager().pollEvents(dsp);
+    core.getEventManager().transmitEvents(gui, game);
     dsp->clear();
-    game->run(*dsp);
+    if (game)
+        game->run(*dsp);
+    else
+        gui->run(*dsp);
     dsp->display();
+    if (core.getDisplay() != dsp)
+        dsp->destroy();
 }
 
-int main(void)
+int arcade_loop(ArcadeCore &ac)
+{
+    ArcadeMainGUI *mainGui = ac.getMainGUI();
+
+    if (!ac.getDisplay()) {
+        LOG_ERR << LAUNCH_TIME_GRAPHICAL_LIBRARY_IS_GAME << std::endl;
+        return 1;
+    }
+    while (true) {
+        if (!ac.canPlay() || mainGui->isVisible())
+            arcade_play(ac, nullptr, ac.getDisplay(), mainGui);
+        else if (ac.getGame())
+            arcade_play(ac, ac.getGame(), ac.getDisplay(), mainGui);
+    }
+    return 0;
+}
+
+int main(int argc, char **argv)
 {
     ArcadeCore ac;
 
-    ac.getLoader().loadFolder(LIBRARY_FOLDER);
-    if (!ac.getLoader().hasMinimum()) {
-        LOG_ERR << "Loader could not load the required minimum libraries "
-        "to start, needed one game library and one display library. Aborting.." << std::endl;
+    if (argc == 1) {
+        LOG_ERR << NO_ARGS << std::endl;
         return 1;
     }
-    // TO REMOVE:
-    ac.inject((IGameModule *) ac.getLoader().getGames()[0], (IDisplayModule *) ac.getLoader().getGraphics()[0]);
-    while (true) {
-        if (!ac.canPlay())
-            arcade_select_menu();
-        else
-            arcade_play(ac.getEventManager(), ac.getGame(), ac.getDisplay());
+    ac.getLoader().loadFolder(LIBRARY_FOLDER);
+    if (!ac.getLoader().loadLibrary(argv[1])) {
+        LOG_ERR << BAD_LAUNCH_TIME_GRAPHICAL_LIBRARY << std::endl;
+        return 1;
     }
-    return 0;
+    LOG << FOUND_LAUNCH_TIME_LIBRARY << " \"" << argv[1] << "\"." << std::endl;
+    if (!ac.getLoader().hasMinimum()) {
+        LOG_ERR << COULD_NOT_LOAD_MINIMUM << std::endl;
+        return 1;
+    }
+    ac.inject(ac.getMainGUI(), dynamic_cast<IDisplayModule *>
+        (ac.getLoader().getModuleByLibraryPath(argv[1])));
+    return arcade_loop(ac);
 }

@@ -100,6 +100,8 @@ void Text::operator=(const Text &text)
 
 Rectangle::Rectangle(const Rectangle &rectangle)
 {
+    this->_colorID = rectangle.getColor();
+    this->_fill = rectangle.isFilled();
     this->_transform = rectangle.getTransform();
 }
 
