@@ -30,6 +30,8 @@ private:
     colorPalette_t _palette = {
         {Color::BACKGROUND, {0, 0, 0, 255}},
         {Color::WHITE, {255, 255, 255, 255}},
+        {Color::YELLOW, {255, 255, 0, 255}},
+        {Color::ORANGE, {255, 100, 20, 255}},
         {Color::PURPLE, {255, 0, 255, 255}},
         {Color::GREEN, {0, 255, 0, 255}},
         {Color::RED, {255, 0, 0, 255}},

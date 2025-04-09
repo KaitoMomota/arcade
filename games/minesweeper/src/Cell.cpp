@@ -2,8 +2,10 @@
 #include "Color.hpp"
 #include "IDisplayModule.hpp"
 #include "Objects.hpp"
+#include <array>
 #include <cstddef>
 #include <iostream>
+#include <string>
 
 Cell::Cell(std::size_t x, std::size_t y) : _x(x), _y(y) {}
 
@@ -66,22 +68,50 @@ bool Cell::shouldRevealAround()
 void Cell::draw(IDisplayModule &dsp)
 {
     Rectangle rect = {};
+    Text text = {};
 
-    rect.getTransform().getPosition().setPosition(_x, _y);
-    rect.getTransform().getSize().setPosition(1.f, 1.f);
+    text.setFontPath("assets/minecraft.ttf");
+    text.getTransform().getPosition().setPosition(_x, _y);
+    text.getTransform().getSize().setPosition(0.1, 1.f);
     switch (_state) {
     case HIDDEN:
-        rect.setColor(Color::PURPLE);
+        text.setText("# ");
+        text.setColor(Color::ColorID::WHITE);
         break;
     case EXPLODED:
-        rect.setColor(Color::RED);
+        text.setText("B ");
+        text.setColor(Color::ColorID::RED);
         break;
     case FLAGGED:
-        rect.setColor(Color::GREEN);
+        text.setText("X ");
+        text.setColor(Color::ColorID::PURPLE);
         break;
     default:
-        rect.setColor(Color::WHITE);
+        std::array<std::string, 9> _char = {
+            "  ",
+            "1 ",
+            "2 ",
+            "3 ",
+            "4 ",
+            "5 ",
+            "6 ",
+            "7 ",
+            "8 "
+        };
+        std::array<Color::ColorID, 9> _color = {
+            Color::ColorID::TRANSPARENT,
+            Color::ColorID::GREEN,
+            Color::ColorID::YELLOW,
+            Color::ColorID::ORANGE,
+            Color::ColorID::ORANGE,
+            Color::ColorID::RED,
+            Color::ColorID::RED,
+            Color::ColorID::PURPLE,
+            Color::ColorID::PURPLE,
+        };
+        text.setText(_char[_bombNeighbourCount]);
+        text.setColor(_color[_bombNeighbourCount]);
         break;
     }
-    dsp.draw(rect);
+    dsp.draw(text);
 }

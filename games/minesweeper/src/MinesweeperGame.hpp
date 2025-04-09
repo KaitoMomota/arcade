@@ -32,9 +32,11 @@ public:
 private:
     CellManager _manager;
     std::size_t _bombCount;
+    std::size_t _flagCount = 0;
     bool _firstMove = true;
     Status _state = INGAME;
     MinesweeperListener _listener;
+    std::size_t _score = 0;
 };
 
 #endif /* MINESWEEPER_GAME_HPP_ */

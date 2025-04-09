@@ -22,8 +22,8 @@
     #include "loader/ArcadeLoader.hpp"
     #include "gui/ArcadeMainGUI.hpp"
 
-    #define WINDOW_X 1400
-    #define WINDOW_Y 600
+    #define WINDOW_X 1600
+    #define WINDOW_Y 900
 
 class ArcadeCore {
     public:
@@ -62,7 +62,8 @@ class ArcadeCore {
                 this->setGraphics(d);
             if (this->currentGame && this->currentDisplay) {
                 gridSize = this->currentGame->getGridSize();
-                this->currentDisplay->setColorPalette(this->currentGame->getColorPalette());
+                this->currentDisplay->setColorPalette(this->currentGame->
+                                                      getColorPalette());
                 this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
             }
         }

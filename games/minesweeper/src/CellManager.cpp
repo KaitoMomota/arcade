@@ -39,7 +39,10 @@ void CellManager::manageLeftClick(std::size_t x, std::size_t y)
 
 void CellManager::manageRightClick(std::size_t x, std::size_t y)
 {
-    std::cerr << "RIGHT CLICK 3" << std::endl;
+    if (x >= _cells.size())
+        return;
+    if (y >= _cells[0].size())
+        return;
     _cells[x][y].onRightClick();
 }
 

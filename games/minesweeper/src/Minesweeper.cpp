@@ -10,7 +10,7 @@ Minesweeper::Minesweeper()
 
 void Minesweeper::init()
 {
-    game = MinesweeperGame(20, 20, 10);
+    game = MinesweeperGame(20, 20, 40);
     _listeners.clear();
     _listeners.push_back(game.getListener());
 }
