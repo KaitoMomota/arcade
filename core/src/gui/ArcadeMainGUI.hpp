@@ -24,6 +24,7 @@ public:
     std::map<Color::ColorID, Color::color_t> getColorPalette();
     std::vector<Listener *> &getGameListeners();
     const Plugin &getPlugin() const;
+    void setBestScore(int) {}
     int getGameCount() const;
     int getGraphicalCount() const;
     int getScore() const;
