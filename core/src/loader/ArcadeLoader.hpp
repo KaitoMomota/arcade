@@ -9,8 +9,10 @@ class ArcadeLoader {
     public:
         bool loadFolder(const std::string &path);
         bool loadLibrary(const std::string &path);
+        bool hasLoaded(const std::string &path);
         bool hasMinimum();
         IModule *getModuleByName(const std::string &name);
+        IModule *getModuleByLibraryPath(const std::string &path);
         std::vector<IModule *> getGraphics();
         std::vector<IModule *> getGames();
         ~ArcadeLoader();

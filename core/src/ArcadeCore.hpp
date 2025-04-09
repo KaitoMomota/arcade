@@ -3,6 +3,19 @@
 
     #define LIBRARY_FOLDER "lib"
 
+    // Errors
+    #define NO_ARGS "Need to specify the graphical library to start the arcade" \
+        " core with."
+    #define BAD_LAUNCH_TIME_GRAPHICAL_LIBRARY "Specified graphical library" \
+        " to start the arcade core with was erroneous, aborting.."
+    #define COULD_NOT_LOAD_MINIMUM "Loader could not load the required " \
+        " minimum libraries to start, needed one game library and one " \
+        " display library. Aborting.."
+    #define LAUNCH_TIME_GRAPHICAL_LIBRARY_IS_GAME "Specified graphical " \
+        " to start the arcade core with was a game module, specify a " \
+        " graphical module, aborting.."
+    #define FOUND_LAUNCH_TIME_LIBRARY "Found specified launch library"
+
     #include "EventManager.hpp"
     #include "IDisplayModule.hpp"
     #include "IGameModule.hpp"

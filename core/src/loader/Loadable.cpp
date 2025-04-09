@@ -1,9 +1,14 @@
 #include <dlfcn.h>
 #include "Loadable.hpp"
 
-Loadable::Loadable(const std::filesystem::path &p)
+Loadable::Loadable(const std::filesystem::path &p) : _p(p)
 {
     this->dl = dlopen(p.c_str(), RTLD_LAZY | RTLD_GLOBAL);
+}
+
+const std::filesystem::path &Loadable::getPath() const
+{
+    return this->_p;
 }
 
 Loadable::~Loadable()
