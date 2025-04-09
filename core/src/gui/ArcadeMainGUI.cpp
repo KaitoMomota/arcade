@@ -17,14 +17,7 @@ void ArcadeMainGUI::init()
 
 void ArcadeMainGUI::run(IDisplayModule &dsp)
 {
-    Rectangle rs;
-
-    rs.getTransform().getPosition().setPosition(0, 0);
-    rs.getTransform().getSize().setX(10);
-    rs.getTransform().getSize().setY(8);
-    rs.setColor(Color::ColorID::PURPLE);
-    dsp.draw(rs);
-
+    this->drawBackground(dsp);
     for (ModuleSelectionButton &btn : this->graphicals)
         btn.draw(dsp);
     for (ModuleSelectionButton &btn : this->games)
@@ -56,20 +49,58 @@ int ArcadeMainGUI::getScore() const
     return 0;
 }
 
+std::vector<ModuleSelectionButton> &ArcadeMainGUI::getGraphicalButtons()
+{
+    return this->graphicals;
+}
+
+std::vector<ModuleSelectionButton> &ArcadeMainGUI::getGameButtons()
+{
+    return this->games;
+}
+
+void ArcadeMainGUI::drawBackground(IDisplayModule &dsp)
+{
+    Rectangle r;
+    std::pair<std::size_t, std::size_t> _gridSize = this->getGridSize();
+
+    r.setColor(Color::ColorID::WHITE);
+    r.getTransform().getSize().setPosition(_gridSize.first, _gridSize.second);
+    dsp.draw(r);
+}
+
+void ArcadeMainGUI::inject()
+{
+    std::vector<IModule *> games = core->getLoader().getGames();
+    std::vector<IModule *> graphics = core->getLoader().getGraphics();
+
+    core->inject((IGameModule *) games[gameCursor], (IDisplayModule *) graphics[graphicalCursor]);
+}
+
 void ArcadeMainGUI::createButtons()
 {
-    Position p(0, 0);
-    Size s(10, 8);
+    Position p(10, 5);
+    Size s(20, 3);
+    int graphicalCount = 0;
+    int gameCount = 0;
 
     this->graphicals.clear();
     this->games.clear();
     for (IModule *m : this->core->getLoader().getGraphics()) {
-        this->graphicals.push_back(ModuleSelectionButton(m, p, s, Color::ColorID::RED));
-        p += Position(0, 10);
+        this->graphicals.push_back(ModuleSelectionButton(m, p, s,
+            Color::ColorID::PURPLE, graphicalCount));
+        p += Position(0, 5);
+        graphicalCount++;
     }
-    p = Position(60, 0);
+    p = Position(40, 5);
     for (IModule *m : this->core->getLoader().getGames()) {
-        this->games.push_back(ModuleSelectionButton(m, p, s, Color::ColorID::PURPLE));
-        p += Position(0, 10);
+        this->games.push_back(ModuleSelectionButton(m, p, s,
+            Color::ColorID::PURPLE, gameCount));
+        p += Position(0, 5);
+        gameCount++;
     }
+    if (graphicalCount > 0)
+        graphicals[0].setColor(Color::RED);
+    if (gameCount > 0)
+        games[0].setColor(Color::RED);
 }

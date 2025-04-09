@@ -70,7 +70,7 @@ void AllegroLibrary::draw(const Text &text)
 
     if (!font)
         return;
-    al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, ALLEGRO_ALIGN_CENTRE, text.getText().c_str());
+    al_draw_text(font, al_map_rgb(m.r, m.g, m.b), xPosition, yPosition, 0, text.getText().c_str());
 }
 
 void AllegroLibrary::draw(const Rectangle &rectangle)

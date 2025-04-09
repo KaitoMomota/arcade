@@ -7,10 +7,10 @@ void arcade_select_menu()
     return;
 }
 
-void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp)
+void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp, GUI *gui)
 {
     m.pollEvents(dsp);
-    m.transmitEvents(nullptr, game);
+    m.transmitEvents(gui, game);
     dsp->clear();
     game->run(*dsp);
     dsp->display();
@@ -31,9 +31,9 @@ int main(void)
     ac.inject(mainGui, (IDisplayModule *) ac.getLoader().getGraphics()[0]);
     while (true) {
         if (!ac.canPlay() || mainGui->isVisible())
-            arcade_play(ac.getEventManager(), mainGui, ac.getDisplay());
+            arcade_play(ac.getEventManager(), mainGui, ac.getDisplay(), mainGui);
         else
-            arcade_play(ac.getEventManager(), ac.getGame(), ac.getDisplay());
+            arcade_play(ac.getEventManager(), ac.getGame(), ac.getDisplay(), mainGui);
     }
     return 0;
 }

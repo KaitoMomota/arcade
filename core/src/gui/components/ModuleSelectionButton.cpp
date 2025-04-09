@@ -1,12 +1,17 @@
 #include "ModuleSelectionButton.hpp"
 
 ModuleSelectionButton::ModuleSelectionButton(IModule *m, const Position &pos,
-    const Size &size, Color::ColorID color)  : GUIButton(pos, size, m->getPlugin().getName() + "-" + m->getPlugin().getVersion(), color)
+    const Size &size, Color::ColorID color, int index)  : GUIButton(pos, size, m->getPlugin().getName() + "-" + m->getPlugin().getVersion(), color)
 {
-    this->module = module;
+    this->index = index;
 }
 
-IModule *ModuleSelectionButton::getModule()
+int ModuleSelectionButton::getIndex() const
 {
-    return this->module;
+    return this->index;
+}
+
+void ModuleSelectionButton::setColor(Color::ColorID _color)
+{
+    rect.setColor(_color);
 }
