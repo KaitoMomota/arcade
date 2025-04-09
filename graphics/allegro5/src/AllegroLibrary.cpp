@@ -1,4 +1,5 @@
 #include "Color.hpp"
+#include <iostream>
 #include "AllegroLibrary.hpp"
 #include <allegro5/allegro.h>
 #include <allegro5/allegro_font.h>
@@ -58,7 +59,6 @@ void AllegroLibrary::draw(const Sprite &sprite)
 
 void AllegroLibrary::draw(const Text &text)
 {
-    // CHANGE HERE FONT Y SIZE
     Text x = text;
 
     x.getTransform().getSize().setY(x.getTransform().getSize().getY() * this->_gridSize.second);
@@ -95,6 +95,7 @@ void AllegroLibrary::display()
 void AllegroLibrary::destroy()
 {
     al_destroy_display(dsp);
+    this->dsp = nullptr;
 }
 
 // Events (Rewrite maybe one day [?])
@@ -137,7 +138,6 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
     return toReturn;
 }
 
-// Keys
 ArcadeKey AllegroLibrary::getArcadeKeyByKeyCode(int keyCode)
 {
     return this->keyMap.contains(keyCode) ? this->keyMap.at(keyCode) :

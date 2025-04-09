@@ -1,18 +1,28 @@
 #include <iostream>
-#include "ArcadeMainGUI.hpp"
 #include "../ArcadeCore.hpp"
-#include "events/ArcadeButtonListener.hpp"
+#include "ArcadeMainGUI.hpp"
 #include "components/ModuleSelectionButton.hpp"
+#include "events/MainGUICursorListener.hpp"
+#include "events/MainGUIDirectionListener.hpp"
+#include "events/MainGUIInjectListener.hpp"
+#include "events/MainGUIVisibilityListener.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
     this->core = core;
-    this->l.push_back(new ArcadeButtonListener());
+    this->l.push_back(new MainGUICursorListener());
+    this->l.push_back(new MainGUIDirectionListener());
+    this->l.push_back(new MainGUIInjectListener());
+    this->l.push_back(new MainGUIVisibilityListener());
 }
 
 void ArcadeMainGUI::init()
 {
     this->createButtons();
+    if (!this->graphicals.empty())
+        graphicals[0].setColor(Color::RED);
+    if (!this->games.empty())
+        games[0].setColor(Color::RED);
 }
 
 void ArcadeMainGUI::run(IDisplayModule &dsp)
@@ -75,6 +85,7 @@ void ArcadeMainGUI::inject()
     std::vector<IModule *> graphics = core->getLoader().getGraphics();
 
     core->inject((IGameModule *) games[gameCursor], (IDisplayModule *) graphics[graphicalCursor]);
+    this->setVisible(false);
 }
 
 void ArcadeMainGUI::createButtons()
@@ -99,8 +110,4 @@ void ArcadeMainGUI::createButtons()
         p += Position(0, 5);
         gameCount++;
     }
-    if (graphicalCount > 0)
-        graphicals[0].setColor(Color::RED);
-    if (gameCount > 0)
-        games[0].setColor(Color::RED);
 }

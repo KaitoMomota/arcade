@@ -68,8 +68,6 @@ class ArcadeCore {
         }
 
         void resetGraphics() {
-            if (this->currentDisplay)
-                this->currentDisplay->destroy();
             this->currentDisplay = nullptr;
         }
 

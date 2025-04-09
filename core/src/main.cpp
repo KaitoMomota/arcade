@@ -7,14 +7,20 @@ void arcade_select_menu()
     return;
 }
 
-void arcade_play(EventManager &m, IGameModule *game, IDisplayModule *dsp, GUI *gui)
+void arcade_play(ArcadeCore &core, IGameModule *game, IDisplayModule *dsp, GUI *gui)
 {
-    m.pollEvents(dsp);
-    m.transmitEvents(gui, game);
+    core.getEventManager().pollEvents(dsp);
+    core.getEventManager().transmitEvents(gui, game);
     dsp->clear();
-    game->run(*dsp);
+    if (game)
+        game->run(*dsp);
+    else
+        gui->run(*dsp);
     dsp->display();
+    if (core.getDisplay() != dsp)
+        dsp->destroy();
 }
+
 
 int main(void)
 {
@@ -28,12 +34,12 @@ int main(void)
         return 1;
     }
     // TO REMOVE:
-    ac.inject(mainGui, (IDisplayModule *) ac.getLoader().getGraphics()[0]);
+    ac.inject(mainGui, (IDisplayModule *) ac.getLoader().getGraphics()[1]);
     while (true) {
         if (!ac.canPlay() || mainGui->isVisible())
-            arcade_play(ac.getEventManager(), mainGui, ac.getDisplay(), mainGui);
-        else
-            arcade_play(ac.getEventManager(), ac.getGame(), ac.getDisplay(), mainGui);
+            arcade_play(ac, nullptr, ac.getDisplay(), mainGui);
+        else if (ac.getGame())
+            arcade_play(ac, ac.getGame(), ac.getDisplay(), mainGui);
     }
     return 0;
 }

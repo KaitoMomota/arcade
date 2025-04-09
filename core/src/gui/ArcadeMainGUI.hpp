@@ -5,11 +5,17 @@
     #include "components/ModuleSelectionButton.hpp"
     #include "../loader/ArcadeLoader.hpp"
 
+    #define INJECT_KEY ArcadeKey::A
+    #define GUI_MENU_KEY ArcadeKey::X
+
 class ArcadeCore;
 
 class ArcadeMainGUI : public GUI {
 public:
     enum CursorDirection {LEFT=0, RIGHT=1};
+    std::size_t graphicalCursor = 0;
+    std::size_t gameCursor = 0;
+    enum CursorDirection direction = ArcadeMainGUI::CursorDirection::LEFT;
     ArcadeMainGUI(ArcadeCore *core);
     ~ArcadeMainGUI() = default;
     void init();
@@ -24,9 +30,6 @@ public:
     std::vector<ModuleSelectionButton> &getGraphicalButtons();
     std::vector<ModuleSelectionButton> &getGameButtons();
     void inject();
-    std::size_t graphicalCursor = 0;
-    std::size_t gameCursor = 0;
-    enum CursorDirection direction = ArcadeMainGUI::CursorDirection::LEFT;
 private:
     void createButtons();
     void drawBackground(IDisplayModule &dsp);

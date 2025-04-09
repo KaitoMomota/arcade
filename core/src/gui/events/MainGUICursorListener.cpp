@@ -1,25 +1,21 @@
 #include <iostream>
 #include "../ArcadeMainGUI.hpp"
-#include "ArcadeButtonListener.hpp"
+#include "MainGUICursorListener.hpp"
 
-void ArcadeButtonListener::onKeyPressed(IGameModule *game, KeyPressedEvent *event)
+void MainGUICursorListener::onKeyPressed(IGameModule *game, KeyPressedEvent *event)
 {
     ArcadeMainGUI *gui = dynamic_cast<ArcadeMainGUI *>(game);
     ArcadeKey eventKey = event->getKey();
 
-    if (eventKey == ArcadeKey::RIGHT)
-        gui->direction = ArcadeMainGUI::CursorDirection::RIGHT;
-    if (eventKey == ArcadeKey::LEFT)
-        gui->direction = ArcadeMainGUI::CursorDirection::LEFT;
-    if (gui->direction == ArcadeMainGUI::CursorDirection::LEFT && (eventKey == ArcadeKey::UP || eventKey == ArcadeKey::DOWN))
+    if (eventKey != ArcadeKey::UP && eventKey != ArcadeKey::DOWN)
+        return;
+    if (gui->direction == ArcadeMainGUI::CursorDirection::LEFT)
         this->onGraphicalCursorChange(gui, event);
-    if (gui->direction == ArcadeMainGUI::CursorDirection::RIGHT && (eventKey == ArcadeKey::UP || eventKey == ArcadeKey::DOWN))
+    if (gui->direction == ArcadeMainGUI::CursorDirection::RIGHT)
         this->onGameCursorChange(gui, event);
-    if (eventKey == ArcadeKey::A)
-        gui->inject();
 }
 
-void ArcadeButtonListener::onGraphicalCursorChange(ArcadeMainGUI *gui,
+void MainGUICursorListener::onGraphicalCursorChange(ArcadeMainGUI *gui,
     KeyPressedEvent *event)
 {
     std::vector<ModuleSelectionButton> &btns = gui->getGraphicalButtons();
@@ -40,7 +36,7 @@ void ArcadeButtonListener::onGraphicalCursorChange(ArcadeMainGUI *gui,
     }
 }
 
-void ArcadeButtonListener::onGameCursorChange(ArcadeMainGUI *gui,
+void MainGUICursorListener::onGameCursorChange(ArcadeMainGUI *gui,
     KeyPressedEvent *event)
 {
     std::vector<ModuleSelectionButton> &btns = gui->getGameButtons();

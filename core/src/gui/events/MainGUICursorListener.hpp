@@ -1,9 +1,10 @@
-#ifndef ARCADEBUTTONLISTENER_HPP_
-    #define ARCADEBUTTONLISTENER_HPP_
+#ifndef MAINGUICURSORLISTENER_HPP_
+    #define MAINGUICURSORLISTENER_HPP_
 
     #include "Listener.hpp"
+    #include "../ArcadeMainGUI.hpp"
 
-class ArcadeButtonListener : public Listener {
+class MainGUICursorListener : public Listener {
 public:
     virtual void onKeyPressed(IGameModule *game, KeyPressedEvent *event);
 private:
@@ -11,4 +12,4 @@ private:
     void onGameCursorChange(ArcadeMainGUI *gui, KeyPressedEvent *event);
 };
 
-#endif /* !ARCADEBUTTONLISTENER_HPP_ */
+#endif /* !MAINGUICURSORLISTENER_HPP_ */
