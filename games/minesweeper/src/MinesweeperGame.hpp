@@ -4,7 +4,9 @@
 #include <cstddef>
 
 #include "CellManager.hpp"
+#include "IDisplayModule.hpp"
 #include "Listener.hpp"
+#include "MinesweeperListener.hpp"
 
 class MinesweeperGame {
 public:
@@ -15,17 +17,24 @@ public:
     };
 
     MinesweeperGame();
-    ~MinesweeperGame();
+    MinesweeperGame(std::size_t x, std::size_t y, std::size_t count);
+    ~MinesweeperGame() = default;
 
     bool isFirstMove() { return _firstMove; }
-    void updateStatus();
+
+    int getScore() const;
+    void checkWin();
     void manageLeftClick(std::size_t x, std::size_t y);
     void manageRightClick(std::size_t x, std::size_t y);
-    Listener *getListener();
+    Listener *getListener() { return &_listener; }
+
+    void draw(IDisplayModule &dsp);
 private:
-    bool _firstMove = true;
     CellManager _manager;
-    Listener _listener;
+    std::size_t _bombCount;
+    bool _firstMove = true;
+    Status _state = INGAME;
+    MinesweeperListener _listener;
 };
 
 #endif /* MINESWEEPER_GAME_HPP_ */

@@ -1,16 +1,22 @@
 #include "Cell.hpp"
+#include "Color.hpp"
+#include "IDisplayModule.hpp"
+#include "Objects.hpp"
 #include <cstddef>
+#include <iostream>
 
 Cell::Cell(std::size_t x, std::size_t y) : _x(x), _y(y) {}
 
 void Cell::onLeftClick()
 {
+    std::cerr << "I'm cell " << _x << " " << _y << ". Got touched !"
+              << std::endl;
     if (this->getStatus() != Cell::HIDDEN)
         return;
     if (this->isBomb())
-        this->reveal();
-    else
         this->explode();
+    else
+        this->reveal();
 }
 
 void Cell::onRightClick()
@@ -53,4 +59,14 @@ bool Cell::shouldRevealAround()
     if (this->isBomb())
         return false;
     return _bombNeighbourCount == 0;
+}
+
+void Cell::draw(IDisplayModule &dsp)
+{
+    Rectangle rect = {};
+
+    rect.getTransform().getPosition().setPosition(_x, _y);
+    rect.getTransform().getSize().setPosition(1.f, 1.f);
+    rect.setColor(Color::WHITE);
+    dsp.draw(rect);
 }

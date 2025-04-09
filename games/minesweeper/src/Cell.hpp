@@ -1,6 +1,7 @@
 #ifndef MINESWEEPER_CELL_HPP_
 #define MINESWEEPER_CELL_HPP_
 
+#include "IDisplayModule.hpp"
 #include <cstddef>
 #include <cstdint>
 
@@ -28,11 +29,13 @@ public:
     { _bombNeighbourCount = count; }
     void safeReveal();
     void explode();
+
+    void draw(IDisplayModule &dsp);
+    std::size_t _x;
+    std::size_t _y;
 protected:
     void reveal();
 private:
-    std::size_t _x;
-    std::size_t _y;
     std::size_t _bombNeighbourCount = 0;
     bool _isBomb = false;
     State _state = HIDDEN;

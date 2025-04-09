@@ -2,6 +2,7 @@
 #define MINESWEEPER_CELL_MANAGER_HPP_
 
 #include "Cell.hpp"
+#include "IDisplayModule.hpp"
 #include <cstddef>
 #include <vector>
 class CellManager {
@@ -19,6 +20,9 @@ public:
                          std::size_t x, std::size_t y);
 
     bool isExploded() { return _isExploded; }
+    bool checkForWin();
+
+    void draw(IDisplayModule &dsp);
 protected:
 private:
     bool _isExploded = false;

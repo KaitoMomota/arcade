@@ -1,9 +1,12 @@
 #include <algorithm>
 #include <cstddef>
+#include <iostream>
 #include <random>
+#include <utility>
 
 #include "CellManager.hpp"
 #include "Cell.hpp"
+#include "IDisplayModule.hpp"
 
 CellManager::CellManager(std::size_t x, std::size_t y)
 {
@@ -16,6 +19,10 @@ CellManager::CellManager(std::size_t x, std::size_t y)
 
 void CellManager::manageLeftClick(std::size_t x, std::size_t y)
 {
+    if (x >= _cells.size())
+        return;
+    if (y >= _cells[0].size())
+        return;
     _cells[x][y].onLeftClick();
     switch (_cells[x][y].getStatus()) {
     case Cell::REVEALED:
@@ -75,6 +82,21 @@ void CellManager::showBombs()
                 cell.explode();
 }
 
+static bool isNeighbouring(std::size_t x0, std::size_t y0,
+                           std::size_t x1, std::size_t y1)
+{
+    std::size_t dx = 0;
+    std::size_t dy = 0;
+
+    if (x0 > x1)
+        std::swap(x0, x1);
+    if (y0 > y1)
+        std::swap(y0, y1);
+    dx = x1 - x0;
+    dy = y1 - y0;
+    return (dx <= 1 && dy <= 1);
+}
+
 void CellManager::setRandomBombs(std::size_t count,
                                   std::size_t x, std::size_t y)
 {
@@ -83,11 +105,44 @@ void CellManager::setRandomBombs(std::size_t count,
 
     for (std::size_t i = 0; i < _cells.size(); i++)
         for (std::size_t j = 0; j < _cells[i].size(); j++)
-            if (i != x && j != y)
-                temp.push_back(&_cells[x][y]);
+            if (!isNeighbouring(x, y, i, j))
+                temp.push_back(&_cells[i][j]);
     std::shuffle(temp.begin(), temp.end(), generator);
     if (count > temp.size())
         count = temp.size();
     for (std::size_t i = 0; i < count; i++)
         temp[i]->setBomb();
+    for (auto &line : _cells) {
+        for (auto &cell : line)
+            if (cell.isBomb())
+                std::cerr << "X";
+            else
+                std::cerr << "O";
+        std::cerr << std::endl;
+    }
+}
+
+bool CellManager::checkForWin()
+{
+    for (auto &line : _cells)
+        for (auto &cell : line) {
+            switch (cell.getStatus()) {
+            case Cell::HIDDEN:
+                if (cell.isBomb())
+                    break;
+                return false;
+            case Cell::EXPLODED:
+                return false;
+            default:
+                break;
+            }
+        }
+    return true;
+}
+
+void CellManager::draw(IDisplayModule &dsp)
+{
+    for (auto &line : _cells)
+        for (auto &cell : line)
+            cell.draw(dsp);
 }
