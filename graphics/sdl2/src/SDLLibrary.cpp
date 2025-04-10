@@ -119,14 +119,14 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
             case SDL_MOUSEBUTTONDOWN:
                 toReturn.push(new MouseButtonPressedEvent(e.button.button == SDL_BUTTON_LEFT ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
-                    (e.button.x * this->width) / this->_gridSize.first,
-                    (e.button.y * this->height) / this->_gridSize.second));
+                    (e.button.x * this->_gridSize.first) / this->width,
+                    (e.button.y * this->_gridSize.second) / this->height));
                 break;
             case SDL_MOUSEBUTTONUP:
                 toReturn.push(new MouseButtonReleasedEvent(e.button.button == SDL_BUTTON_LEFT ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
-                    (e.button.x * this->width) / this->_gridSize.first,
-                    (e.button.y * this->height) / this->_gridSize.second));
+                    (e.button.x * this->_gridSize.first) / this->width,
+                    (e.button.y * this->_gridSize.second) / this->height));
                     break;
             case SDL_KEYUP:
                 toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
@@ -138,8 +138,8 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
                 break;
             case SDL_MOUSEMOTION:
                 toReturn.push(new MouseMoveEvent(Position(
-                    (e.motion.x * this->width) / this->_gridSize.first,
-                    (e.motion.y * this->height) / this->_gridSize.second)));
+                    (e.motion.x * this->_gridSize.first) / this->width,
+                    (e.motion.y * this->_gridSize.second) / this->height)));
                 break;
             case SDL_QUIT:
                 toReturn.push(new WindowClosedEvent());

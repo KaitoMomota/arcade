@@ -113,14 +113,14 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
             case ALLEGRO_EVENT_MOUSE_BUTTON_DOWN:
                 toReturn.push(new MouseButtonPressedEvent(e.mouse.button == 1 ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
-                    (e.mouse.x * this->width) / this->_gridSize.first,
-                    (e.mouse.y * this->height) / this->_gridSize.second));
+                    (e.mouse.x * this->_gridSize.first) / this->width,
+                    (e.mouse.y * this->_gridSize.second) / this->height));
                 break;
             case ALLEGRO_EVENT_MOUSE_BUTTON_UP:
                 toReturn.push(new MouseButtonReleasedEvent(e.mouse.button == 1 ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
-                    (e.mouse.x * this->width) / this->_gridSize.first,
-                    (e.mouse.y * this->height) / this->_gridSize.second));
+                    (e.mouse.x * this->_gridSize.first) / this->width,
+                    (e.mouse.y * this->_gridSize.second) / this->height));
                 break;
             case ALLEGRO_EVENT_KEY_UP:
                 toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
@@ -132,8 +132,8 @@ std::queue<IEvent *> AllegroLibrary::pollEvents()
                 break;
             case ALLEGRO_EVENT_MOUSE_AXES:
                 toReturn.push(new MouseMoveEvent(Position(
-                    (e.mouse.x * this->width) / this->_gridSize.first,
-                    (e.mouse.y * this->height) / this->_gridSize.second)));
+                    (e.mouse.x * this->_gridSize.first) / this->width,
+                    (e.mouse.y * this->_gridSize.second) / this->height)));
                 break;
             case ALLEGRO_EVENT_DISPLAY_CLOSE:
                 toReturn.push(new WindowClosedEvent());

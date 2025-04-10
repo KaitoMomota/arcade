@@ -42,11 +42,13 @@ public:
     TFont cacheFont(const Text &f) {
         TFont font;
         std::string fontPath = f.getFontPath();
+        int fontSize = f.getTransform().getSize().getY();
+        std::pair<std::string, int> key = std::make_pair(fontPath, fontSize);
     
-        if (this->_fontCache.contains(fontPath))
-            return this->_fontCache[fontPath];
+        if (this->_fontCache.contains(key))
+            return this->_fontCache[key];
         font = this->createFont(f);
-        this->_fontCache[fontPath] = font;
+        this->_fontCache[key] = font;
         return font;
     }
 protected:
@@ -73,7 +75,7 @@ protected:
     virtual void deleteFont(TFont font) = 0;
 private:
     std::map<std::string, TSprite> _spriteCache;
-    std::map<std::string, TFont> _fontCache;
+    std::map<std::pair<std::string, int>, TFont> _fontCache;
 };
 
 #endif /* !CACHEMANAGER_HPP_ */
