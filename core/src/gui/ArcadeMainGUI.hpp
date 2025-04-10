@@ -5,8 +5,8 @@
     #include "components/ModuleSelectionButton.hpp"
     #include "../loader/ArcadeLoader.hpp"
 
-    #define INJECT_KEY ArcadeKey::A
-    #define GUI_MENU_KEY ArcadeKey::X
+    #define INJECT_KEY ArcadeKey::RETURN
+    #define GUI_MENU_KEY ArcadeKey::ESCAPE
 
 class ArcadeCore;
 

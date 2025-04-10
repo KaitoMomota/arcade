@@ -32,7 +32,9 @@ void NCursesDisplayModule::init(int x, int y)
     // Starts the color
     (void) start_color();
     // getch is non-blocking
-    (void) nodelay(stdscr, true);
+    (void) timeout(30);
+    //(void) raw();
+    (void) set_escdelay(20);
     mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, NULL);
     mouseinterval(0);
 }
@@ -212,7 +214,10 @@ void NCursesDisplayModule::manageEvents()
 }
 
 static const std::map<int, ArcadeKey> _keyEvents = {
+    {'\n', RETURN},
+    {'\r', RETURN},
     {KEY_ENTER, RETURN},
+    {27, ESCAPE},
     {KEY_BACKSPACE, BACKSPACE},
     {KEY_BTAB, TAB},
     {' ', SPACE},
@@ -332,8 +337,9 @@ static const std::map<int, ArcadeKey> _keyEvents = {
 
 ArcadeKey NCursesDisplayModule::getArcadeKeyByKeyCode(int code)
 {
-    if (_keyEvents.contains(code))
+    if (_keyEvents.contains(code)) {
         return _keyEvents.at(code);
+    }
     return UNKNOWN;
 }
 
@@ -361,7 +367,6 @@ void NCursesDisplayModule::manageSingleMouseEvent()
     event.x -= x_off;
     event.x /= 2;
     event.y -= y_off;
-    std::cerr << "Mouse (" << event.x << ", " << event.y << ")" << std::endl;
     if (result == ERR)
         return;
     switch (event.bstate) {
