@@ -68,35 +68,34 @@ bool Cell::shouldRevealAround()
 void Cell::draw(IDisplayModule &dsp)
 {
     Rectangle rect = {};
-    Text text = {};
+    Sprite sprite;
 
-    text.setFontPath("assets/minecraft.ttf");
-    text.getTransform().getPosition().setPosition(_x, _y);
-    text.getTransform().getSize().setPosition(0.1, 1.f);
+    sprite.getTransform().getPosition().setPosition(_x, _y);
+    sprite.getTransform().getSize().setPosition(1.f, 1.f);
     switch (_state) {
     case HIDDEN:
-        text.setText("# ");
-        text.setColor(Color::ColorID::WHITE);
+        sprite.setAssetPath("assets/minesweeper/hidden");
+        sprite.setColor(Color::ColorID::WHITE);
         break;
     case EXPLODED:
-        text.setText("R ");
-        text.setColor(Color::ColorID::RED);
+        sprite.setAssetPath("assets/minesweeper/exploded");
+        sprite.setColor(Color::ColorID::RED);
         break;
     case FLAGGED:
-        text.setText("X ");
-        text.setColor(Color::ColorID::PURPLE);
+        sprite.setAssetPath("assets/minesweeper/flag");
+        sprite.setColor(Color::ColorID::PURPLE);
         break;
     default:
         std::array<std::string, 9> _char = {
-            "  ",
-            "1 ",
-            "2 ",
-            "3 ",
-            "4 ",
-            "5 ",
-            "6 ",
-            "7 ",
-            "8 "
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
         };
         std::array<Color::ColorID, 9> _color = {
             Color::ColorID::TRANSPARENT,
@@ -109,9 +108,9 @@ void Cell::draw(IDisplayModule &dsp)
             Color::ColorID::PURPLE,
             Color::ColorID::PURPLE,
         };
-        text.setText(_char[_bombNeighbourCount]);
-        text.setColor(_color[_bombNeighbourCount]);
+        sprite.setAssetPath("assets/minesweeper/" + _char[_bombNeighbourCount]);
+        sprite.setColor(_color[_bombNeighbourCount]);
         break;
     }
-    dsp.draw(text);
+    dsp.draw(sprite);
 }

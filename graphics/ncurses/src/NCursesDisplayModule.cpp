@@ -106,11 +106,12 @@ void NCursesDisplayModule::draw(const Sprite &sprite)
 {
     const Position &pos = sprite.getTransform().getPosition();
     std::vector<std::string> text = _cacheManager.cacheSprite(sprite);
+    short color_nbr = NCURSES_COLOR_NUMBER(sprite.getColor(), Color::BACKGROUND);
 
-    attron(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
+    attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < text.size(); i++)
         mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, text[i].c_str());
-    attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
+    attroff(COLOR_PAIR(color_nbr));
 }
 
 void NCursesDisplayModule::draw(const Rectangle &rect)

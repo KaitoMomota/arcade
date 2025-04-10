@@ -30,6 +30,16 @@ const Transform &Sprite::getTransform() const
     return this->_transform;
 }
 
+void Sprite::setColor(const Color::ColorID color)
+{
+    this->_color = color;
+}
+
+const Color::ColorID &Sprite::getColor() const
+{
+    return this->_color;
+}
+
 void Sprite::operator=(const Sprite &other)
 {
     this->_assetPath = other.getAssetPath();
