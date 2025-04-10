@@ -10,9 +10,10 @@ Minesweeper::Minesweeper()
 
 void Minesweeper::init()
 {
-    game = MinesweeperGame(20, 20, 40);
+    game = MinesweeperGame(20, 20, 10);
     _listeners.clear();
     _listeners.push_back(game.getListener());
+    _listeners.push_back(&this->restartListener);
 }
 
 void Minesweeper::run(IDisplayModule &dsp)
@@ -34,7 +35,6 @@ void Minesweeper::manageLeftClick(std::size_t x, std::size_t y)
 
 void Minesweeper::manageRightClick(std::size_t x, std::size_t y)
 {
-    std::cerr << "RIGHT CLICK 1" << std::endl;
     game.manageRightClick(x, y);
 }
 

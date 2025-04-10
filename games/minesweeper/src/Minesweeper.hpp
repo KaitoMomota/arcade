@@ -5,6 +5,7 @@
 #include "IGameModule.hpp"
 #include "IModule.hpp"
 #include "MinesweeperGame.hpp"
+#include "MinesweeperListener.hpp"
 
 typedef std::pair<std::size_t, std::size_t> gridSize_t;
 typedef std::map<Color::ColorID, Color::color_t> colorPalette_t;
@@ -26,7 +27,7 @@ public:
     void manageRightClick(std::size_t x, std::size_t y);
 private:
     Plugin pl = Plugin("Minesweeper", "0.0.1", "Mani Gillier", "");
-    gridSize_t _gridSize = {20, 20};
+    gridSize_t _gridSize = {20, 24};
     colorPalette_t _palette = {
         {Color::BACKGROUND, {0, 0, 0, 255}},
         {Color::WHITE, {255, 255, 255, 255}},
@@ -39,6 +40,7 @@ private:
     std::vector<Listener *> _listeners = {};
 
     MinesweeperGame game;
+    MinesweeperRestartListener restartListener;
 };
 
 #endif /* MINESWEEPER_HPP_ */

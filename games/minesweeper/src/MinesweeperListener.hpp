@@ -8,4 +8,9 @@ public:
     void onMouseButtonPressed(IGameModule *, MouseButtonPressedEvent *) override;
 };
 
+class MinesweeperRestartListener : public Listener {
+public:
+    void onKeyPressed(IGameModule *, KeyPressedEvent *) override;
+};
+
 #endif /* MINESWEEPER_LISTENER_HPP_ */

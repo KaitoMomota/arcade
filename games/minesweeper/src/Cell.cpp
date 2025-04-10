@@ -79,7 +79,7 @@ void Cell::draw(IDisplayModule &dsp)
         text.setColor(Color::ColorID::WHITE);
         break;
     case EXPLODED:
-        text.setText("B ");
+        text.setText("R ");
         text.setColor(Color::ColorID::RED);
         break;
     case FLAGGED:
