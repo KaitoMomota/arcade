@@ -109,6 +109,14 @@ void NCursesDisplayModule::draw(const Sprite &sprite)
 
 void NCursesDisplayModule::draw(const Rectangle &rect)
 {
+    if (rect.isFilled())
+        drawFilledRect(rect);
+    else
+        drawNotFilledRect(rect);
+}
+
+void NCursesDisplayModule::drawFilledRect(const Rectangle &rect)
+{
     const Position &pos = rect.getTransform().getPosition();
     const Size &size = rect.getTransform().getSize();
     std::string str = {};
@@ -119,6 +127,47 @@ void NCursesDisplayModule::draw(const Rectangle &rect)
     attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < size.getY(); i++)
         mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, str.c_str());
+    attroff(COLOR_PAIR(color_nbr));
+}
+void NCursesDisplayModule::drawNotFilledRect(const Rectangle &rect)
+{
+    const Position &pos = rect.getTransform().getPosition();
+    const Size &size = rect.getTransform().getSize();
+    short color_nbr = NCURSES_COLOR_NUMBER(rect.getColor(), Color::BACKGROUND);
+
+    attron(COLOR_PAIR(color_nbr));
+    for (std::size_t i = 0; i < size.getX() * 2; i++) {
+        if (i == 0) {
+            mvaddch(pos.getY() + y_off, i + (pos.getX() * 2) + x_off,
+                    ACS_ULCORNER);
+            mvaddch(pos.getY() + size.getY() - 1 + y_off,
+                    i + (pos.getX() * 2) + x_off,
+                    ACS_LLCORNER);
+            continue;
+        }
+        if (i == size.getX() * 2 - 1) {
+            mvaddch(pos.getY() + y_off, i + (pos.getX() * 2) + x_off,
+                    ACS_URCORNER);
+            mvaddch(pos.getY() + size.getY() - 1 + y_off,
+                    i + (pos.getX() * 2) + x_off,
+                    ACS_LRCORNER);
+            continue;
+        }
+        mvaddch(pos.getY() + y_off, i + (pos.getX() * 2) + x_off,
+                ACS_HLINE);
+        mvaddch(pos.getY() + size.getY() - 1 + y_off,
+                i + (pos.getX() * 2) + x_off,
+                ACS_HLINE);
+    }
+    for (std::size_t i = 0; i < size.getY(); i++) {
+        if (i == 0)
+            continue;
+        if (i == size.getY() - 1)
+            continue;
+        mvaddch(i + y_off + pos.getY(), pos.getX() * 2 + x_off, ACS_VLINE);
+        mvaddch(i + y_off + pos.getY(), (pos.getX() + size.getX()) * 2 + x_off - 1,
+                ACS_VLINE);
+    }
     attroff(COLOR_PAIR(color_nbr));
 }
 
