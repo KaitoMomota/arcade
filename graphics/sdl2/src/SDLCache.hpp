@@ -26,11 +26,14 @@ public:
     TTF_Font *cacheFont(const Text &f, SDL_Renderer *renderer) {
         TTF_Font *font;
         std::string fontPath = f.getFontPath();
-    
-        if (this->_fontCache.contains(fontPath))
-            return this->_fontCache[fontPath];
+        int fontSize = f.getTransform().getSize().getY();
+        std::pair<std::string, int> key = std::make_pair(fontPath, fontSize);
+
+        (void) renderer;
+        if (this->_fontCache.contains(key))
+            return this->_fontCache[key];
         font = this->createFont(f, renderer);
-        this->_fontCache[fontPath] = font;
+        this->_fontCache[key] = font;
         return font;
     }
 
@@ -40,7 +43,7 @@ public:
     void reset();
 private:
     std::map<std::string, SDL_Texture *> _spriteCache;
-    std::map<std::string, TTF_Font *> _fontCache;
+    std::map<std::pair<std::string, int>, TTF_Font *> _fontCache;
 };
 
 #endif /* !SDLCACHE_HPP_ */
