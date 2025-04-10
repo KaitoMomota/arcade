@@ -7,6 +7,7 @@
 #include "events/MainGUIDirectionListener.hpp"
 #include "events/MainGUIInjectListener.hpp"
 #include "events/MainGUIVisibilityListener.hpp"
+#include "events/WindowCloseCoreListener.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
@@ -15,6 +16,7 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     this->l.push_back(new MainGUIDirectionListener());
     this->l.push_back(new MainGUIInjectListener());
     this->l.push_back(new MainGUIVisibilityListener());
+    this->l.push_back(new WindowCloseCoreListener());
 }
 
 void ArcadeMainGUI::init()

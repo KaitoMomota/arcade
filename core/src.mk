@@ -5,6 +5,7 @@ LOCAL_SRC := \
 	gui/events/MainGUIDirectionListener.cpp \
 	gui/events/MainGUIInjectListener.cpp \
 	gui/events/MainGUIVisibilityListener.cpp \
+	gui/events/WindowCloseCoreListener.cpp \
 	gui/GUIButton.cpp \
 	loader/ArcadeLoader.cpp \
 	loader/Loadable.cpp \
