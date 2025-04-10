@@ -1,4 +1,5 @@
 #include "Color.hpp"
+#include <allegro5/bitmap.h>
 #include <iostream>
 #include "AllegroLibrary.hpp"
 #include <allegro5/allegro.h>
@@ -54,7 +55,15 @@ void AllegroLibrary::draw(const Sprite &sprite)
 
     if (!img)
         return;
-    al_draw_bitmap(img, xPosition, yPosition, 0);
+    std::size_t img_width = al_get_bitmap_width(img);
+    std::size_t img_height = al_get_bitmap_height(img);
+    double xSize = sprite.getTransform().getSize().getX()
+        * this->width / this->_gridSize.first;
+    double ySize = sprite.getTransform().getSize().getY()
+        * this->height / this->_gridSize.second;
+
+    al_draw_scaled_bitmap(img, 0, 0, img_width, img_height,
+                          xPosition, yPosition, xSize, ySize, 0);
 }
 
 void AllegroLibrary::draw(const Text &text)
