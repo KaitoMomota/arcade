@@ -54,12 +54,23 @@ class ArcadeCore {
         }
 
         void inject(IGameModule *g, IDisplayModule *d) {
-            std::pair<std::size_t, std::size_t> gridSize;
-
             if (g && g != this->currentGame)
                 this->setGame(g);
             if (d && d != this->currentDisplay)
                 this->setGraphics(d);
+            this->updateDisplay();
+        }
+
+        void updateDisplay() {
+            std::pair<std::size_t, std::size_t> gridSize;
+
+            if (mainGui->isVisible() && this->currentDisplay) {
+                gridSize = this->mainGui->getGridSize();
+                this->currentDisplay->setColorPalette(this->mainGui->
+                                                      getColorPalette());
+                this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
+                return;
+            }
             if (this->currentGame && this->currentDisplay) {
                 gridSize = this->currentGame->getGridSize();
                 this->currentDisplay->setColorPalette(this->currentGame->

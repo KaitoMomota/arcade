@@ -57,6 +57,11 @@ const Plugin &ArcadeMainGUI::getPlugin() const
     return pl;
 }
 
+void ArcadeMainGUI::update() const
+{
+    this->core->updateDisplay();
+}
+
 int ArcadeMainGUI::getScore() const
 {
     return 0;
