@@ -52,13 +52,26 @@ public:
     const Transform &getTransform() const;
     
     /**
+     * Set sprite color
+     * @param color
+     */
+    void setColor(const Color::ColorID color);
+
+    /**
+     * Get current sprite color as const
+     * @return sprite color
+     */
+    const Color::ColorID &getColor() const;
+
+    /**
      * Sets its asset path and transform to the `other` path and transform
      * @param other The sprite whose values will be copied.
      */
     void operator=(const Sprite &other);
 private:
-    std::string _assetPath;
+    std::string _assetPath = {};
     Transform _transform = {};
+    Color::ColorID _color = {};
 };
 
 /**

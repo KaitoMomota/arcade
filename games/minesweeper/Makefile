@@ -1,6 +1,7 @@
 NAME	:= arcade_minesweeper.so
 
-LOCAL_SRC	:=
+LOCAL_SRC	:= Cell.cpp CellManager.cpp\
+ Minesweeper.cpp MinesweeperGame.cpp MinesweeperListener.cpp
 LOCAL_SRC	:= $(addprefix src/, $(LOCAL_SRC))
 
 SRC	+= $(LOCAL_SRC)

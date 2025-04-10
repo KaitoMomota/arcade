@@ -1,3 +1,4 @@
+#include <clocale>
 #include <cstddef>
 #include <cstdint>
 #include <fstream>
@@ -5,6 +6,7 @@
 #include <iostream>
 #include <ncurses.h>
 #include <ostream>
+#include <string>
 #include <sys/select.h>
 #include <unistd.h>
 
@@ -37,6 +39,7 @@ void NCursesDisplayModule::init(int x, int y)
     (void) set_escdelay(20);
     mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, NULL);
     mouseinterval(0);
+    setlocale(LC_ALL, "en_US.UTF-8");
 }
 
 void NCursesDisplayModule::destroy()
@@ -94,7 +97,8 @@ void NCursesDisplayModule::draw(const Text &text)
     short color_nbr = NCURSES_COLOR_NUMBER(text.getColor(), Color::BACKGROUND);
 
     attron(COLOR_PAIR(color_nbr));
-    mvaddstr(pos.getY() + y_off, pos.getX() * 2 + x_off, text.getText().c_str());
+    mvaddstr(pos.getY() + y_off, pos.getX() * 2 + x_off,
+              text.getText().c_str());
     attroff(COLOR_PAIR(color_nbr));
 }
 
@@ -102,11 +106,12 @@ void NCursesDisplayModule::draw(const Sprite &sprite)
 {
     const Position &pos = sprite.getTransform().getPosition();
     std::vector<std::string> text = _cacheManager.cacheSprite(sprite);
+    short color_nbr = NCURSES_COLOR_NUMBER(sprite.getColor(), Color::BACKGROUND);
 
-    attron(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
+    attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < text.size(); i++)
         mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, text[i].c_str());
-    attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::WHITE, Color::BACKGROUND)));
+    attroff(COLOR_PAIR(color_nbr));
 }
 
 void NCursesDisplayModule::draw(const Rectangle &rect)
@@ -375,6 +380,12 @@ void NCursesDisplayModule::manageSingleMouseEvent()
         break;
     case BUTTON1_RELEASED:
         _currentEvents.push(new MouseButtonReleasedEvent(MOUSE1, event.x, event.y));
+        break;
+    case BUTTON3_PRESSED:
+        _currentEvents.push(new MouseButtonPressedEvent(MOUSE2, event.x, event.y));
+        break;
+    case BUTTON3_RELEASED:
+        _currentEvents.push(new MouseButtonReleasedEvent(MOUSE2, event.x, event.y));
         break;
     default:
         break;
