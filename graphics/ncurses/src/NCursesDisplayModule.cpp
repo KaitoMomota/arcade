@@ -32,7 +32,9 @@ void NCursesDisplayModule::init(int x, int y)
     // Starts the color
     (void) start_color();
     // getch is non-blocking
-    (void) nodelay(stdscr, true);
+    (void) timeout(30);
+    //(void) raw();
+    (void) set_escdelay(20);
     mousemask(ALL_MOUSE_EVENTS | REPORT_MOUSE_POSITION, NULL);
     mouseinterval(0);
 }
@@ -109,6 +111,14 @@ void NCursesDisplayModule::draw(const Sprite &sprite)
 
 void NCursesDisplayModule::draw(const Rectangle &rect)
 {
+    if (rect.isFilled())
+        drawFilledRect(rect);
+    else
+        drawNotFilledRect(rect);
+}
+
+void NCursesDisplayModule::drawFilledRect(const Rectangle &rect)
+{
     const Position &pos = rect.getTransform().getPosition();
     const Size &size = rect.getTransform().getSize();
     std::string str = {};
@@ -119,6 +129,47 @@ void NCursesDisplayModule::draw(const Rectangle &rect)
     attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < size.getY(); i++)
         mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, str.c_str());
+    attroff(COLOR_PAIR(color_nbr));
+}
+void NCursesDisplayModule::drawNotFilledRect(const Rectangle &rect)
+{
+    const Position &pos = rect.getTransform().getPosition();
+    const Size &size = rect.getTransform().getSize();
+    short color_nbr = NCURSES_COLOR_NUMBER(rect.getColor(), Color::BACKGROUND);
+
+    attron(COLOR_PAIR(color_nbr));
+    for (std::size_t i = 0; i < size.getX() * 2; i++) {
+        if (i == 0) {
+            mvaddch(pos.getY() + y_off, i + (pos.getX() * 2) + x_off,
+                    ACS_ULCORNER);
+            mvaddch(pos.getY() + size.getY() - 1 + y_off,
+                    i + (pos.getX() * 2) + x_off,
+                    ACS_LLCORNER);
+            continue;
+        }
+        if (i == size.getX() * 2 - 1) {
+            mvaddch(pos.getY() + y_off, i + (pos.getX() * 2) + x_off,
+                    ACS_URCORNER);
+            mvaddch(pos.getY() + size.getY() - 1 + y_off,
+                    i + (pos.getX() * 2) + x_off,
+                    ACS_LRCORNER);
+            continue;
+        }
+        mvaddch(pos.getY() + y_off, i + (pos.getX() * 2) + x_off,
+                ACS_HLINE);
+        mvaddch(pos.getY() + size.getY() - 1 + y_off,
+                i + (pos.getX() * 2) + x_off,
+                ACS_HLINE);
+    }
+    for (std::size_t i = 0; i < size.getY(); i++) {
+        if (i == 0)
+            continue;
+        if (i == size.getY() - 1)
+            continue;
+        mvaddch(i + y_off + pos.getY(), pos.getX() * 2 + x_off, ACS_VLINE);
+        mvaddch(i + y_off + pos.getY(), (pos.getX() + size.getX()) * 2 + x_off - 1,
+                ACS_VLINE);
+    }
     attroff(COLOR_PAIR(color_nbr));
 }
 
@@ -163,7 +214,10 @@ void NCursesDisplayModule::manageEvents()
 }
 
 static const std::map<int, ArcadeKey> _keyEvents = {
+    {'\n', RETURN},
+    {'\r', RETURN},
     {KEY_ENTER, RETURN},
+    {27, ESCAPE},
     {KEY_BACKSPACE, BACKSPACE},
     {KEY_BTAB, TAB},
     {' ', SPACE},
@@ -283,8 +337,9 @@ static const std::map<int, ArcadeKey> _keyEvents = {
 
 ArcadeKey NCursesDisplayModule::getArcadeKeyByKeyCode(int code)
 {
-    if (_keyEvents.contains(code))
+    if (_keyEvents.contains(code)) {
         return _keyEvents.at(code);
+    }
     return UNKNOWN;
 }
 
@@ -312,7 +367,6 @@ void NCursesDisplayModule::manageSingleMouseEvent()
     event.x -= x_off;
     event.x /= 2;
     event.y -= y_off;
-    std::cerr << "Mouse (" << event.x << ", " << event.y << ")" << std::endl;
     if (result == ERR)
         return;
     switch (event.bstate) {
