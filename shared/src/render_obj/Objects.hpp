@@ -187,7 +187,7 @@ public:
 private:
     Transform _transform = {};
     Color::ColorID _colorID;
-    bool _fill = false;
+    bool _fill = true;
 };
 
 #endif /* !OBJECTS_HPP_ */

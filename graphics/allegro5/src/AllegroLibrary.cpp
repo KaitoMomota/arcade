@@ -83,8 +83,12 @@ void AllegroLibrary::draw(const Rectangle &rectangle)
     double width = (s.getX() * this->width) / this->_gridSize.first;
     double height = (s.getY() * this->height) / this->_gridSize.second;
 
-    al_draw_filled_rectangle(xPosition, yPosition, xPosition + width,
+    if (rectangle.isFilled())
+        al_draw_filled_rectangle(xPosition, yPosition, xPosition + width,
         yPosition + height, al_map_rgb(m.r, m.g, m.b));
+    else
+        al_draw_rectangle(xPosition, yPosition, xPosition + width,
+            yPosition + height, al_map_rgb(m.r, m.g, m.b), 4);
 }
 
 void AllegroLibrary::display()
