@@ -28,18 +28,20 @@ void SDLLibrary::draw(const Sprite &sprite)
 {
     SDL_Texture *txt = this->cache.cacheSprite(sprite, this->renderer);
     const Position &p = sprite.getTransform().getPosition();
+    const Size &s = sprite.getTransform().getSize();
     int width = 0;
     int height = 0;
     double xPosition = (p.getX() * this->width) / this->_gridSize.first;
     double yPosition = (p.getY() * this->height) / this->_gridSize.second;
-    SDL_Rect texr;
+    SDL_Rect dstrect;
 
-    SDL_QueryTexture(txt, NULL, NULL, &width, &height);
-    texr = (SDL_Rect) {
+    width = this->width * s.getX() / this->_gridSize.first;
+    height = this->height * s.getY() / this->_gridSize.second;
+    dstrect = (SDL_Rect) {
         .x = (int) xPosition, .y = (int) yPosition, .w = (int) width,
         .h = (int) height, 
     };
-    SDL_RenderCopy(this->renderer, txt, NULL, &texr);
+    SDL_RenderCopy(this->renderer, txt, NULL, &dstrect);
 }
 
 void SDLLibrary::draw(const Text &text)
