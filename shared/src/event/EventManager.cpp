@@ -35,8 +35,10 @@ void EventManager::registerListener(Listener *listener)
 void EventManager::unregisterListener(Listener *listener)
 {
     for (auto it = this->_listeners.begin(); it != this->_listeners.end(); it++) {
-        if (*it == listener)
+        if (*it == listener) {
             this->_listeners.erase(it);
+            break;
+        }
     }
 }
 
