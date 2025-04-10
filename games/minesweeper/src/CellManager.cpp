@@ -41,6 +41,9 @@ void CellManager::manageRightClick(std::size_t x, std::size_t y)
         return;
     if (y >= _cells[0].size())
         return;
+    if (_flagCount == _bombCount
+        && _cells[x][y].getStatus() != Cell::FLAGGED)
+        return;
     _cells[x][y].onRightClick();
     switch (_cells[x][y].getStatus()) {
     case Cell::HIDDEN:
@@ -124,6 +127,7 @@ void CellManager::setRandomBombs(std::size_t count,
     std::shuffle(temp.begin(), temp.end(), generator);
     if (count > temp.size())
         count = temp.size();
+    _bombCount = count;
     for (std::size_t i = 0; i < count; i++)
         temp[i]->setBomb();
     computeBombNeighbourCount();
@@ -173,6 +177,7 @@ bool CellManager::checkForWin()
         for (auto &cell : line) {
             switch (cell.getStatus()) {
             case Cell::HIDDEN:
+            case Cell::FLAGGED:
                 if (cell.isBomb())
                     break;
                 return false;

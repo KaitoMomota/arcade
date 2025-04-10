@@ -31,6 +31,7 @@ public:
 protected:
 private:
     std::size_t _flagCount = 0;
+    std::size_t _bombCount = 0;
     bool _isExploded = false;
     std::vector<std::vector<Cell>> _cells = {};
 };
