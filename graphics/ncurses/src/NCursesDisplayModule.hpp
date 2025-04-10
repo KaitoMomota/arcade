@@ -44,6 +44,8 @@ protected:
     void manageSingleEvent(int c);
     void manageSingleMouseEvent();
     void loadColorPalette(void);
+    void drawFilledRect(const Rectangle &rectangle);
+    void drawNotFilledRect(const Rectangle &rectangle);
 private:
     Plugin _plugin = Plugin("ncurses", "0.0.1", "Mani Gillier", "");
     NCursesCacheManager _cacheManager = {};
