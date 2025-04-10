@@ -92,10 +92,10 @@ void ArcadeMainGUI::inject()
     std::vector<IModule *> games = core->getLoader().getGames();
     std::vector<IModule *> graphics = core->getLoader().getGraphics();
 
+    this->setVisible(false);
     core->inject((IGameModule *) games[gameCursor], (IDisplayModule *) graphics[graphicalCursor]);
     LOG << "Switching to (Game: " << games[gameCursor]->getPlugin().getName() << ", Graphics: " <<
         graphics[graphicalCursor]->getPlugin().getName() << ")." << std::endl;
-    this->setVisible(false);
 }
 
 void ArcadeMainGUI::createButtons()
