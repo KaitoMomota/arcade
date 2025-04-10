@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <cstddef>
-#include <iostream>
 #include <random>
 #include <utility>
 
@@ -26,7 +25,6 @@ void CellManager::manageLeftClick(std::size_t x, std::size_t y)
     _cells[x][y].onLeftClick();
     switch (_cells[x][y].getStatus()) {
     case Cell::REVEALED:
-        std::cerr << "REVEALING" << std::endl;
         this->safeRevealCell(x, y);
         break;
     case Cell::EXPLODED:

@@ -1,8 +1,6 @@
 #include "MinesweeperGame.hpp"
 #include "Color.hpp"
 #include "IDisplayModule.hpp"
-#include "Minesweeper.hpp"
-#include <iostream>
 #include <sstream>
 
 MinesweeperGame::MinesweeperGame()
@@ -24,7 +22,6 @@ void MinesweeperGame::manageLeftClick(std::size_t x, std::size_t y)
     }
     _manager.manageLeftClick(x, y);
     if (_manager.isExploded()) {
-        std::cerr << "EXPLODED" << std::endl;
         _state = LOSE;
         return;
     }
@@ -45,7 +42,6 @@ void MinesweeperGame::checkWin()
     bool won = _manager.checkForWin();
 
     if (won) {
-        std::cerr << "WON !" << std::endl;
         _state = VICTORY;
         return;
     }

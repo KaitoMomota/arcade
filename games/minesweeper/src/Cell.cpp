@@ -4,15 +4,12 @@
 #include "Objects.hpp"
 #include <array>
 #include <cstddef>
-#include <iostream>
 #include <string>
 
 Cell::Cell(std::size_t x, std::size_t y) : _x(x), _y(y) {}
 
 void Cell::onLeftClick()
 {
-    std::cerr << "I'm cell " << _x << " " << _y << ". Got touched !"
-              << std::endl;
     if (this->getStatus() != Cell::HIDDEN)
         return;
     if (this->isBomb())
@@ -23,8 +20,6 @@ void Cell::onLeftClick()
 
 void Cell::onRightClick()
 {
-    std::cerr << "I'm cell " << _x << " " << _y << ". Got RIGHT touched !"
-              << std::endl;
     switch (this->getStatus()) {
     case HIDDEN:
         this->_state = FLAGGED;
