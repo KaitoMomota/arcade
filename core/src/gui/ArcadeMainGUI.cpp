@@ -1,6 +1,7 @@
 #include <iostream>
 #include "../ArcadeCore.hpp"
 #include "ArcadeMainGUI.hpp"
+#include "../logger/Logger.hpp"
 #include "components/ModuleSelectionButton.hpp"
 #include "events/MainGUICursorListener.hpp"
 #include "events/MainGUIDirectionListener.hpp"
@@ -85,6 +86,8 @@ void ArcadeMainGUI::inject()
     std::vector<IModule *> graphics = core->getLoader().getGraphics();
 
     core->inject((IGameModule *) games[gameCursor], (IDisplayModule *) graphics[graphicalCursor]);
+    LOG << "Switching to (Game: " << games[gameCursor]->getPlugin().getName() << ", Graphics: " <<
+        graphics[graphicalCursor]->getPlugin().getName() << ")." << std::endl;
     this->setVisible(false);
 }
 

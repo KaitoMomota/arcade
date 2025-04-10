@@ -54,7 +54,7 @@ class ArcadeCore {
         }
 
         void inject(IGameModule *g, IDisplayModule *d) {
-            std::pair<int, int> gridSize;
+            std::pair<std::size_t, std::size_t> gridSize;
 
             if (g && g != this->currentGame)
                 this->setGame(g);
@@ -81,6 +81,8 @@ class ArcadeCore {
         }
 
         void resetGraphics() {
+            if (this->currentDisplay)
+                this->currentDisplay->destroy();
             this->currentDisplay = nullptr;
         }
 

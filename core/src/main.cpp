@@ -2,18 +2,16 @@
 #include "logger/Logger.hpp"
 #include "ArcadeCore.hpp"
 
-void arcade_play(ArcadeCore &core, IGameModule *game, IDisplayModule *dsp, GUI *gui)
+void arcade_play(ArcadeCore &core, IGameModule *game, GUI *gui)
 {
-    core.getEventManager().pollEvents(dsp);
+    core.getEventManager().pollEvents(core.getDisplay());
     core.getEventManager().transmitEvents(gui, game);
-    dsp->clear();
+    core.getDisplay()->clear();
     if (game)
-        game->run(*dsp);
+        game->run(*core.getDisplay());
     else
-        gui->run(*dsp);
-    dsp->display();
-    if (core.getDisplay() != dsp)
-        dsp->destroy();
+        gui->run(*core.getDisplay());
+    core.getDisplay()->display();
 }
 
 int arcade_loop(ArcadeCore &ac)
@@ -26,9 +24,9 @@ int arcade_loop(ArcadeCore &ac)
     }
     while (true) {
         if (!ac.canPlay() || mainGui->isVisible())
-            arcade_play(ac, nullptr, ac.getDisplay(), mainGui);
-        else if (ac.getGame())
-            arcade_play(ac, ac.getGame(), ac.getDisplay(), mainGui);
+            arcade_play(ac, nullptr, mainGui);
+        else
+            arcade_play(ac, ac.getGame(), mainGui);
     }
     return 0;
 }

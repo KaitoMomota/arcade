@@ -1,0 +1,170 @@
+#include "SDLLibrary.hpp"
+#include <SDL2/SDL_image.h>
+
+SDLLibrary::SDLLibrary()
+{
+    return;
+}
+
+void SDLLibrary::init(int x, int y)
+{
+    SDL_Init(SDL_INIT_EVENTS);
+    IMG_Init(IMG_INIT_PNG);
+    TTF_Init();
+    this->dsp = SDL_CreateWindow("SDL2",  SDL_WINDOWPOS_CENTERED,  SDL_WINDOWPOS_CENTERED, x, y, 0);
+    this->renderer = SDL_CreateRenderer(this->dsp, -1, SDL_RENDERER_ACCELERATED);
+    this->width = x;
+    this->height = y;
+    cache.reset();
+}
+
+void SDLLibrary::clear()
+{
+    SDL_SetRenderDrawColor(this->renderer, 0, 0, 0, 255);
+    SDL_RenderClear(this->renderer); 
+}
+
+void SDLLibrary::draw(const Sprite &sprite)
+{
+    SDL_Texture *txt = this->cache.cacheSprite(sprite, this->renderer);
+    const Position &p = sprite.getTransform().getPosition();
+    int width = 0;
+    int height = 0;
+    double xPosition = (p.getX() * this->width) / this->_gridSize.first;
+    double yPosition = (p.getY() * this->height) / this->_gridSize.second;
+    SDL_Rect texr;
+
+    SDL_QueryTexture(txt, NULL, NULL, &width, &height);
+    texr = (SDL_Rect) {
+        .x = (int) xPosition, .y = (int) yPosition, .w = (int) width,
+        .h = (int) height, 
+    };
+    SDL_RenderCopy(this->renderer, txt, NULL, &texr);
+}
+
+void SDLLibrary::draw(const Text &text)
+{
+    Text x = text;
+    int textWidth = 0;
+    int textHeight = 0;
+    x.getTransform().getSize().setY(x.getTransform().getSize().getY() * this->_gridSize.second);
+    TTF_Font *f = this->cache.cacheFont(x, renderer);
+    Color::color_t &m = this->_colorPaletteMap[text.getColor()];
+    SDL_Color textColor = {m.r, m.g, m.b, m.a};
+    const Position &p = text.getTransform().getPosition();
+    double xPosition = (p.getX() * this->width) / this->_gridSize.first;
+    double yPosition = (p.getY() * this->height) / this->_gridSize.second;
+    SDL_Surface *textSurface = f ? TTF_RenderText_Solid(f, text.getText().c_str(), textColor) : nullptr;
+    SDL_Texture *textTexture = textSurface ? SDL_CreateTextureFromSurface(renderer, textSurface) : nullptr;
+    SDL_Rect rect;
+
+    SDL_FreeSurface(textSurface);
+    if (!textSurface)
+        return;
+    SDL_QueryTexture(textTexture, NULL, NULL, &textWidth, &textHeight);
+    rect = (SDL_Rect) {
+        .x = (int) xPosition, .y = (int) yPosition, .w = (int) textWidth,
+        .h = (int) textHeight, 
+    };
+    SDL_RenderCopy(renderer, textTexture, NULL, &rect);
+    SDL_DestroyTexture(textTexture);
+}
+
+void SDLLibrary::draw(const Rectangle &rectangle)
+{
+    Color::color_t &m = this->_colorPaletteMap[rectangle.getColor()];
+    const Position &p = rectangle.getTransform().getPosition();
+    const Size &s = rectangle.getTransform().getSize();
+    double xPosition = (p.getX() * this->width) / this->_gridSize.first;
+    double yPosition = (p.getY() * this->height) / this->_gridSize.second;
+    double width = (s.getX() * this->width) / this->_gridSize.first;
+    double height = (s.getY() * this->height) / this->_gridSize.second;
+    SDL_Rect rect = {.x = (int) xPosition, .y = (int) yPosition,
+        .w = (int) width, .h = (int) height};
+    SDL_SetRenderDrawColor(renderer, m.r, m.g, m.b, m.a);
+    if (rectangle.isFilled())
+        SDL_RenderFillRect(renderer, &rect);
+    else
+        SDL_RenderDrawRect(renderer, &rect);
+}
+
+void SDLLibrary::display()
+{
+    SDL_RenderPresent(this->renderer);
+}
+
+void SDLLibrary::destroy()
+{
+    if (this->renderer != nullptr) {
+        SDL_DestroyRenderer(this->renderer);
+        this->renderer = nullptr;
+    }
+    if (this->dsp != nullptr) {
+        SDL_DestroyWindow(this->dsp);
+        this->dsp = nullptr;
+    }
+    IMG_Quit();
+    TTF_Quit();
+    SDL_Quit();
+}
+
+// Rewrite this one day ? ([?])
+std::queue<IEvent *> SDLLibrary::pollEvents()
+{
+    std::queue<IEvent *> toReturn;
+    SDL_Event e;
+
+    while (SDL_PollEvent(&e)) {
+        switch (e.type) {
+            case SDL_MOUSEBUTTONDOWN:
+                toReturn.push(new MouseButtonPressedEvent(e.button.button == SDL_BUTTON_LEFT ?
+                    ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
+                    (e.button.x * this->width) / this->_gridSize.first,
+                    (e.button.y * this->height) / this->_gridSize.second));
+                break;
+            case SDL_MOUSEBUTTONUP:
+                toReturn.push(new MouseButtonReleasedEvent(e.button.button == SDL_BUTTON_LEFT ?
+                    ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
+                    (e.button.x * this->width) / this->_gridSize.first,
+                    (e.button.y * this->height) / this->_gridSize.second));
+                    break;
+            case SDL_KEYUP:
+                toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
+                    (e.key.keysym.scancode)));
+                break;
+            case SDL_KEYDOWN:
+                toReturn.push(new KeyPressedEvent(this->getArcadeKeyByKeyCode
+                    (e.key.keysym.scancode)));
+                break;
+            case SDL_MOUSEMOTION:
+                toReturn.push(new MouseMoveEvent(Position(
+                    (e.motion.x * this->width) / this->_gridSize.first,
+                    (e.motion.y * this->height) / this->_gridSize.second)));
+                break;
+            case SDL_QUIT:
+                toReturn.push(new WindowClosedEvent());
+                break;
+            case SDL_WINDOWEVENT:
+                if (e.window.event == SDL_WINDOWEVENT_RESIZED)
+                    toReturn.push(new WindowResizeEvent(Size(e.window.data1, e.window.data2)));
+                break;
+        }
+    }
+    return toReturn;
+}
+
+ArcadeKey SDLLibrary::getArcadeKeyByKeyCode(int keyCode)
+{
+    return this->keyMap.contains(keyCode) ? this->keyMap.at(keyCode) :
+        ArcadeKey::UNKNOWN;
+}
+
+const Plugin &SDLLibrary::getPlugin() const
+{
+    return this->pl;
+}
+
+extern "C" IDisplayModule *getGraphics()
+{
+    return new SDLLibrary();
+}
