@@ -75,6 +75,8 @@ struct Asset {
 #include "../assets/flag_png.h"
 #include "../assets/flag_txt.h"
 
+#include "../assets/minecraft_ttf.h"
+
 static const Asset _assets[] = {
     {"assets/minesweeper/0.png", assets_minesweeper_0_png,
      assets_minesweeper_0_png_len},
@@ -124,6 +126,7 @@ static const Asset _assets[] = {
      assets_minesweeper_flag_png_len},
     {"assets/minesweeper/flag.txt", assets_minesweeper_flag_txt,
      assets_minesweeper_flag_txt_len},
+    {"assets/minecraft.ttf", assets_minecraft_ttf, assets_minecraft_ttf_len}
 };
 static const std::size_t _assetCount = sizeof(_assets) / sizeof(_assets[0]);
 
