@@ -18,6 +18,7 @@ class AllegroLibrary : public ADisplayModule {
         void draw(const Rectangle &rectangle);
         void display();
         void destroy();
+        void setWindowSize(int x, int y);
         std::queue<IEvent *> pollEvents();
         ArcadeKey getArcadeKeyByKeyCode(int keyCode);
         const Plugin &getPlugin() const;

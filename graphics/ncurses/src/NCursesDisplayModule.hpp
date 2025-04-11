@@ -36,6 +36,8 @@ public:
 
     std::queue<IEvent *> pollEvents();
 
+    void setWindowSize(int, int) {};
+
     ArcadeKey getArcadeKeyByKeyCode(int);
 
     const Plugin &getPlugin() const { return this->_plugin; }

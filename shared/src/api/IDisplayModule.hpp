@@ -85,6 +85,8 @@ public:
 
     virtual void setColorPalette(const std::map<Color::ColorID, Color::color_t>
                                  &colorPalette) = 0;
+
+    virtual void setWindowSize(int x, int y) = 0;
 };
 
 #endif /* !IDISPLAYMODULE_HPP_ */

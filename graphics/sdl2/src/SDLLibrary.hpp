@@ -12,6 +12,7 @@ class SDLLibrary : public ADisplayModule {
         ~SDLLibrary() = default;
         void loadColorPalette(void) {};
         void init(int x, int y);
+        void setWindowSize(int x, int y);
         void clear();
         void draw(const Sprite &sprite);
         void draw(const Text &text);

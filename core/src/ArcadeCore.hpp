@@ -69,6 +69,7 @@ class ArcadeCore {
                 this->currentDisplay->setColorPalette(this->mainGui->
                                                       getColorPalette());
                 this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
+                this->currentDisplay->setWindowSize(gridSize.first * 20, gridSize.second * 20);
                 return;
             }
             if (this->currentGame && this->currentDisplay) {
@@ -76,6 +77,7 @@ class ArcadeCore {
                 this->currentDisplay->setColorPalette(this->currentGame->
                                                       getColorPalette());
                 this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
+                this->currentDisplay->setWindowSize(gridSize.first * 20, gridSize.second * 20);
             }
         }
 

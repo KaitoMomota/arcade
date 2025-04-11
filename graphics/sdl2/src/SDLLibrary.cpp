@@ -18,6 +18,16 @@ void SDLLibrary::init(int x, int y)
     cache.reset();
 }
 
+void SDLLibrary::setWindowSize(int x, int y)
+{
+    if (this->width == x && this->height == y)
+        return;
+    SDL_SetWindowSize(this->dsp, x, y);
+    SDL_SetWindowPosition(this->dsp, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+    this->width = x;
+    this->height = y;
+}
+
 void SDLLibrary::clear()
 {
     SDL_SetRenderDrawColor(this->renderer, 0, 0, 0, 255);

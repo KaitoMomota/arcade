@@ -111,6 +111,15 @@ void AllegroLibrary::destroy()
     this->dsp = nullptr;
 }
 
+void AllegroLibrary::setWindowSize(int x, int y)
+{
+    if (this->width == x && this->height == y)
+        return;
+    al_resize_display(this->dsp, x, y);
+    this->width = x;
+    this->height = y;
+}
+
 // Events (Rewrite maybe one day [?])
 std::queue<IEvent *> AllegroLibrary::pollEvents()
 {
