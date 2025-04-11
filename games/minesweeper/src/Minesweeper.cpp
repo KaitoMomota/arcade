@@ -1,6 +1,7 @@
 #include "Minesweeper.hpp"
 #include "IDisplayModule.hpp"
 #include "MinesweeperGame.hpp"
+#include "MinesweeperAssets.hpp"
 #include <filesystem>
 #include <fstream>
 
