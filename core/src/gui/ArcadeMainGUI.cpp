@@ -1,3 +1,4 @@
+#include <fstream>
 #include <iostream>
 #include "../ArcadeCore.hpp"
 #include "ArcadeMainGUI.hpp"
@@ -19,8 +20,27 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     this->l.push_back(new WindowCloseCoreListener());
 }
 
+#include "GuiAssets.hpp"
+
+static void initAsset(const Asset &asset)
+{
+    std::filesystem::create_directories(asset.path.parent_path());
+    std::ofstream _stream(asset.path);
+
+    if (!_stream.is_open())
+        return;
+    _stream.write((char *) asset.data, asset.len);
+}
+
+static void initAssets(void)
+{
+    for (std::size_t i = 0; i < _assetCount; i++)
+        initAsset(_assets[i]);
+}
+
 void ArcadeMainGUI::init()
 {
+    initAssets();
     this->createButtons();
     if (!this->graphicals.empty())
         graphicals[0].setColor(Color::RED);
