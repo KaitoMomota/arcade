@@ -2,6 +2,7 @@ LOCAL_SRC := \
 	gui/ArcadeMainGUI.cpp \
 	gui/GUIButton.cpp \
 	gui/components/ModuleSelectionButton.cpp \
+	gui/events/CoreHotswitchListener.cpp \
 	gui/events/CoreRestartGameListener.cpp \
 	gui/events/MainGUICursorListener.cpp \
 	gui/events/MainGUIDirectionListener.cpp \

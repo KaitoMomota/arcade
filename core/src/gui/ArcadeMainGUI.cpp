@@ -10,6 +10,7 @@
 #include "events/MainGUIVisibilityListener.hpp"
 #include "events/WindowCloseCoreListener.hpp"
 #include "events/CoreRestartGameListener.hpp"
+#include "events/CoreHotswitchListener.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
@@ -20,6 +21,7 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     this->l.push_back(new MainGUIVisibilityListener());
     this->l.push_back(new WindowCloseCoreListener());
     this->l.push_back(new CoreRestartGameListener());
+    this->l.push_back(new CoreHotswitchListener());
 }
 
 #include "GuiAssets.hpp"
@@ -131,6 +133,24 @@ void ArcadeMainGUI::restartGame()
 {
     if (core->getGame())
         core->getGame()->init();
+}
+
+void ArcadeMainGUI::jumpNextGraphicalModule()
+{
+    std::vector<ModuleSelectionButton> &btns = this->getGraphicalButtons();
+    if (btns.size() < 1)
+        return;
+    this->graphicalCursor = graphicalCursor + 1 >= btns.size() ? 0 : graphicalCursor + 1;
+    this->inject();
+}
+
+void ArcadeMainGUI::jumpNextGameModule()
+{
+    std::vector<ModuleSelectionButton> &btns = this->getGameButtons();
+    if (btns.size() < 1)
+        return;
+    this->gameCursor = gameCursor + 1 >= btns.size() ? 0 : gameCursor + 1;
+    this->inject();
 }
 
 void ArcadeMainGUI::createButtons()

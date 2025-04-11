@@ -34,6 +34,8 @@ public:
     void inject();
     void destroy();
     void restartGame();
+    void jumpNextGraphicalModule();
+    void jumpNextGameModule();
 private:
     void createButtons();
     void drawBackground(IDisplayModule &dsp);
