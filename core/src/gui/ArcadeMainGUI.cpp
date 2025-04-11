@@ -42,6 +42,7 @@ void ArcadeMainGUI::init()
 {
     initAssets();
     this->createButtons();
+    this->setVisible(true);
     if (!this->graphicals.empty())
         graphicals[0].setColor(Color::RED);
     if (!this->games.empty())

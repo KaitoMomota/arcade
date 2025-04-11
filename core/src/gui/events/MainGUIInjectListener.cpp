@@ -5,6 +5,8 @@ void MainGUIInjectListener::onKeyPressed(IGameModule *game, KeyPressedEvent *eve
 {
     ArcadeMainGUI *gui = dynamic_cast<ArcadeMainGUI *>(game);
 
+    if (!gui->isVisible())
+        return;
     if (event->getKey() == INJECT_KEY)
         gui->inject();
 }

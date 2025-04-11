@@ -7,7 +7,8 @@ void MainGUICursorListener::onKeyPressed(IGameModule *game, KeyPressedEvent *eve
     ArcadeMainGUI *gui = dynamic_cast<ArcadeMainGUI *>(game);
     ArcadeKey eventKey = event->getKey();
 
-    if (eventKey != ArcadeKey::UP && eventKey != ArcadeKey::DOWN)
+    if ((eventKey != ArcadeKey::UP && eventKey != ArcadeKey::DOWN) ||
+        !gui->isVisible())
         return;
     if (gui->direction == ArcadeMainGUI::CursorDirection::LEFT)
         this->onGraphicalCursorChange(gui, event);

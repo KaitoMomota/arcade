@@ -6,7 +6,9 @@ void MainGUIDirectionListener::onKeyPressed(IGameModule *game, KeyPressedEvent *
 {
     ArcadeMainGUI *gui = dynamic_cast<ArcadeMainGUI *>(game);
     ArcadeKey eventKey = event->getKey();
-
+    
+    if (!gui->isVisible())
+        return;
     if (eventKey == ArcadeKey::RIGHT)
         gui->direction = ArcadeMainGUI::CursorDirection::RIGHT;
     if (eventKey == ArcadeKey::LEFT)
