@@ -5,7 +5,10 @@
 
     // Errors
     #define NO_ARGS "Need to specify the graphical library to start the arcade" \
-        " core with."
+        " core with. ./arcade <library_path>"
+    #define TOO_MUCH_ARGS "You specified too much arguments, you only need to" \
+        " specify the graphical library you want to run with." \
+        " ./arcade <library_path>"
     #define BAD_LAUNCH_TIME_GRAPHICAL_LIBRARY "Specified graphical library" \
         " to start the arcade core with was erroneous, aborting.."
     #define COULD_NOT_LOAD_MINIMUM "Loader could not load the required " \

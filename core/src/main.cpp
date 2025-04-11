@@ -35,8 +35,8 @@ int main(int argc, char **argv)
 {
     ArcadeCore ac;
 
-    if (argc == 1) {
-        LOG_ERR << NO_ARGS << std::endl;
+    if (argc == 1 || argc > 2) {
+        LOG_ERR << (argc == 1 ? NO_ARGS : TOO_MUCH_ARGS) << std::endl;
         return 1;
     }
     ac.getLoader().loadFolder(LIBRARY_FOLDER);
