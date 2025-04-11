@@ -1,6 +1,8 @@
 #include "Minesweeper.hpp"
 #include "IDisplayModule.hpp"
 #include "MinesweeperGame.hpp"
+#include <filesystem>
+#include <fstream>
 
 Minesweeper::Minesweeper()
 {
@@ -37,7 +39,24 @@ void Minesweeper::manageRightClick(std::size_t x, std::size_t y)
     game.manageRightClick(x, y);
 }
 
+static void initAsset(const Asset &asset)
+{
+    std::filesystem::create_directories(asset.path.parent_path());
+    std::ofstream _stream(asset.path);
+
+    if (!_stream.is_open())
+        return;
+    _stream.write((char *) asset.data, asset.len);
+}
+
+static void initAssets(void)
+{
+    for (std::size_t i = 0; i < _assetCount; i++)
+        initAsset(_assets[i]);
+}
+
 extern "C" IGameModule *getGame()
 {
+    initAssets();
     return new Minesweeper();
 }
