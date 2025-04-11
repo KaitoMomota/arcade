@@ -22,11 +22,3 @@ void MinesweeperListener::onMouseButtonPressed(IGameModule *game,
     }
 }
 
-void MinesweeperRestartListener::onKeyPressed(IGameModule *game,
-                                              KeyPressedEvent *event)
-{
-    Minesweeper *m_game = dynamic_cast<Minesweeper *>(game);
-
-    if (event->getKey() == ArcadeKey::R)
-        m_game->init();
-}

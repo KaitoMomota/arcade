@@ -9,6 +9,7 @@
 #include "events/MainGUIInjectListener.hpp"
 #include "events/MainGUIVisibilityListener.hpp"
 #include "events/WindowCloseCoreListener.hpp"
+#include "events/CoreRestartGameListener.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
@@ -18,6 +19,7 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     this->l.push_back(new MainGUIInjectListener());
     this->l.push_back(new MainGUIVisibilityListener());
     this->l.push_back(new WindowCloseCoreListener());
+    this->l.push_back(new CoreRestartGameListener());
 }
 
 #include "GuiAssets.hpp"
@@ -123,6 +125,12 @@ void ArcadeMainGUI::destroy()
 {
     if (core->getDisplay())
         core->getDisplay()->destroy();
+}
+
+void ArcadeMainGUI::restartGame()
+{
+    if (core->getGame())
+        core->getGame()->init();
 }
 
 void ArcadeMainGUI::createButtons()

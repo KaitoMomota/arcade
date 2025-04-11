@@ -33,6 +33,7 @@ public:
     std::vector<ModuleSelectionButton> &getGameButtons();
     void inject();
     void destroy();
+    void restartGame();
 private:
     void createButtons();
     void drawBackground(IDisplayModule &dsp);

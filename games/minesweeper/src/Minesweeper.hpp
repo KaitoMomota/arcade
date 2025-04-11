@@ -40,7 +40,6 @@ private:
     std::vector<Listener *> _listeners = {};
 
     MinesweeperGame game;
-    MinesweeperRestartListener restartListener;
 };
 
 #endif /* MINESWEEPER_HPP_ */

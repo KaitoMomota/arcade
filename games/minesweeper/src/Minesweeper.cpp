@@ -15,7 +15,6 @@ void Minesweeper::init()
     game = MinesweeperGame(20, 20, 10);
     _listeners.clear();
     _listeners.push_back(game.getListener());
-    _listeners.push_back(&this->restartListener);
 }
 
 void Minesweeper::run(IDisplayModule &dsp)
