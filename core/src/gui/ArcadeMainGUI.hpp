@@ -32,6 +32,7 @@ public:
     std::vector<ModuleSelectionButton> &getGraphicalButtons();
     std::vector<ModuleSelectionButton> &getGameButtons();
     void inject();
+    void destroy();
 private:
     void createButtons();
     void drawBackground(IDisplayModule &dsp);

@@ -119,6 +119,12 @@ void ArcadeMainGUI::inject()
         graphics[graphicalCursor]->getPlugin().getName() << ")." << std::endl;
 }
 
+void ArcadeMainGUI::destroy()
+{
+    if (core->getDisplay())
+        core->getDisplay()->destroy();
+}
+
 void ArcadeMainGUI::createButtons()
 {
     Position p(10, 5);
