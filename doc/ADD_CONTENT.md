@@ -10,8 +10,8 @@ rename with exactly the same name as above.
 LOCAL_SRC macro
 
 ## Implementation
-1. Create a class inheriting from AGameModule
-2. Implement all non already-implemented methods of that abstract
+1. Create a class inheriting from IGameModule
+2. Implement all methods
 3. Good luck !
 
 # Add new graphical library in Arcade

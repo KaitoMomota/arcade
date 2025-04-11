@@ -10,9 +10,9 @@
 - Minesweeper
 
 ## Graphics libraries delivered
-- NCurses
-- SDL2
-- Allegro
+- NCurses (NCursesDisplayModule)
+- SDL2 (SDLLibrary)
+- Allegro (AllegroLibrary)
 
 ## Stylish features
 - Sprite management (even for ncurses)
