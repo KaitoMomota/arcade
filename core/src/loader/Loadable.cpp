@@ -3,7 +3,7 @@
 
 Loadable::Loadable(const std::filesystem::path &p) : _p(p)
 {
-    this->dl = dlopen(p.c_str(), RTLD_LAZY | RTLD_GLOBAL);
+    this->dl = dlopen(p.c_str(), RTLD_LAZY | RTLD_LOCAL);
 }
 
 const std::filesystem::path &Loadable::getPath() const
