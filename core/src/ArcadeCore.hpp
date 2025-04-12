@@ -29,6 +29,15 @@
     #define WINDOW_X 1600
     #define WINDOW_Y 900
 
+// x and y are number of grid cell (gridSize)
+inline std::size_t getOptimalGridMultiplier(const std::size_t x, const std::size_t y)
+{
+  std::size_t max_x = WINDOW_X / x;
+  std::size_t max_y = WINDOW_Y / y;
+
+  return std::min(max_x, max_y);
+}
+
 class ArcadeCore {
     public:
         ArcadeLoader &getLoader() {
@@ -67,21 +76,24 @@ class ArcadeCore {
 
         void updateDisplay() {
             std::pair<std::size_t, std::size_t> gridSize;
+            std::size_t mul = 0;
 
             if (mainGui->isVisible() && this->currentDisplay) {
                 gridSize = this->mainGui->getGridSize();
+                mul = getOptimalGridMultiplier(gridSize.first, gridSize.second);
                 this->currentDisplay->setColorPalette(this->mainGui->
                                                       getColorPalette());
                 this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
-                this->currentDisplay->setWindowSize(gridSize.first * 20, gridSize.second * 20);
+                this->currentDisplay->setWindowSize(gridSize.first * mul, gridSize.second * mul);
                 return;
             }
             if (this->currentGame && this->currentDisplay) {
                 gridSize = this->currentGame->getGridSize();
+                mul = getOptimalGridMultiplier(gridSize.first, gridSize.second);
                 this->currentDisplay->setColorPalette(this->currentGame->
                                                       getColorPalette());
                 this->currentDisplay->setGridSize(gridSize.first, gridSize.second);
-                this->currentDisplay->setWindowSize(gridSize.first * 20, gridSize.second * 20);
+                this->currentDisplay->setWindowSize(gridSize.first * mul, gridSize.second * mul);
             }
         }
 

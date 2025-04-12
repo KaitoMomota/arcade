@@ -10,6 +10,8 @@
 #include "Listener.hpp"
 #include "MinesweeperListener.hpp"
 
+static const std::time_t DEFAULT_REMAINING_TIME = 1200;
+
 class MinesweeperGame {
 public:
     enum Status {
@@ -52,7 +54,7 @@ private:
     };
     std::size_t _losingColorIndex = 0;
     std::time_t _losingColorTimestamp = time(nullptr);
-    std::time_t _maxTimestamp = time(nullptr) + 60;
+    std::time_t _maxTimestamp = time(nullptr) + DEFAULT_REMAINING_TIME;
     std::time_t _endTimestamp = time(nullptr);
 };
 
