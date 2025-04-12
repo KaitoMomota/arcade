@@ -20,7 +20,7 @@ void KeyEventManager::tickKey(ArcadeKey key)
     _timeAtPress[key] = timestamp();
     if (!_threshold.contains(key)) {
         _queue.push(new KeyPressedEvent(key));
-        _threshold[key] = 900;
+        _threshold[key] = 100;
         return;
     }
     _threshold[key] = 50;
