@@ -34,6 +34,7 @@ void SaveManager::saveGame(const IGameModule *game, const std::string &username)
 
     if (!this->shouldSave(game))
         return;
+    std::memset(save.playerName, 0, sizeof(save.playerName));
     std::memcpy(save.playerName, username.c_str(), sizeof(save.playerName));
     if (!FileUtils::doesFolderExist(SAVE_FOLDER)) {
         LOG_ERR << "Could not open save folder, score on " << game->getPlugin()
