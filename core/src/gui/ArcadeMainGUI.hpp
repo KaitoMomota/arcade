@@ -3,6 +3,7 @@
 
     #include "GUI.hpp"
     #include "components/ModuleSelectionButton.hpp"
+    #include "components/UsernameInput.hpp"
     #include "../loader/ArcadeLoader.hpp"
 
     #define INJECT_KEY ArcadeKey::RETURN
@@ -31,6 +32,7 @@ public:
     int getScore() const;
     std::vector<ModuleSelectionButton> &getGraphicalButtons();
     std::vector<ModuleSelectionButton> &getGameButtons();
+    std::vector<UsernameInput> &getTextInputs();
     void inject();
     void destroy();
     void restartGame();
@@ -38,7 +40,9 @@ public:
     void jumpNextGameModule();
 private:
     void createButtons();
+    void createInputTextBoxes();
     void drawBackground(IDisplayModule &dsp);
+    std::vector<UsernameInput> inputs;
     ArcadeCore *core = nullptr;
     std::vector<ModuleSelectionButton> graphicals;
     std::vector<ModuleSelectionButton> games;

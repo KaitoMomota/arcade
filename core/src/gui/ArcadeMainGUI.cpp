@@ -11,6 +11,7 @@
 #include "events/WindowCloseCoreListener.hpp"
 #include "events/CoreRestartGameListener.hpp"
 #include "events/CoreHotswitchListener.hpp"
+#include "events/InputBoxListener.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
@@ -22,6 +23,7 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     this->l.push_back(new WindowCloseCoreListener());
     this->l.push_back(new CoreRestartGameListener());
     this->l.push_back(new CoreHotswitchListener());
+    this->l.push_back(new InputBoxListener());
 }
 
 #include "GuiAssets.hpp"
@@ -46,6 +48,7 @@ void ArcadeMainGUI::init()
 {
     initAssets();
     this->createButtons();
+    this->createInputTextBoxes();
     this->setVisible(true);
     if (!this->graphicals.empty())
         graphicals[0].setColor(Color::RED);
@@ -60,6 +63,8 @@ void ArcadeMainGUI::run(IDisplayModule &dsp)
         btn.draw(dsp);
     for (ModuleSelectionButton &btn : this->games)
         btn.draw(dsp);
+    for (UsernameInput &input : this->inputs)
+        input.draw(dsp);
 }
 
 std::pair<std::size_t, std::size_t> ArcadeMainGUI::getGridSize()
@@ -102,6 +107,11 @@ std::vector<ModuleSelectionButton> &ArcadeMainGUI::getGameButtons()
     return this->games;
 }
 
+std::vector<UsernameInput> &ArcadeMainGUI::getTextInputs()
+{
+    return this->inputs;
+}
+
 void ArcadeMainGUI::drawBackground(IDisplayModule &dsp)
 {
     Rectangle r;
@@ -118,6 +128,11 @@ void ArcadeMainGUI::inject()
     std::vector<IModule *> graphics = core->getLoader().getGraphics();
 
     this->setVisible(false);
+    if (!this->inputs.empty()) {
+        this->core->setUsername(inputs[0].getUsername());
+        LOG << "Welcome, user " << inputs[0].getUsername() << "!" << std::endl;
+        this->inputs.clear();
+    }
     core->inject((IGameModule *) games[gameCursor], (IDisplayModule *) graphics[graphicalCursor]);
     LOG << "Switching to (Game: " << games[gameCursor]->getPlugin().getName() << ", Graphics: " <<
         graphics[graphicalCursor]->getPlugin().getName() << ")." << std::endl;
@@ -177,4 +192,12 @@ void ArcadeMainGUI::createButtons()
         p += Position(0, 5);
         gameCount++;
     }
+}
+
+void ArcadeMainGUI::createInputTextBoxes()
+{
+    Position p(30, 20);
+    Size s(10, 3);
+
+    this->inputs.push_back(UsernameInput(p, s, Color::ColorID::BLACK));
 }

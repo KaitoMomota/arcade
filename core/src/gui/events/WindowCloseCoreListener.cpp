@@ -11,6 +11,6 @@ void WindowCloseCoreListener::onWindowClosed(IGameModule *game, WindowClosedEven
 
 void WindowCloseCoreListener::onKeyPressed(IGameModule *game, KeyPressedEvent *event)
 {
-    if (event->getKey() == ArcadeKey::BACKSPACE)
+    if (event->getKey() == ArcadeKey::F12)
         this->onWindowClosed(game, nullptr);
 }

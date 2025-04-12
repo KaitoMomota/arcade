@@ -5,6 +5,6 @@ void CoreRestartGameListener::onKeyPressed(IGameModule *game, KeyPressedEvent *e
 {
     ArcadeMainGUI *gui = (ArcadeMainGUI *) game;
 
-    if (event->getKey() == ArcadeKey::R)
+    if (event->getKey() == ArcadeKey::R && !gui->isVisible())
         gui->restartGame();
 }

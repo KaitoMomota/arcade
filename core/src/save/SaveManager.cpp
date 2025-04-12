@@ -21,12 +21,10 @@ void SaveManager::loadSaves()
         this->loadSave(entry.path());
 }
 
-void SaveManager::saveGame(const IGameModule *game)
+void SaveManager::saveGame(const IGameModule *game, const std::string &username)
 {
     std::filesystem::path p(SAVE_FOLDER + game->getPlugin().getName() + ".data");
     std::ofstream ofs;
-    std::string username;
-    char name[8] = {'m', 'e', 'o', 'w', 0, 0, 0, 0};
     int score = game->getScore();
     struct save_s save = {
         .magicNumber = MAGIC_NUMBER,
@@ -36,7 +34,7 @@ void SaveManager::saveGame(const IGameModule *game)
 
     if (!this->shouldSave(game))
         return;
-    std::memcpy(save.playerName, name, sizeof(save.playerName));
+    std::memcpy(save.playerName, username.c_str(), sizeof(save.playerName));
     if (!FileUtils::doesFolderExist(SAVE_FOLDER)) {
         LOG_ERR << "Could not open save folder, score on " << game->getPlugin()
             .getName() << " will not be saved, sorry :/" << std::endl;
@@ -49,7 +47,6 @@ void SaveManager::saveGame(const IGameModule *game)
         return;
     }
     ofs.write(reinterpret_cast<const char*>(&save), sizeof(save));
-    username = name;
     LOG << "Saved " << p.stem().string() << " with a best score of " << save.score << " by " << username << "! Congrats :D" << std::endl;
 }
 

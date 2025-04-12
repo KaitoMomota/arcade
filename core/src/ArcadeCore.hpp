@@ -92,7 +92,7 @@ class ArcadeCore {
                 gui = dynamic_cast<GUI *>(this->currentGame);
                 if (gui)
                     return;
-                this->saveManager.saveGame(this->currentGame);
+                this->saveManager.saveGame(this->currentGame, this->username);
             }
         }
 
@@ -124,6 +124,14 @@ class ArcadeCore {
             return this->currentGame && this->currentDisplay;
         }
 
+        void setUsername(std::string username) {
+            this->username = username;
+        }
+
+        std::string getUsername() {
+            return this->username;
+        }
+
         IGameModule *getGame() {
             return this->currentGame;
         }
@@ -141,6 +149,7 @@ class ArcadeCore {
         }
 
     private:
+        std::string username = "";
         ArcadeMainGUI *mainGui = new ArcadeMainGUI(this);
         EventManager eventManager;
         ArcadeLoader l;
