@@ -22,6 +22,7 @@ int arcade_loop(ArcadeCore &ac)
         LOG_ERR << LAUNCH_TIME_GRAPHICAL_LIBRARY_IS_GAME << std::endl;
         return 1;
     }
+    ac.loadSaves();
     while (true) {
         if (!ac.canPlay() || mainGui->isVisible())
             arcade_play(ac, nullptr, mainGui);

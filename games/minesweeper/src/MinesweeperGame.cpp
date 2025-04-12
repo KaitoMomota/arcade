@@ -37,6 +37,11 @@ void MinesweeperGame::manageRightClick(std::size_t x, std::size_t y)
     _flagCount = _manager.getFlagCount();
 }
 
+int MinesweeperGame::getScore() const
+{
+    return this->_score;
+}
+
 void MinesweeperGame::checkWin()
 {
     bool won = _manager.checkForWin();

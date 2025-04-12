@@ -127,6 +127,8 @@ void ArcadeMainGUI::destroy()
 {
     if (core->getDisplay())
         core->getDisplay()->destroy();
+    if (core->getGame())
+        core->saveGame();
 }
 
 void ArcadeMainGUI::restartGame()

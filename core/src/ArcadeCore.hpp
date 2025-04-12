@@ -24,6 +24,7 @@
     #include "IGameModule.hpp"
     #include "loader/ArcadeLoader.hpp"
     #include "gui/ArcadeMainGUI.hpp"
+    #include "save/SaveManager.hpp"
 
     #define WINDOW_X 1600
     #define WINDOW_Y 900
@@ -84,6 +85,21 @@ class ArcadeCore {
             }
         }
 
+        void saveGame() {
+            GUI *gui = nullptr;
+
+            if (this->currentGame) {
+                gui = dynamic_cast<GUI *>(this->currentGame);
+                if (gui)
+                    return;
+                this->saveManager.saveGame(this->currentGame);
+            }
+        }
+
+        void loadSaves() {
+            this->saveManager.loadSaves();
+        }
+
         void resetGame() {
             GUI *gui = nullptr;
 
@@ -93,6 +109,7 @@ class ArcadeCore {
                     this->eventManager.unregisterGuiListeners(gui);
                 else
                     this->eventManager.unregisterGameListeners(this->currentGame);
+                this->saveGame();
             }
             this->currentGame = nullptr;
         }
@@ -127,6 +144,7 @@ class ArcadeCore {
         ArcadeMainGUI *mainGui = new ArcadeMainGUI(this);
         EventManager eventManager;
         ArcadeLoader l;
+        SaveManager saveManager;
         IGameModule *currentGame = nullptr;
         IDisplayModule *currentDisplay = nullptr;
 };
