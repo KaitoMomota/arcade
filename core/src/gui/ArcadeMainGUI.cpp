@@ -196,7 +196,7 @@ void ArcadeMainGUI::createButtons()
 
 void ArcadeMainGUI::createInputTextBoxes()
 {
-    Position p(30, 20);
+    Position p(30, 0);
     Size s(10, 3);
 
     this->inputs.push_back(UsernameInput(p, s, Color::ColorID::BLACK));
