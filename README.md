@@ -1,27 +1,51 @@
+# Arcade
 
-# Arcade (*Aye*)
+A small arcade platform in C++20. The core knows nothing about the games or the graphics libraries, it loads them at runtime from `lib/`. We can switch the graphics library in the middle of a game and keep playing the same game.
 
-## Authors
-- [Mani Gillier](https://github.com/ManiGillier)
-- [Boo-cher](https://github.com/Boo-cher)
-- [KaitoMomota](https://github.com/KaitoMomota)
+![Demo](doc/demo.gif)
 
-## Games included
-- Minesweeper
+The classes are documented here: [kaitomomota.github.io/arcade](https://kaitomomota.github.io/arcade/)
 
-## Graphics libraries delivered
-- NCurses (NCursesDisplayModule)
-- SDL2 (SDLLibrary)
-- Allegro (AllegroLibrary)
+## Team
 
-## Stylish features
-- Sprite management (even for ncurses)
-- Text management
-- Rectangle management
-- Cache management for loading textures and fonts
-- Different grid size for different games
-- Different colors for different games
-- Nice logging mechanics
+| | |
+| --- | --- |
+| Core, menu, SDL2, Allegro 5 | [KaitoMomota](https://github.com/KaitoMomota) |
+| Minesweeper, ncurses | [ManiGillier](https://github.com/ManiGillier) |
 
-## Shared architecture with
-Another group of students
+The interfaces in `shared/` were designed with another team, so their games and graphics libraries can run on our core and ours on theirs.
+
+## Build
+
+On Ubuntu:
+
+```sh
+sudo apt install g++ make libncurses-dev libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev liballegro5-dev liballegro-image5-dev liballegro-ttf5-dev
+make
+./arcade lib/arcade_sdl2.so
+```
+
+The other libraries are `lib/arcade_allegro5.so` and `lib/arcade_ncurses.so`.
+
+## Controls
+
+| Key | |
+| --- | --- |
+| Arrows, `Enter` | choose a library and a game in the menu |
+| `F1` | next graphics library |
+| `F2` | next game |
+| `R` | restart the game |
+| `Escape` | back to the menu |
+| `F12` | quit |
+
+In the minesweeper, left click reveals a cell and right click puts a flag.
+
+## How it works
+
+Each library exports one C function, `getGraphics` or `getGame`. The core opens the file with `dlopen`, looks for these symbols and gets an `IDisplayModule` or an `IGameModule`.
+
+Games draw sprites, texts and rectangles on a grid, never in pixels. Each graphics library converts the grid to its own window, that is why the same game works in a terminal.
+
+Events go the other way: the library creates them, and each event calls the right method of the listeners registered by the game.
+
+To add your own game or library, read [ADD_CONTENT.md](doc/ADD_CONTENT.md).

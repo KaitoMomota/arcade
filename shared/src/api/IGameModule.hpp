@@ -16,7 +16,7 @@ public:
     virtual ~IGameModule() = default;
 
     /**
-     * @brief DO THE DOCUMENTATION
+     * @brief Start the game, or restart it from the beginning
      */
     virtual void init() = 0;
 

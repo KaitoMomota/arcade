@@ -15,6 +15,7 @@ unit_tests*
 /ram
 /arcade
 /core/arcade
+/html/
 lib/*
 *.so
 /latex/

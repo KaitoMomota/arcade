@@ -12,12 +12,6 @@ class ADisplayModule : public IDisplayModule
 public:
     ADisplayModule();
 
-    //void draw(const Sprite &sprite);
-    //void draw(const Text &text);
-    //void draw(const Rectangle &rectangle);
-
-    // I cannot do draw as I would need to template this class
-
     void setGridSize(std::size_t x, std::size_t y);
     void setColorPalette(const std::map<Color::ColorID, Color::color_t>
                          &colorPalette);
@@ -32,7 +26,7 @@ protected:
 
     /**
      * @brief Maps an ArcadeKey to a key code
-     * @return ArcadeKe
+     * @return ArcadeKey
      */
     virtual ArcadeKey getArcadeKeyByKeyCode(int keyCode) = 0;
 };
