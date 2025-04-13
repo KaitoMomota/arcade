@@ -6,7 +6,6 @@ void WindowCloseCoreListener::onWindowClosed(IGameModule *game, WindowClosedEven
     ArcadeMainGUI *gui = (ArcadeMainGUI *) game;
 
     gui->destroy();
-    exit(0);
 }
 
 void WindowCloseCoreListener::onKeyPressed(IGameModule *game, KeyPressedEvent *event)

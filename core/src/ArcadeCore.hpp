@@ -3,7 +3,6 @@
 
     #define LIBRARY_FOLDER "lib"
 
-    // Errors
     #define NO_ARGS "Need to specify the graphical library to start the arcade" \
         " core with. ./arcade <library_path>"
     #define TOO_MUCH_ARGS "You specified too much arguments, you only need to" \
@@ -29,7 +28,6 @@
     #define WINDOW_X 1600
     #define WINDOW_Y 900
 
-// x and y are number of grid cell (gridSize)
 inline std::size_t getOptimalGridMultiplier(const std::size_t x, const std::size_t y)
 {
   std::size_t max_x = WINDOW_X / x;
@@ -45,6 +43,7 @@ class ArcadeCore {
         }
 
         ~ArcadeCore() {
+            this->resetGraphics();
             delete this->mainGui;
         }
 
@@ -67,10 +66,10 @@ class ArcadeCore {
         }
 
         void inject(IGameModule *g, IDisplayModule *d) {
-            if (g && g != this->currentGame)
-                this->setGame(g);
             if (d && d != this->currentDisplay)
                 this->setGraphics(d);
+            if (g && g != this->currentGame)
+                this->setGame(g);
             this->updateDisplay();
         }
 
@@ -113,14 +112,8 @@ class ArcadeCore {
         }
 
         void resetGame() {
-            GUI *gui = nullptr;
-
-            if (this->currentGame) {
-                gui = dynamic_cast<GUI *>(gui);
-                if (gui)
-                    this->eventManager.unregisterGuiListeners(gui);
-                else
-                    this->eventManager.unregisterGameListeners(this->currentGame);
+            if (this->currentGame && !dynamic_cast<GUI *>(this->currentGame)) {
+                this->eventManager.unregisterGameListeners(this->currentGame);
                 this->saveGame();
             }
             this->currentGame = nullptr;
@@ -134,6 +127,14 @@ class ArcadeCore {
 
         bool canPlay() const {
             return this->currentGame && this->currentDisplay;
+        }
+
+        void stop() {
+            this->running = false;
+        }
+
+        bool isRunning() const {
+            return this->running;
         }
 
         void setUsername(std::string username) {
@@ -161,6 +162,7 @@ class ArcadeCore {
         }
 
     private:
+        bool running = true;
         std::string username = "";
         ArcadeMainGUI *mainGui = new ArcadeMainGUI(this);
         EventManager eventManager;

@@ -18,7 +18,7 @@ public:
     std::size_t gameCursor = 0;
     enum CursorDirection direction = ArcadeMainGUI::CursorDirection::LEFT;
     ArcadeMainGUI(ArcadeCore *core);
-    ~ArcadeMainGUI() = default;
+    ~ArcadeMainGUI();
     void init();
     void run(IDisplayModule &dsp);
     std::pair<std::size_t, std::size_t> getGridSize();

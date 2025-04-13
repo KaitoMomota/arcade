@@ -1,4 +1,4 @@
-#ifndef GUI_BUTTON_HPP_
+#ifndef GUIBUTTON_HPP_
     #define GUIBUTTON_HPP_
 
     #include "IDisplayModule.hpp"

@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include "../ArcadeCore.hpp"
@@ -26,12 +27,18 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     this->l.push_back(new InputBoxListener());
 }
 
+ArcadeMainGUI::~ArcadeMainGUI()
+{
+    for (Listener *listener : this->l)
+        delete listener;
+}
+
 #include "GuiAssets.hpp"
 
 static void initAsset(const Asset &asset)
 {
     std::filesystem::create_directories(asset.path.parent_path());
-    std::ofstream _stream(asset.path);
+    std::ofstream _stream(asset.path, std::ios::binary);
 
     if (!_stream.is_open())
         return;
@@ -46,12 +53,17 @@ static void initAssets(void)
 
 void ArcadeMainGUI::init()
 {
+    std::vector<IModule *> displays = this->core->getLoader().getGraphics();
+    auto current = std::find(displays.begin(), displays.end(), this->core->getDisplay());
+
     initAssets();
+    if (current != displays.end())
+        this->graphicalCursor = current - displays.begin();
     this->createButtons();
     this->createInputTextBoxes();
     this->setVisible(true);
     if (!this->graphicals.empty())
-        graphicals[0].setColor(Color::RED);
+        graphicals[graphicalCursor].setColor(Color::RED);
     if (!this->games.empty())
         games[0].setColor(Color::RED);
 }
@@ -140,10 +152,8 @@ void ArcadeMainGUI::inject()
 
 void ArcadeMainGUI::destroy()
 {
-    if (core->getDisplay())
-        core->getDisplay()->destroy();
-    if (core->getGame())
-        core->saveGame();
+    core->saveGame();
+    core->stop();
 }
 
 void ArcadeMainGUI::restartGame()

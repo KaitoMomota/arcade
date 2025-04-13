@@ -6,6 +6,8 @@ void arcade_play(ArcadeCore &core, IGameModule *game, GUI *gui)
 {
     core.getEventManager().pollEvents(core.getDisplay());
     core.getEventManager().transmitEvents(gui, game);
+    if (!core.isRunning())
+        return;
     core.getDisplay()->clear();
     if (game)
         game->run(*core.getDisplay());
@@ -23,7 +25,7 @@ int arcade_loop(ArcadeCore &ac)
         return 1;
     }
     ac.loadSaves();
-    while (true) {
+    while (ac.isRunning()) {
         if (!ac.canPlay() || mainGui->isVisible())
             arcade_play(ac, nullptr, mainGui);
         else

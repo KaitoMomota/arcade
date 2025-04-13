@@ -18,7 +18,7 @@ void SaveManager::loadSaves()
         }
     }
     for (const auto &entry : std::filesystem::directory_iterator(p))
-        this->loadSave(entry.path());
+        this->loadSave(entry.path().string());
 }
 
 void SaveManager::saveGame(const IGameModule *game, const std::string &username)
@@ -48,6 +48,7 @@ void SaveManager::saveGame(const IGameModule *game, const std::string &username)
         return;
     }
     ofs.write(reinterpret_cast<const char*>(&save), sizeof(save));
+    this->saves[game->getPlugin().getName()] = save;
     LOG << "Saved " << p.stem().string() << " with a best score of " << save.score << " by " << username << "! Congrats :D" << std::endl;
 }
 
@@ -55,7 +56,7 @@ void SaveManager::loadSave(const std::string &path)
 {
     std::filesystem::path p(path);
     std::ifstream ifs(path, std::ios::binary);
-    struct save_s save;
+    struct save_s save = {};
     std::string playerName;
 
     if (!FileUtils::doesFileExist(p) || ifs.bad()) {

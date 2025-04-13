@@ -6,6 +6,13 @@
 #include "../utils/FileUtils.hpp"
 #include "ArcadeLoader.hpp"
 
+static bool isSameLibrary(const std::filesystem::path &a, const std::filesystem::path &b)
+{
+    std::error_code error;
+
+    return std::filesystem::equivalent(a, b, error);
+}
+
 bool ArcadeLoader::loadFolder(const std::string &path)
 {
     bool result = true;
@@ -15,7 +22,7 @@ bool ArcadeLoader::loadFolder(const std::string &path)
         return false;
     }
     for (const auto &entry : std::filesystem::directory_iterator(path))
-        result = this->loadLibrary(entry.path()) && result;
+        result = this->loadLibrary(entry.path().generic_string()) && result;
     return result;
 }
 
@@ -46,7 +53,7 @@ bool ArcadeLoader::loadLibrary(const std::string &path)
 bool ArcadeLoader::hasLoaded(const std::string &path)
 {
     for (std::unique_ptr<Loadable> &l : this->loadedLibraries) {
-        if (l->getPath() == path)
+        if (isSameLibrary(l->getPath(), path))
             return true;
     }
     return false;
@@ -55,7 +62,7 @@ bool ArcadeLoader::hasLoaded(const std::string &path)
 IModule *ArcadeLoader::getModuleByLibraryPath(const std::string &path)
 {
     for (std::size_t i = 0; i < this->loadedLibraries.size(); i++) {
-        if (this->loadedLibraries[i]->getPath() == path)
+        if (isSameLibrary(this->loadedLibraries[i]->getPath(), path))
             return this->loadedModules[i];
     }
     return nullptr;

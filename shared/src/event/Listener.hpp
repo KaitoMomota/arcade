@@ -19,6 +19,7 @@ class WindowResizeEvent;
  */
 class Listener {
 public:
+    virtual ~Listener() = default;
     virtual void onKeyPressed(IGameModule *, KeyPressedEvent *) {};
     virtual void onKeyReleased(IGameModule *, KeyReleasedEvent *) {};
     virtual void onMouseButtonPressed(IGameModule *, MouseButtonPressedEvent *) {};

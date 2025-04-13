@@ -54,6 +54,7 @@ void EventManager::transmitEvents(GUI *gui, IGameModule *game)
         }
         for (Listener *l: this->_listenersGui)
             this->transmitEvent(gui, e, l);
+        delete e;
         this->_events.pop();
     }
 }
@@ -78,8 +79,10 @@ void EventManager::unregisterGuiListeners(GUI *gui)
 void EventManager::unregisterGuiListener(Listener *listener)
 {
     for (auto it = this->_listenersGui.begin(); it != this->_listenersGui.end(); it++) {
-        if (*it == listener)
+        if (*it == listener) {
             this->_listenersGui.erase(it);
+            break;
+        }
     }
 }
 
