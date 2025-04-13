@@ -42,7 +42,7 @@ void Minesweeper::manageRightClick(std::size_t x, std::size_t y)
 static void initAsset(const Asset &asset)
 {
     std::filesystem::create_directories(asset.path.parent_path());
-    std::ofstream _stream(asset.path);
+    std::ofstream _stream(asset.path, std::ios::binary);
 
     if (!_stream.is_open())
         return;

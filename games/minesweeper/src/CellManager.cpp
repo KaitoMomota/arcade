@@ -118,7 +118,7 @@ void CellManager::setRandomBombs(std::size_t count,
                                   std::size_t x, std::size_t y)
 {
     std::vector<Cell *> temp = {};
-    std::default_random_engine generator;
+    std::default_random_engine generator(std::random_device{}());
 
     for (std::size_t i = 0; i < _cells.size(); i++)
         for (std::size_t j = 0; j < _cells[i].size(); j++)
