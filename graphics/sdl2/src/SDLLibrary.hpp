@@ -1,3 +1,4 @@
+
 #ifndef SDLLIBRARY_HPP_
     #define SDLLIBRARY_HPP_
 
@@ -36,7 +37,7 @@ class SDLLibrary : public ADisplayModule {
             { SDL_SCANCODE_J, ArcadeKey::J },
             { SDL_SCANCODE_K, ArcadeKey::K },
             { SDL_SCANCODE_L, ArcadeKey::L },
-            { SDL_SCANCODE_M, ArcadeKey::M },
+            { SDL_SCANCODE_M, ArcadeKey::SEMICOLON },
             { SDL_SCANCODE_N, ArcadeKey::N },
             { SDL_SCANCODE_O, ArcadeKey::O },
             { SDL_SCANCODE_P, ArcadeKey::P },
@@ -79,7 +80,7 @@ class SDLLibrary : public ADisplayModule {
             { SDL_SCANCODE_EQUALS, ArcadeKey::EQUALS },
             { SDL_SCANCODE_BACKSPACE, ArcadeKey::BACKSPACE },
             { SDL_SCANCODE_RETURN, ArcadeKey::RETURN },
-            { SDL_SCANCODE_SEMICOLON, ArcadeKey::SEMICOLON },
+            { SDL_SCANCODE_SEMICOLON, ArcadeKey::M },
             { SDL_SCANCODE_APOSTROPHE, ArcadeKey::QUOTE },
             { SDL_SCANCODE_BACKSLASH, ArcadeKey::BACKSLASH },
             { SDL_SCANCODE_COMMA, ArcadeKey::COMMA },

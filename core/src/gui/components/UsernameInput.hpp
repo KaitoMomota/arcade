@@ -48,7 +48,17 @@ class UsernameInput {
             {ArcadeKey::X, 'X'},
             {ArcadeKey::Y, 'Y'},
             {ArcadeKey::Z, 'Z'},
-            {ArcadeKey::SPACE, ' '}
+            {ArcadeKey::SPACE, ' '},
+            {ArcadeKey::ZERO, '0'},
+            {ArcadeKey::ONE, '1'},
+            {ArcadeKey::TWO, '2'},
+            {ArcadeKey::THREE, '3'},
+            {ArcadeKey::FOUR, '4'},
+            {ArcadeKey::FIVE, '5'},
+            {ArcadeKey::SIX, '6'},
+            {ArcadeKey::SEVEN, '7'},
+            {ArcadeKey::EIGHT, '8'},
+            {ArcadeKey::NINE, '9'}
         };
         std::string text;
 };
