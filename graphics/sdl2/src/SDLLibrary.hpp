@@ -22,10 +22,11 @@ class SDLLibrary : public ADisplayModule {
         void destroy();
         std::queue<IEvent *> pollEvents();
         ArcadeKey getArcadeKeyByKeyCode(int keyCode);
+        ArcadeKey getArcadeKeyByKeysym(const SDL_Keysym &keysym);
         const Plugin &getPlugin() const;
     private:
         const std::unordered_map<int, ArcadeKey> keyMap = {
-            { SDL_SCANCODE_A, ArcadeKey::Q },
+            { SDL_SCANCODE_A, ArcadeKey::A },
             { SDL_SCANCODE_B, ArcadeKey::B },
             { SDL_SCANCODE_C, ArcadeKey::C },
             { SDL_SCANCODE_D, ArcadeKey::D },
@@ -37,20 +38,20 @@ class SDLLibrary : public ADisplayModule {
             { SDL_SCANCODE_J, ArcadeKey::J },
             { SDL_SCANCODE_K, ArcadeKey::K },
             { SDL_SCANCODE_L, ArcadeKey::L },
-            { SDL_SCANCODE_M, ArcadeKey::SEMICOLON },
+            { SDL_SCANCODE_M, ArcadeKey::COMMA },
             { SDL_SCANCODE_N, ArcadeKey::N },
             { SDL_SCANCODE_O, ArcadeKey::O },
             { SDL_SCANCODE_P, ArcadeKey::P },
-            { SDL_SCANCODE_Q, ArcadeKey::A }, 
+            { SDL_SCANCODE_Q, ArcadeKey::Q },
             { SDL_SCANCODE_R, ArcadeKey::R },
             { SDL_SCANCODE_S, ArcadeKey::S },
             { SDL_SCANCODE_T, ArcadeKey::T },
             { SDL_SCANCODE_U, ArcadeKey::U },
             { SDL_SCANCODE_V, ArcadeKey::V },
-            { SDL_SCANCODE_W, ArcadeKey::Z },
+            { SDL_SCANCODE_W, ArcadeKey::W },
             { SDL_SCANCODE_X, ArcadeKey::X },
             { SDL_SCANCODE_Y, ArcadeKey::Y },
-            { SDL_SCANCODE_Z, ArcadeKey::W },
+            { SDL_SCANCODE_Z, ArcadeKey::Z },
             { SDL_SCANCODE_0, ArcadeKey::ZERO },
             { SDL_SCANCODE_1, ArcadeKey::ONE },
             { SDL_SCANCODE_2, ArcadeKey::TWO },
@@ -80,7 +81,7 @@ class SDLLibrary : public ADisplayModule {
             { SDL_SCANCODE_EQUALS, ArcadeKey::EQUALS },
             { SDL_SCANCODE_BACKSPACE, ArcadeKey::BACKSPACE },
             { SDL_SCANCODE_RETURN, ArcadeKey::RETURN },
-            { SDL_SCANCODE_SEMICOLON, ArcadeKey::M },
+            { SDL_SCANCODE_SEMICOLON, ArcadeKey::SEMICOLON },
             { SDL_SCANCODE_APOSTROPHE, ArcadeKey::QUOTE },
             { SDL_SCANCODE_BACKSLASH, ArcadeKey::BACKSLASH },
             { SDL_SCANCODE_COMMA, ArcadeKey::COMMA },

@@ -18,5 +18,6 @@ void AllegroCache::deleteSprite(ALLEGRO_BITMAP *sprite)
 
 void AllegroCache::deleteFont(ALLEGRO_FONT *font)
 {
-    al_destroy_font(font);
+    if (font)
+        al_destroy_font(font);
 }

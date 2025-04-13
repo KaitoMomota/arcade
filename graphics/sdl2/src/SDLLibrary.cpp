@@ -15,7 +15,6 @@ void SDLLibrary::init(int x, int y)
     this->renderer = SDL_CreateRenderer(this->dsp, -1, SDL_RENDERER_ACCELERATED);
     this->width = x;
     this->height = y;
-    cache.reset();
 }
 
 void SDLLibrary::setWindowSize(int x, int y)
@@ -107,6 +106,7 @@ void SDLLibrary::display()
 
 void SDLLibrary::destroy()
 {
+    this->cache.reset();
     if (this->renderer != nullptr) {
         SDL_DestroyRenderer(this->renderer);
         this->renderer = nullptr;
@@ -120,7 +120,6 @@ void SDLLibrary::destroy()
     SDL_Quit();
 }
 
-// Rewrite this one day ? ([?])
 std::queue<IEvent *> SDLLibrary::pollEvents()
 {
     std::queue<IEvent *> toReturn;
@@ -141,12 +140,12 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
                     (e.button.y * this->_gridSize.second) / this->height));
                     break;
             case SDL_KEYUP:
-                toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeyCode
-                    (e.key.keysym.scancode)));
+                toReturn.push(new KeyReleasedEvent(this->getArcadeKeyByKeysym
+                    (e.key.keysym)));
                 break;
             case SDL_KEYDOWN:
-                toReturn.push(new KeyPressedEvent(this->getArcadeKeyByKeyCode
-                    (e.key.keysym.scancode)));
+                toReturn.push(new KeyPressedEvent(this->getArcadeKeyByKeysym
+                    (e.key.keysym)));
                 break;
             case SDL_MOUSEMOTION:
                 toReturn.push(new MouseMoveEvent(Position(
@@ -163,6 +162,13 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
         }
     }
     return toReturn;
+}
+
+ArcadeKey SDLLibrary::getArcadeKeyByKeysym(const SDL_Keysym &keysym)
+{
+    if (keysym.sym >= SDLK_a && keysym.sym <= SDLK_z)
+        return static_cast<ArcadeKey>(ArcadeKey::A + keysym.sym - SDLK_a);
+    return this->getArcadeKeyByKeyCode(keysym.scancode);
 }
 
 ArcadeKey SDLLibrary::getArcadeKeyByKeyCode(int keyCode)

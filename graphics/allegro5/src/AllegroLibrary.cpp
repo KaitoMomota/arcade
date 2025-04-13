@@ -107,7 +107,13 @@ void AllegroLibrary::display()
 
 void AllegroLibrary::destroy()
 {
-    al_destroy_display(dsp);
+    this->cache.clear();
+    if (this->eventQueue)
+        al_destroy_event_queue(this->eventQueue);
+    if (this->dsp)
+        al_destroy_display(this->dsp);
+    al_uninstall_system();
+    this->eventQueue = nullptr;
     this->dsp = nullptr;
 }
 
@@ -120,7 +126,6 @@ void AllegroLibrary::setWindowSize(int x, int y)
     this->height = y;
 }
 
-// Events (Rewrite maybe one day [?])
 std::queue<IEvent *> AllegroLibrary::pollEvents()
 {
     std::queue<IEvent *> toReturn;

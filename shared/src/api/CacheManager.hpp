@@ -10,7 +10,20 @@ class CacheManager {
 public:
     CacheManager() = default;
     
-    ~CacheManager() {};
+    virtual ~CacheManager() = default;
+    /**
+     * @brief Deletes every cached sprite and font
+     * @note Must be called while the library is still initialized, so in
+     * @ref IDisplayModule::destroy
+     */
+    void clear() {
+        for (auto &sprite : this->_spriteCache)
+            this->deleteSprite(sprite.second);
+        for (auto &font : this->_fontCache)
+            this->deleteFont(font.second);
+        this->_spriteCache.clear();
+        this->_fontCache.clear();
+    }
     /**
      * @brief Caches a single sprite
      * @param sp (const @ref Sprite) -- the sprite
@@ -65,12 +78,12 @@ protected:
 
     /**
      * @brief This method is used to delete a sprite
-     * @note She will be called by the destructor @ref ~CacheManager
+     * @note It is called by @ref clear
      */
     virtual void deleteSprite(TSprite sprite) = 0;
     /**
      * @brief This method is used to delete a font
-     * @note She will be called by the destructor @ref ~CacheManager
+     * @note It is called by @ref clear
      */
     virtual void deleteFont(TFont font) = 0;
 private:

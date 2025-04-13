@@ -14,6 +14,11 @@ TTF_Font *SDLCache::createFont(const Text &f, SDL_Renderer *renderer)
 
 void SDLCache::reset()
 {
+    for (auto &sprite : this->_spriteCache)
+        SDL_DestroyTexture(sprite.second);
+    for (auto &font : this->_fontCache)
+        if (font.second)
+            TTF_CloseFont(font.second);
     this->_spriteCache.clear();
     this->_fontCache.clear();
 }
