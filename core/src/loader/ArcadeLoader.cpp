@@ -1,5 +1,6 @@
 #include <fstream>
 #include <memory>
+#include <set>
 #include "logger/Logger.hpp"
 #include "IDisplayModule.hpp"
 #include "IGameModule.hpp"
@@ -15,6 +16,7 @@ static bool isSameLibrary(const std::filesystem::path &a, const std::filesystem:
 
 bool ArcadeLoader::loadFolder(const std::string &path)
 {
+    std::set<std::filesystem::path> files;
     bool result = true;
 
     if (!FileUtils::doesFolderExist(path)) {
@@ -22,7 +24,9 @@ bool ArcadeLoader::loadFolder(const std::string &path)
         return false;
     }
     for (const auto &entry : std::filesystem::directory_iterator(path))
-        result = this->loadLibrary(entry.path().generic_string()) && result;
+        files.insert(entry.path());
+    for (const auto &file : files)
+        result = this->loadLibrary(file.generic_string()) && result;
     return result;
 }
 

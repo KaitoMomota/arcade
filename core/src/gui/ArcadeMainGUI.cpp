@@ -231,8 +231,11 @@ void ArcadeMainGUI::destroy()
 
 void ArcadeMainGUI::restartGame()
 {
-    if (core->getGame())
-        core->getGame()->init();
+    if (!core->getGame())
+        return;
+    core->saveGame();
+    core->getGame()->init();
+    this->update();
 }
 
 void ArcadeMainGUI::jumpNextGraphicalModule()
