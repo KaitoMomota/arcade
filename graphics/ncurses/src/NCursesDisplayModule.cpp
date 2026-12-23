@@ -1,4 +1,6 @@
+#include <algorithm>
 #include <clocale>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <fstream>
@@ -7,7 +9,7 @@
 #include <ncurses.h>
 #include <ostream>
 #include <string>
-#include <sys/select.h>
+#include <term.h>
 #include <unistd.h>
 
 #include "NCursesDisplayModule.hpp"
@@ -52,8 +54,8 @@ void NCursesDisplayModule::clear()
     attron(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::BACKGROUND, Color::BACKGROUND)));
     erase();
     attroff(COLOR_PAIR(NCURSES_COLOR_NUMBER(Color::BACKGROUND, Color::BACKGROUND)));
-    this->x_off = (COLS - (this->_gridSize.first * 2)) / 2;
-    this->y_off = ((LINES - this->_gridSize.second) - 1) / 2;
+    this->x_off = std::max(0, (COLS - (int) this->_gridSize.first * 2) / 2);
+    this->y_off = std::max(0, (LINES - (int) this->_gridSize.second - 1) / 2);
 }
 
 void NCursesDisplayModule::display()
@@ -97,8 +99,7 @@ void NCursesDisplayModule::draw(const Text &text)
     short color_nbr = NCURSES_COLOR_NUMBER(text.getColor(), Color::BACKGROUND);
 
     attron(COLOR_PAIR(color_nbr));
-    mvaddstr(pos.getY() + y_off, pos.getX() * 2 + x_off,
-              text.getText().c_str());
+    this->print(pos.getY() + y_off, pos.getX() * 2 + x_off, text.getText());
     attroff(COLOR_PAIR(color_nbr));
 }
 
@@ -110,7 +111,7 @@ void NCursesDisplayModule::draw(const Sprite &sprite)
 
     attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < text.size(); i++)
-        mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, text[i].c_str());
+        this->print(pos.getY() + i + y_off, pos.getX() * 2 + x_off, text[i]);
     attroff(COLOR_PAIR(color_nbr));
 }
 
@@ -122,18 +123,21 @@ void NCursesDisplayModule::draw(const Rectangle &rect)
         drawNotFilledRect(rect);
 }
 
+void NCursesDisplayModule::print(int y, int x, const std::string &str)
+{
+    mvaddnstr(y, x, str.c_str(), std::max(0, COLS - x));
+}
+
 void NCursesDisplayModule::drawFilledRect(const Rectangle &rect)
 {
     const Position &pos = rect.getTransform().getPosition();
     const Size &size = rect.getTransform().getSize();
-    std::string str = {};
+    std::string str(std::ceil(size.getX() * 2), ' ');
     short color_nbr = NCURSES_COLOR_NUMBER(rect.getColor(), rect.getColor());
 
-    for (std::size_t i = 0; i < size.getX() * 2; i++)
-        str.push_back(ACS_BLOCK);
     attron(COLOR_PAIR(color_nbr));
     for (std::size_t i = 0; i < size.getY(); i++)
-        mvaddstr(pos.getY() + i + y_off, pos.getX() * 2 + x_off, str.c_str());
+        this->print(pos.getY() + i + y_off, pos.getX() * 2 + x_off, str);
     attroff(COLOR_PAIR(color_nbr));
 }
 void NCursesDisplayModule::drawNotFilledRect(const Rectangle &rect)
@@ -180,6 +184,7 @@ void NCursesDisplayModule::drawNotFilledRect(const Rectangle &rect)
 
 void NCursesDisplayModule::loadColorPalette(void)
 {
+    clearok(stdscr, TRUE);
     init_color(COLOR_BLACK,
                NCURSES_COLOR_CONVERT(_colorPaletteMap[Color::BACKGROUND].r)
                , NCURSES_COLOR_CONVERT(_colorPaletteMap[Color::BACKGROUND].g)
@@ -394,5 +399,9 @@ void NCursesDisplayModule::manageSingleMouseEvent()
 
 extern "C" IDisplayModule *getGraphics()
 {
+    int error = 0;
+
+    if (!isatty(STDOUT_FILENO) || setupterm(nullptr, STDOUT_FILENO, &error) == ERR)
+        return nullptr;
     return new NCursesDisplayModule();
 }

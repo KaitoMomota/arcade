@@ -46,6 +46,7 @@ protected:
     void manageSingleEvent(int c);
     void manageSingleMouseEvent();
     void loadColorPalette(void);
+    void print(int y, int x, const std::string &str);
     void drawFilledRect(const Rectangle &rectangle);
     void drawNotFilledRect(const Rectangle &rectangle);
 private:
