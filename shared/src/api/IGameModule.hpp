@@ -49,12 +49,6 @@ public:
      * Will be used to store the best score
      */
     virtual int getScore() const = 0;
-
-    /**
-     * @brief Sets the best score of this game
-     * Will be used to allow the game to show the best score done
-     */
-    virtual void setBestScore(int score) = 0;
 protected:
     EventManager events;
 };

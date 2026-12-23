@@ -27,7 +27,6 @@ public:
     std::pair<std::size_t, std::size_t> getGridSize();
     std::map<Color::ColorID, Color::color_t> getColorPalette();
     int getScore() const { return score; }
-    void setBestScore(int) {}
     const Plugin &getPlugin() const { return pl; }
 private:
     void onKey(ArcadeKey key, bool pressed);

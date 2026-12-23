@@ -33,8 +33,6 @@ int Minesweeper::getScore() const
     return game.getScore();
 }
 
-void Minesweeper::setBestScore(int score) { (void)score; }
-
 void Minesweeper::manageLeftClick(std::size_t x, std::size_t y)
 {
     game.manageLeftClick(x, y);

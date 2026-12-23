@@ -27,7 +27,6 @@ public:
     std::map<Color::ColorID, Color::color_t> getColorPalette();
     const Plugin &getPlugin() const;
     void update() const;
-    void setBestScore(int) {}
     int getScore() const;
     void inject();
     void destroy();

@@ -18,7 +18,6 @@ public:
     std::pair<std::size_t, std::size_t> getGridSize() { return _gridSize; }
     std::map<Color::ColorID, Color::color_t> getColorPalette()  { return _palette; };
     int getScore() const;
-    void setBestScore(int score);
     const Plugin &getPlugin() const { return pl; }
 
     void manageLeftClick(std::size_t x, std::size_t y);
