@@ -10,7 +10,7 @@ OBJ	:= $(SRC:.cpp=.o)
 
 CC	:= g++
 CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
-CPPFLAGS	+= -I .
+CPPFLAGS	+= -MMD -I .
 LDFLAGS	+=
 CPPFLAGS	+= $(INCLUDES)
 
@@ -22,5 +22,7 @@ $(NAME): $(OBJ)
 
 fclean:
 	$(RM) $(NAME)
+
+-include $(OBJ:.o=.d)
 
 .PHONY: fclean

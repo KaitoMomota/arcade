@@ -63,6 +63,7 @@ $(DISPLAY_LIST):
 
 clean:
 	find . -name "*.o" -exec $(RM) {} \;
+	find . -name "*.d" -exec $(RM) {} \;
 fclean:
 	$(MAKE) -C $(CORE_DIR) fclean
 	$(subst *, , $(addprefix $(MAKE)*-C*$(GAME_DIR)/,\
