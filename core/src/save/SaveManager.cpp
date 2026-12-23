@@ -75,9 +75,14 @@ void SaveManager::loadSave(const std::string &path)
 
 bool SaveManager::shouldSave(const IGameModule *game) const
 {
-    int currentScore = game->getScore();
-    std::string pluginName = game->getPlugin().getName();
+    const save_t *save = this->getSave(game->getPlugin().getName());
 
-    return !this->saves.contains(pluginName) ||
-        currentScore > this->saves.at(pluginName).score;
+    return game->getScore() > (save ? save->score : 0);
+}
+
+const save_t *SaveManager::getSave(const std::string &gameName) const
+{
+    auto save = this->saves.find(gameName);
+
+    return save == this->saves.end() ? nullptr : &save->second;
 }

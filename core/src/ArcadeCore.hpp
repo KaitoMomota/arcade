@@ -104,6 +104,10 @@ class ArcadeCore {
             this->saveManager.loadSaves();
         }
 
+        const save_t *getSave(const std::string &gameName) const {
+            return this->saveManager.getSave(gameName);
+        }
+
         void resetGame() {
             this->saveGame();
             this->currentGame = nullptr;

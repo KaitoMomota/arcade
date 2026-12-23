@@ -1,7 +1,10 @@
 LOCAL_SRC := \
 	gui/ArcadeMainGUI.cpp \
-	gui/GUIButton.cpp \
-	gui/components/ModuleSelectionButton.cpp \
+	gui/Theme.cpp \
+	gui/components/Aliens.cpp \
+	gui/components/Logo.cpp \
+	gui/components/ModuleList.cpp \
+	gui/components/Starfield.cpp \
 	gui/components/UsernameInput.cpp \
 	loader/ArcadeLoader.cpp \
 	loader/Loadable.cpp \

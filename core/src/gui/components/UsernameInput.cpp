@@ -1,51 +1,30 @@
-#include <iostream>
+#include "gui/Theme.hpp"
 #include "gui/components/UsernameInput.hpp"
-
-UsernameInput::UsernameInput(const Position &pos, const Size &size, Color::ColorID color)
-{
-    rect.getTransform().getPosition().setPosition(pos.getX(), pos.getY());
-    rect.getTransform().getSize().setX(size.getX());
-    rect.getTransform().getSize().setY(size.getY());
-    rect.setColor(color);
-    this->txt = Text(DEFAULT_USERNAME, FONT_PATH);
-    txt.getTransform().getSize().setY(0.8);
-    txt.getTransform().getPosition().setX(pos.getX() + size.getX() / 4);
-    txt.getTransform().getPosition().setY(pos.getY() + size.getY() / 2 - 0.4);
-}
 
 std::string UsernameInput::getUsername() const
 {
-    return this->txt.getText().empty() ? DEFAULT_USERNAME : this->txt.getText();
+    return this->text.empty() ? DEFAULT_USERNAME : this->text;
 }
 
 void UsernameInput::addCharacter(ArcadeKey key)
 {
-    std::string currentText = this->txt.getText();
-    char c = 0;
-
-    if (!this->keys.contains(key) || currentText.size() >= 8)
+    if (this->text.size() >= USERNAME_LENGTH)
         return;
-    c = this->caps ? this->keys.at(key) : std::tolower(this->keys.at(key));
-    this->txt.setText(currentText + c);
+    if (key >= ArcadeKey::A && key <= ArcadeKey::Z)
+        this->text += 'A' + (key - ArcadeKey::A);
+    if (key >= ArcadeKey::ZERO && key <= ArcadeKey::NINE)
+        this->text += '0' + (key - ArcadeKey::ZERO);
 }
 
 void UsernameInput::removeCharacter()
 {
-    std::string currentText = this->txt.getText();
-
-    if (currentText.empty())
-        return;
-    currentText.pop_back();
-    this->txt.setText(currentText);
+    if (!this->text.empty())
+        this->text.pop_back();
 }
 
-void UsernameInput::toggleCaps()
+void UsernameInput::draw(IDisplayModule &dsp, double x, double y, double time) const
 {
-    this->caps = !caps;
-}
+    bool showCaret = (int) (time * 2) % 2 == 0;
 
-void UsernameInput::draw(IDisplayModule &dsp)
-{
-    dsp.draw(this->rect);
-    dsp.draw(txt);
+    Theme::drawText(dsp, this->text + (showCaret ? "_" : ""), x, y, Theme::TEXT);
 }

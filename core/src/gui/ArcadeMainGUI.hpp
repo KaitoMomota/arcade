@@ -1,8 +1,12 @@
 #ifndef ARCADEMAINGUI_HPP_
     #define ARCADEMAINGUI_HPP_
 
+    #include <chrono>
     #include "GUI.hpp"
-    #include "gui/components/ModuleSelectionButton.hpp"
+    #include "gui/components/Aliens.hpp"
+    #include "gui/components/Logo.hpp"
+    #include "gui/components/ModuleList.hpp"
+    #include "gui/components/Starfield.hpp"
     #include "gui/components/UsernameInput.hpp"
     #include "loader/ArcadeLoader.hpp"
 
@@ -33,27 +37,24 @@ public:
 private:
     void onKeyPressed(ArcadeKey key);
     void onMenuKey(ArcadeKey key);
-    void onInputKey(ArcadeKey key);
     void onGameKey(ArcadeKey key);
-    void moveCursor(int offset);
-    void createButtons();
-    void createInputTextBoxes();
+    void onClick(const Position &position);
+    void open();
+    ModuleList &getActiveList();
     void drawBackground(IDisplayModule &dsp);
-    std::vector<UsernameInput> inputs;
+    void drawHeader(IDisplayModule &dsp, double time);
+    void drawArrow(IDisplayModule &dsp, double time);
+    void drawFooter(IDisplayModule &dsp, double time);
     ArcadeCore *core = nullptr;
-    std::size_t graphicalCursor = 0;
-    std::size_t gameCursor = 0;
+    ModuleList games;
+    ModuleList graphicals;
+    UsernameInput username;
+    Starfield stars;
+    Logo logo;
+    Aliens aliens;
     CursorDirection direction = CursorDirection::LEFT;
-    std::vector<ModuleSelectionButton> graphicals;
-    std::vector<ModuleSelectionButton> games;
+    std::chrono::steady_clock::time_point openedAt;
     Plugin pl = Plugin("ArcadeMainGUI", "b1.0", "KaitoMomota", "");
-    std::map<Color::ColorID, Color::color_t> colorPalette = {
-        {Color::ColorID::BACKGROUND, {64, 2, 108, 255}},
-        {Color::ColorID::WHITE, {250, 250, 250, 255}},
-        {Color::ColorID::PURPLE, {64, 2, 108, 255}},
-        {Color::ColorID::BLACK, {35, 43, 43, 255}},
-        {Color::ColorID::RED, {107, 0, 0, 255}}
-    };
 };
 
 #endif /* !ARCADEMAINGUI_HPP_ */

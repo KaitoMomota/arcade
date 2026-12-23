@@ -1,16 +1,28 @@
-#include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include "ArcadeCore.hpp"
 #include "gui/ArcadeMainGUI.hpp"
 #include "logger/Logger.hpp"
-#include "gui/components/ModuleSelectionButton.hpp"
+#include "gui/Theme.hpp"
+
+#define MARGIN 2
+#define HEADER_Y 0.5
+#define USERNAME_X 6.2
+#define START_Y 19
+#define FOOTER_Y 20.8
+#define ARROW_X 19.25
+#define ARROW_Y 11
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
+    : core(core), games("GAMES", Position(MARGIN, 9.1), Theme::PINK, Aliens::CRAB),
+    graphicals("GRAPHICS", Position(21, 9.1), Theme::CYAN, Aliens::SQUID)
 {
-    this->core = core;
     this->events.on<KeyPressedEvent>([this](const KeyPressedEvent &event) {
         this->onKeyPressed(event.getKey());
+    });
+    this->events.on<MouseButtonPressedEvent>([this](const MouseButtonPressedEvent &event) {
+        this->onClick(event.getPosition());
     });
     this->events.on<WindowClosedEvent>([this](const WindowClosedEvent &) {
         this->destroy();
@@ -37,40 +49,42 @@ static void initAssets(void)
 
 void ArcadeMainGUI::init()
 {
-    std::vector<IModule *> displays = this->core->getLoader().getGraphics();
-    auto current = std::find(displays.begin(), displays.end(), this->core->getDisplay());
-
     initAssets();
-    if (current != displays.end())
-        this->graphicalCursor = current - displays.begin();
-    this->createButtons();
-    this->createInputTextBoxes();
+    this->graphicals.setModules(this->core->getLoader().getGraphics());
+    this->graphicals.select(this->core->getDisplay());
+    this->games.setModules(this->core->getLoader().getGames());
+    this->open();
+}
+
+void ArcadeMainGUI::open()
+{
+    this->openedAt = std::chrono::steady_clock::now();
     this->setVisible(true);
-    if (!this->graphicals.empty())
-        graphicals[graphicalCursor].setColor(Color::RED);
-    if (!this->games.empty())
-        games[0].setColor(Color::RED);
 }
 
 void ArcadeMainGUI::run(IDisplayModule &dsp)
 {
+    double time = std::chrono::duration<double>(std::chrono::steady_clock::now() - this->openedAt).count();
+
     this->drawBackground(dsp);
-    for (ModuleSelectionButton &btn : this->graphicals)
-        btn.draw(dsp);
-    for (ModuleSelectionButton &btn : this->games)
-        btn.draw(dsp);
-    for (UsernameInput &input : this->inputs)
-        input.draw(dsp);
+    this->stars.draw(dsp, time);
+    this->logo.draw(dsp, time);
+    this->drawHeader(dsp, time);
+    this->aliens.draw(dsp, time);
+    this->games.draw(dsp, this->direction == CursorDirection::LEFT, time);
+    this->graphicals.draw(dsp, this->direction == CursorDirection::RIGHT, time);
+    this->drawArrow(dsp, time);
+    this->drawFooter(dsp, time);
 }
 
 std::pair<std::size_t, std::size_t> ArcadeMainGUI::getGridSize()
 {
-    return std::pair<std::size_t, std::size_t>(70, 30);
+    return std::pair<std::size_t, std::size_t>(MENU_WIDTH, MENU_HEIGHT);
 }
 
 std::map<Color::ColorID, Color::color_t> ArcadeMainGUI::getColorPalette()
 {
-    return this->colorPalette;
+    return Theme::PALETTE;
 }
 
 const Plugin &ArcadeMainGUI::getPlugin() const
@@ -92,12 +106,13 @@ void ArcadeMainGUI::onKeyPressed(ArcadeKey key)
 {
     if (key == QUIT_KEY)
         this->destroy();
-    else if (key == GUI_MENU_KEY) {
-        this->setVisible(true);
-        this->update();
-    } else if (this->isVisible())
+    else if (this->isVisible())
         this->onMenuKey(key);
-    else
+    else if (key == GUI_MENU_KEY) {
+        this->core->saveGame();
+        this->open();
+        this->update();
+    } else
         this->onGameKey(key);
 }
 
@@ -105,10 +120,10 @@ void ArcadeMainGUI::onMenuKey(ArcadeKey key)
 {
     switch (key) {
         case ArcadeKey::UP:
-            this->moveCursor(-1);
+            this->getActiveList().moveCursor(-1);
             break;
         case ArcadeKey::DOWN:
-            this->moveCursor(1);
+            this->getActiveList().moveCursor(1);
             break;
         case ArcadeKey::LEFT:
             this->direction = CursorDirection::LEFT;
@@ -119,21 +134,24 @@ void ArcadeMainGUI::onMenuKey(ArcadeKey key)
         case INJECT_KEY:
             this->inject();
             break;
+        case ArcadeKey::BACKSPACE:
+            this->username.removeCharacter();
+            break;
         default:
-            this->onInputKey(key);
+            this->username.addCharacter(key);
     }
 }
 
-void ArcadeMainGUI::onInputKey(ArcadeKey key)
+void ArcadeMainGUI::onClick(const Position &position)
 {
-    for (UsernameInput &input : this->inputs) {
-        if (key == ArcadeKey::COMMA)
-            input.toggleCaps();
-        else if (key == ArcadeKey::BACKSPACE)
-            input.removeCharacter();
-        else
-            input.addCharacter(key);
-    }
+    if (!this->isVisible())
+        return;
+    if (this->games.click(position))
+        this->direction = CursorDirection::LEFT;
+    else if (this->graphicals.click(position))
+        this->direction = CursorDirection::RIGHT;
+    else if (position.getY() == START_Y)
+        this->inject();
 }
 
 void ArcadeMainGUI::onGameKey(ArcadeKey key)
@@ -146,17 +164,9 @@ void ArcadeMainGUI::onGameKey(ArcadeKey key)
         this->jumpNextGameModule();
 }
 
-void ArcadeMainGUI::moveCursor(int offset)
+ModuleList &ArcadeMainGUI::getActiveList()
 {
-    bool isLeft = this->direction == CursorDirection::LEFT;
-    std::vector<ModuleSelectionButton> &btns = isLeft ? this->graphicals : this->games;
-    std::size_t &cursor = isLeft ? this->graphicalCursor : this->gameCursor;
-
-    if (cursor + offset >= btns.size())
-        return;
-    btns[cursor].setColor(Color::ColorID::PURPLE);
-    cursor += offset;
-    btns[cursor].setColor(Color::ColorID::RED);
+    return this->direction == CursorDirection::LEFT ? this->games : this->graphicals;
 }
 
 void ArcadeMainGUI::drawBackground(IDisplayModule &dsp)
@@ -164,25 +174,53 @@ void ArcadeMainGUI::drawBackground(IDisplayModule &dsp)
     Rectangle r;
     std::pair<std::size_t, std::size_t> _gridSize = this->getGridSize();
 
-    r.setColor(Color::ColorID::WHITE);
+    r.setColor(Color::ColorID::BACKGROUND);
     r.getTransform().getSize().setPosition(_gridSize.first, _gridSize.second);
     dsp.draw(r);
 }
 
+void ArcadeMainGUI::drawHeader(IDisplayModule &dsp, double time)
+{
+    const save_t *save = this->core->getSave(this->games.getSelected()->getPlugin().getName());
+    std::string score = save ? Theme::toUpper(save->playerName) + " " + std::to_string(save->score) : "0";
+
+    double scoreX = MENU_WIDTH - MARGIN - score.size() * CHARACTER_WIDTH;
+
+    Theme::drawText(dsp, "PLAYER", MARGIN, HEADER_Y, Theme::NEON);
+    this->username.draw(dsp, USERNAME_X, HEADER_Y, time);
+    Theme::drawTextRight(dsp, "HI-SCORE", scoreX - 0.6, HEADER_Y, Theme::NEON);
+    Theme::drawText(dsp, score, scoreX, HEADER_Y, Theme::TEXT);
+}
+
+void ArcadeMainGUI::drawArrow(IDisplayModule &dsp, double time)
+{
+    bool toRight = this->direction == CursorDirection::LEFT;
+    double shift = std::fmod(time, 0.9) < 0.45 ? 0.0 : 0.2;
+
+    Theme::drawSprite(dsp, toRight ? "assets/menu/arrow_right" : "assets/menu/arrow_left",
+        ARROW_X + (toRight ? shift : -shift), ARROW_Y, toRight ? Theme::CYAN : Theme::PINK);
+}
+
+void ArcadeMainGUI::drawFooter(IDisplayModule &dsp, double time)
+{
+    if (std::fmod(time, 1.2) < 0.8)
+        Theme::drawTextCentered(dsp, "PRESS ENTER TO PLAY", START_Y + 0.4, Theme::TEXT);
+    Theme::drawTextCentered(dsp, "F12 QUIT", FOOTER_Y, Theme::MUTED);
+}
+
 void ArcadeMainGUI::inject()
 {
-    std::vector<IModule *> games = core->getLoader().getGames();
-    std::vector<IModule *> graphics = core->getLoader().getGraphics();
+    IModule *game = this->games.getSelected();
+    IModule *graphical = this->graphicals.getSelected();
 
     this->setVisible(false);
-    if (!this->inputs.empty()) {
-        this->core->setUsername(inputs[0].getUsername());
-        LOG << "Welcome, user " << inputs[0].getUsername() << "!" << std::endl;
-        this->inputs.clear();
+    if (this->core->getUsername() != this->username.getUsername()) {
+        this->core->setUsername(this->username.getUsername());
+        LOG << "Welcome, user " << this->username.getUsername() << "!" << std::endl;
     }
-    core->inject((IGameModule *) games[gameCursor], (IDisplayModule *) graphics[graphicalCursor]);
-    LOG << "Switching to (Game: " << games[gameCursor]->getPlugin().getName() << ", Graphics: " <<
-        graphics[graphicalCursor]->getPlugin().getName() << ")." << std::endl;
+    this->core->inject(dynamic_cast<IGameModule *>(game), dynamic_cast<IDisplayModule *>(graphical));
+    LOG << "Switching to (Game: " << game->getPlugin().getName() << ", Graphics: " <<
+        graphical->getPlugin().getName() << ")." << std::endl;
 }
 
 void ArcadeMainGUI::destroy()
@@ -199,50 +237,12 @@ void ArcadeMainGUI::restartGame()
 
 void ArcadeMainGUI::jumpNextGraphicalModule()
 {
-    std::vector<ModuleSelectionButton> &btns = this->graphicals;
-    if (btns.size() < 1)
-        return;
-    this->graphicalCursor = graphicalCursor + 1 >= btns.size() ? 0 : graphicalCursor + 1;
+    this->graphicals.next();
     this->inject();
 }
 
 void ArcadeMainGUI::jumpNextGameModule()
 {
-    std::vector<ModuleSelectionButton> &btns = this->games;
-    if (btns.size() < 1)
-        return;
-    this->gameCursor = gameCursor + 1 >= btns.size() ? 0 : gameCursor + 1;
+    this->games.next();
     this->inject();
-}
-
-void ArcadeMainGUI::createButtons()
-{
-    Position p(10, 5);
-    Size s(20, 3);
-    int graphicalCount = 0;
-    int gameCount = 0;
-
-    this->graphicals.clear();
-    this->games.clear();
-    for (IModule *m : this->core->getLoader().getGraphics()) {
-        this->graphicals.push_back(ModuleSelectionButton(m, p, s,
-            Color::ColorID::PURPLE, graphicalCount));
-        p += Position(0, 5);
-        graphicalCount++;
-    }
-    p = Position(40, 5);
-    for (IModule *m : this->core->getLoader().getGames()) {
-        this->games.push_back(ModuleSelectionButton(m, p, s,
-            Color::ColorID::PURPLE, gameCount));
-        p += Position(0, 5);
-        gameCount++;
-    }
-}
-
-void ArcadeMainGUI::createInputTextBoxes()
-{
-    Position p(30, 0);
-    Size s(10, 3);
-
-    this->inputs.push_back(UsernameInput(p, s, Color::ColorID::BLACK));
 }

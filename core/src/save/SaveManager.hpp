@@ -22,6 +22,7 @@ class SaveManager {
         SaveManager() = default;
         void loadSaves();
         void saveGame(const IGameModule *game, const std::string &username);
+        const save_t *getSave(const std::string &gameName) const;
     private:
         void loadSave(const std::string &path);
         bool shouldSave(const IGameModule *game) const;

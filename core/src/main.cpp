@@ -1,7 +1,10 @@
 #include <iostream>
 #include <memory>
+#include <thread>
 #include "logger/Logger.hpp"
 #include "ArcadeCore.hpp"
+
+#define FRAME_DELAY_MS 10
 
 void handle_events(ArcadeCore &core, IGameModule *game, GUI *gui)
 {
@@ -44,6 +47,7 @@ int arcade_loop(ArcadeCore &ac)
             arcade_play(ac, nullptr, mainGui);
         else
             arcade_play(ac, ac.getGame(), mainGui);
+        std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_DELAY_MS));
     }
     return 0;
 }
