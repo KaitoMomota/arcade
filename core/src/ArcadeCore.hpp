@@ -2,12 +2,13 @@
     #define ARCADECORE_HPP_
 
     #define LIBRARY_FOLDER "lib"
+    #define DEFAULT_LIBRARY LIBRARY_FOLDER "/arcade_sdl2.so"
 
-    #define NO_ARGS "Need to specify the graphical library to start the arcade" \
-        " core with. ./arcade <library_path>"
+    #define NO_LIBRARY "No graphical library found to start the arcade" \
+        " core with, aborting.."
     #define TOO_MUCH_ARGS "You specified too much arguments, you only need to" \
         " specify the graphical library you want to run with." \
-        " ./arcade <library_path>"
+        " ./arcade [library_path]"
     #define BAD_LAUNCH_TIME_GRAPHICAL_LIBRARY "Specified graphical library" \
         " to start the arcade core with was erroneous, aborting.."
     #define COULD_NOT_LOAD_MINIMUM "Loader could not load the required " \
@@ -16,7 +17,7 @@
     #define LAUNCH_TIME_GRAPHICAL_LIBRARY_IS_GAME "Specified graphical " \
         " to start the arcade core with was a game module, specify a " \
         " graphical module, aborting.."
-    #define FOUND_LAUNCH_TIME_LIBRARY "Found specified launch library"
+    #define FOUND_LAUNCH_TIME_LIBRARY "Found launch library"
 
     #include "IDisplayModule.hpp"
     #include "IGameModule.hpp"
