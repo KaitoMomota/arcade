@@ -1,6 +1,6 @@
 ROOT	:= $(shell 'pwd')
 
-GAME_LIST	:= minesweeper
+GAME_LIST	:= minesweeper invaders
 DISPLAY_LIST	:= sdl2 ncurses allegro5
 
 CORE_DIR	:= core
