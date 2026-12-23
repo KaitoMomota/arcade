@@ -13,7 +13,7 @@ LDFLAGS	+=
 CPPFLAGS	+= $(INCLUDES)
 
 $(NAME): $(OBJ)
-	$(CC) -shared $(CFLAGS) $(LDFLAGS) -o $@ $^
+	$(CC) -shared $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 %.o:	%.cpp
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
