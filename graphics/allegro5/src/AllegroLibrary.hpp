@@ -24,6 +24,8 @@ class AllegroLibrary : public ADisplayModule {
         const Plugin &getPlugin() const;
     private:
         void toggleEvents();
+        void updateView();
+        bool toGrid(float x, float y, Position &position) const;
         const std::unordered_map<int, ArcadeKey> keyMap = {
             { ALLEGRO_KEY_A, ArcadeKey::A },
             { ALLEGRO_KEY_B, ArcadeKey::B },
@@ -103,6 +105,9 @@ class AllegroLibrary : public ADisplayModule {
         Plugin pl;
         int width;
         int height;
+        bool resized = false;
+        ALLEGRO_TRANSFORM view;
+        ALLEGRO_TRANSFORM inverseView;
 };
 
 #endif /* !ALLEGROLIBRARY_HPP_ */

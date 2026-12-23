@@ -11,25 +11,32 @@ void SDLLibrary::init(int x, int y)
     SDL_Init(SDL_INIT_EVENTS);
     IMG_Init(IMG_INIT_PNG);
     TTF_Init();
-    this->dsp = SDL_CreateWindow("SDL2",  SDL_WINDOWPOS_CENTERED,  SDL_WINDOWPOS_CENTERED, x, y, 0);
+    this->dsp = SDL_CreateWindow("SDL2",  SDL_WINDOWPOS_CENTERED,  SDL_WINDOWPOS_CENTERED, x, y, SDL_WINDOW_RESIZABLE);
     this->renderer = SDL_CreateRenderer(this->dsp, -1, SDL_RENDERER_ACCELERATED);
     this->width = x;
     this->height = y;
+    this->resized = false;
+    SDL_RenderSetLogicalSize(this->renderer, x, y);
 }
 
 void SDLLibrary::setWindowSize(int x, int y)
 {
     if (this->width == x && this->height == y)
         return;
-    SDL_SetWindowSize(this->dsp, x, y);
-    SDL_SetWindowPosition(this->dsp, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+    if (!this->resized) {
+        SDL_SetWindowSize(this->dsp, x, y);
+        SDL_SetWindowPosition(this->dsp, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+    }
+    SDL_RenderSetLogicalSize(this->renderer, x, y);
     this->width = x;
     this->height = y;
 }
 
 void SDLLibrary::clear()
 {
-    SDL_SetRenderDrawColor(this->renderer, 0, 0, 0, 255);
+    Color::color_t &m = this->_colorPaletteMap[Color::BACKGROUND];
+
+    SDL_SetRenderDrawColor(this->renderer, m.r, m.g, m.b, 255);
     SDL_RenderClear(this->renderer); 
 }
 
@@ -58,7 +65,7 @@ void SDLLibrary::draw(const Text &text)
     Text x = text;
     int textWidth = 0;
     int textHeight = 0;
-    x.getTransform().getSize().setY(x.getTransform().getSize().getY() * this->_gridSize.second);
+    x.getTransform().getSize().setY(x.getTransform().getSize().getY() * this->height / this->_gridSize.second);
     TTF_Font *f = this->cache.cacheFont(x, renderer);
     Color::color_t &m = this->_colorPaletteMap[text.getColor()];
     SDL_Color textColor = {m.r, m.g, m.b, m.a};
@@ -96,7 +103,20 @@ void SDLLibrary::draw(const Rectangle &rectangle)
     if (rectangle.isFilled())
         SDL_RenderFillRect(renderer, &rect);
     else
-        SDL_RenderDrawRect(renderer, &rect);
+        this->drawOutline(rect);
+}
+
+void SDLLibrary::drawOutline(SDL_Rect rect)
+{
+    for (int i = 0; i < OUTLINE_WIDTH; i++) {
+        SDL_RenderDrawRect(this->renderer, &rect);
+        rect = {rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2};
+    }
+}
+
+bool SDLLibrary::isInside(int x, int y) const
+{
+    return x >= 0 && y >= 0 && x < this->width && y < this->height;
 }
 
 void SDLLibrary::display()
@@ -128,12 +148,16 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
     while (SDL_PollEvent(&e)) {
         switch (e.type) {
             case SDL_MOUSEBUTTONDOWN:
+                if (!this->isInside(e.button.x, e.button.y))
+                    break;
                 toReturn.push(new MouseButtonPressedEvent(e.button.button == SDL_BUTTON_LEFT ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
                     (e.button.x * this->_gridSize.first) / this->width,
                     (e.button.y * this->_gridSize.second) / this->height));
                 break;
             case SDL_MOUSEBUTTONUP:
+                if (!this->isInside(e.button.x, e.button.y))
+                    break;
                 toReturn.push(new MouseButtonReleasedEvent(e.button.button == SDL_BUTTON_LEFT ?
                     ArcadeMouseButton::MOUSE1 : ArcadeMouseButton::MOUSE2,
                     (e.button.x * this->_gridSize.first) / this->width,
@@ -148,6 +172,8 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
                     (e.key.keysym)));
                 break;
             case SDL_MOUSEMOTION:
+                if (!this->isInside(e.motion.x, e.motion.y))
+                    break;
                 toReturn.push(new MouseMoveEvent(Position(
                     (e.motion.x * this->_gridSize.first) / this->width,
                     (e.motion.y * this->_gridSize.second) / this->height)));
@@ -156,8 +182,10 @@ std::queue<IEvent *> SDLLibrary::pollEvents()
                 toReturn.push(new WindowClosedEvent());
                 break;
             case SDL_WINDOWEVENT:
-                if (e.window.event == SDL_WINDOWEVENT_RESIZED)
-                    toReturn.push(new WindowResizeEvent(Size(e.window.data1, e.window.data2)));
+                if (e.window.event != SDL_WINDOWEVENT_RESIZED)
+                    break;
+                this->resized = e.window.data1 != this->width || e.window.data2 != this->height;
+                toReturn.push(new WindowResizeEvent(Size(e.window.data1, e.window.data2)));
                 break;
         }
     }

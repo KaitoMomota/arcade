@@ -7,6 +7,8 @@
     #include "SDLCache.hpp"
     #include "ADisplayModule.hpp"
 
+    #define OUTLINE_WIDTH 4
+
 class SDLLibrary : public ADisplayModule {
     public:
         SDLLibrary();
@@ -25,6 +27,8 @@ class SDLLibrary : public ADisplayModule {
         ArcadeKey getArcadeKeyByKeysym(const SDL_Keysym &keysym);
         const Plugin &getPlugin() const;
     private:
+        void drawOutline(SDL_Rect rect);
+        bool isInside(int x, int y) const;
         const std::unordered_map<int, ArcadeKey> keyMap = {
             { SDL_SCANCODE_A, ArcadeKey::A },
             { SDL_SCANCODE_B, ArcadeKey::B },
@@ -104,6 +108,7 @@ class SDLLibrary : public ADisplayModule {
         Plugin pl = Plugin("SDL", "2", "KaitoMomota", "");
         int width;
         int height;
+        bool resized = false;
 };
 
 #endif /* !SDLLIBRARY_HPP_ */
