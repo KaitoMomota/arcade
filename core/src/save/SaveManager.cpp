@@ -1,9 +1,9 @@
 #include <filesystem>
 #include <cstring>
-#include "../utils/FileUtils.hpp"
-#include "../logger/Logger.hpp"
+#include "utils/FileUtils.hpp"
+#include "logger/Logger.hpp"
 #include "IGameModule.hpp"
-#include "SaveManager.hpp"
+#include "save/SaveManager.hpp"
 
 void SaveManager::loadSaves()
 {

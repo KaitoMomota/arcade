@@ -10,7 +10,7 @@ OBJ	:= $(SRC:.cpp=.o)
 
 CC	:= g++
 CFLAGS	+= -fPIC -std=c++20 -Wall -Wextra
-CPPFLAGS	+= -MMD -I .
+CPPFLAGS	+= -MMD -I src
 LDFLAGS	+=
 CPPFLAGS	+= $(INCLUDES)
 

@@ -1,10 +1,10 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
-#include "../ArcadeCore.hpp"
-#include "ArcadeMainGUI.hpp"
-#include "../logger/Logger.hpp"
-#include "components/ModuleSelectionButton.hpp"
+#include "ArcadeCore.hpp"
+#include "gui/ArcadeMainGUI.hpp"
+#include "logger/Logger.hpp"
+#include "gui/components/ModuleSelectionButton.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
@@ -17,7 +17,7 @@ ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
     });
 }
 
-#include "GuiAssets.hpp"
+#include "gui/GuiAssets.hpp"
 
 static void initAsset(const Asset &asset)
 {

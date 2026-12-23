@@ -1,10 +1,10 @@
 #include <fstream>
 #include <memory>
-#include "../logger/Logger.hpp"
+#include "logger/Logger.hpp"
 #include "IDisplayModule.hpp"
 #include "IGameModule.hpp"
-#include "../utils/FileUtils.hpp"
-#include "ArcadeLoader.hpp"
+#include "utils/FileUtils.hpp"
+#include "loader/ArcadeLoader.hpp"
 
 static bool isSameLibrary(const std::filesystem::path &a, const std::filesystem::path &b)
 {

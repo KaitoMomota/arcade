@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <filesystem>
 
-#include "assets/minecraft_ttf.h"
+#include "gui/assets/minecraft_ttf.h"
 
 struct Asset {
     std::filesystem::path path;

@@ -3,7 +3,7 @@
 
 #include <map>
 #include <string>
-#include "../render_obj/Objects.hpp"
+#include "Objects.hpp"
 
 template<typename TSprite, typename TFont>
 class CacheManager {

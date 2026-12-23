@@ -1,7 +1,7 @@
 #ifndef ARCADELOADER_HPP_
     #define ARCADELOADER_HPP_
 
-    #include "Loadable.hpp"
+    #include "loader/Loadable.hpp"
     #include "IModule.hpp"
     #include <vector>
 

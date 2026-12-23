@@ -2,9 +2,9 @@
     #define ARCADEMAINGUI_HPP_
 
     #include "GUI.hpp"
-    #include "components/ModuleSelectionButton.hpp"
-    #include "components/UsernameInput.hpp"
-    #include "../loader/ArcadeLoader.hpp"
+    #include "gui/components/ModuleSelectionButton.hpp"
+    #include "gui/components/UsernameInput.hpp"
+    #include "loader/ArcadeLoader.hpp"
 
     #define INJECT_KEY ArcadeKey::RETURN
     #define GUI_MENU_KEY ArcadeKey::ESCAPE

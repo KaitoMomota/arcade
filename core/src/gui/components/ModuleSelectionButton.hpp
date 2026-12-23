@@ -1,7 +1,7 @@
 #ifndef MODULESELECTIONBUTTON_HPP_
     #define MODULESELECTIONBUTTON_HPP_
 
-    #include "../GUIButton.hpp"
+    #include "gui/GUIButton.hpp"
     #include "IModule.hpp"
 
 class ModuleSelectionButton : public GUIButton {

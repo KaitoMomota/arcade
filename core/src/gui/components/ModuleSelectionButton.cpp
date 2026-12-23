@@ -1,4 +1,4 @@
-#include "ModuleSelectionButton.hpp"
+#include "gui/components/ModuleSelectionButton.hpp"
 
 ModuleSelectionButton::ModuleSelectionButton(IModule *m, const Position &pos,
     const Size &size, Color::ColorID color, int index)  : GUIButton(pos, size, m->getPlugin().getName() + "-" + m->getPlugin().getVersion(), color)

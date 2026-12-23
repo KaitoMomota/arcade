@@ -1,5 +1,5 @@
 #include <iostream>
-#include "GUIButton.hpp"
+#include "gui/GUIButton.hpp"
 
 GUIButton::GUIButton(const Position &pos, const Size &size, const std::string &text, Color::ColorID color)
 {

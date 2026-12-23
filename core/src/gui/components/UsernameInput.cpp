@@ -1,5 +1,5 @@
 #include <iostream>
-#include "UsernameInput.hpp"
+#include "gui/components/UsernameInput.hpp"
 
 UsernameInput::UsernameInput(const Position &pos, const Size &size, Color::ColorID color)
 {

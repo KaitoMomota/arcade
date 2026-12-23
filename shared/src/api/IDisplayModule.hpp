@@ -7,7 +7,7 @@
 #include "Objects.hpp"
 #include "Events.hpp"
 
-#include "../render_obj/Color.hpp"
+#include "Color.hpp"
 
 /**
  * @class IDisplayModule
