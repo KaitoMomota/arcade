@@ -8,13 +8,19 @@
 Minesweeper::Minesweeper()
 {
     init();
+    events.on<MouseButtonPressedEvent>([this](const MouseButtonPressedEvent &event) {
+        const Position &pos = event.getPosition();
+
+        if (event.getButton() == ArcadeMouseButton::MOUSE1)
+            this->manageLeftClick(pos.getX(), pos.getY());
+        else
+            this->manageRightClick(pos.getX(), pos.getY());
+    });
 }
 
 void Minesweeper::init()
 {
     game = MinesweeperGame(20, 20, 100);
-    _listeners.clear();
-    _listeners.push_back(game.getListener());
 }
 
 void Minesweeper::run(IDisplayModule &dsp)

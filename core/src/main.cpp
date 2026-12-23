@@ -1,11 +1,25 @@
 #include <iostream>
+#include <memory>
 #include "logger/Logger.hpp"
 #include "ArcadeCore.hpp"
 
+void handle_events(ArcadeCore &core, IGameModule *game, GUI *gui)
+{
+    std::queue<IEvent *> events = core.getDisplay()->pollEvents();
+
+    while (!events.empty()) {
+        std::unique_ptr<IEvent> event(events.front());
+
+        events.pop();
+        if (game)
+            game->getEventManager().emit(*event);
+        gui->getEventManager().emit(*event);
+    }
+}
+
 void arcade_play(ArcadeCore &core, IGameModule *game, GUI *gui)
 {
-    core.getEventManager().pollEvents(core.getDisplay());
-    core.getEventManager().transmitEvents(gui, game);
+    handle_events(core, game, gui);
     if (!core.isRunning())
         return;
     core.getDisplay()->clear();

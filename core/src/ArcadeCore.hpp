@@ -18,7 +18,6 @@
         " graphical module, aborting.."
     #define FOUND_LAUNCH_TIME_LIBRARY "Found specified launch library"
 
-    #include "EventManager.hpp"
     #include "IDisplayModule.hpp"
     #include "IGameModule.hpp"
     #include "loader/ArcadeLoader.hpp"
@@ -54,14 +53,8 @@ class ArcadeCore {
         }
 
         void setGame(IGameModule *game) {
-            GUI *gui = dynamic_cast<GUI *>(game);
-
             this->resetGame();
             this->currentGame = game;
-            if (gui)
-                eventManager.registerGuiListeners(gui);
-            else
-                eventManager.registerGameListeners(game);
             game->init();
         }
 
@@ -112,10 +105,7 @@ class ArcadeCore {
         }
 
         void resetGame() {
-            if (this->currentGame && !dynamic_cast<GUI *>(this->currentGame)) {
-                this->eventManager.unregisterGameListeners(this->currentGame);
-                this->saveGame();
-            }
+            this->saveGame();
             this->currentGame = nullptr;
         }
 
@@ -153,10 +143,6 @@ class ArcadeCore {
             return this->currentDisplay;
         }
 
-        EventManager &getEventManager() {
-            return this->eventManager;
-        }
-
         ArcadeMainGUI *getMainGUI() {
             return this->mainGui;
         }
@@ -165,7 +151,6 @@ class ArcadeCore {
         bool running = true;
         std::string username = "";
         ArcadeMainGUI *mainGui = new ArcadeMainGUI(this);
-        EventManager eventManager;
         ArcadeLoader l;
         SaveManager saveManager;
         IGameModule *currentGame = nullptr;

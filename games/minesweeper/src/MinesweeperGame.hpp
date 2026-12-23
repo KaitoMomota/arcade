@@ -7,8 +7,6 @@
 #include "CellManager.hpp"
 #include "Color.hpp"
 #include "IDisplayModule.hpp"
-#include "Listener.hpp"
-#include "MinesweeperListener.hpp"
 
 static const std::time_t DEFAULT_REMAINING_TIME = 1200;
 
@@ -30,7 +28,6 @@ public:
     void checkWin();
     void manageLeftClick(std::size_t x, std::size_t y);
     void manageRightClick(std::size_t x, std::size_t y);
-    Listener *getListener() { return &_listener; }
 
     void draw(IDisplayModule &dsp);
 protected:
@@ -47,7 +44,6 @@ private:
     std::size_t _flagCount = 0;
     bool _firstMove = true;
     Status _state = INGAME;
-    MinesweeperListener _listener;
     std::size_t _score = 0;
     std::vector<Color::ColorID> _losingColorArr = {
         Color::YELLOW, Color::RED, Color::PURPLE

@@ -13,7 +13,7 @@ The classes are documented here: [kaitomomota.github.io/arcade](https://kaitomom
 | Core, menu, SDL2, Allegro 5 | [KaitoMomota](https://github.com/KaitoMomota) |
 | Minesweeper, ncurses | [ManiGillier](https://github.com/ManiGillier) |
 
-The interfaces in `shared/` were designed with another team, so their games and graphics libraries can run on our core and ours on theirs.
+The first version of the interfaces in `shared/` was designed with another team, so we could run their games on our core and they could run ours.
 
 ## Build
 
@@ -46,6 +46,13 @@ Each library exports one C function, `getGraphics` or `getGame`. The core opens 
 
 Games draw sprites, texts and rectangles on a grid, never in pixels. Each graphics library converts the grid to its own window, that is why the same game works in a terminal.
 
-Events go the other way: the library creates them, and each event calls the right method of the listeners registered by the game.
+Events go the other way: the library creates them and the core sends them to the game. A game registers a function for each type of event it needs:
+
+```cpp
+events.on<KeyPressedEvent>([this](const KeyPressedEvent &event) {
+    if (event.getKey() == ArcadeKey::SPACE)
+        this->jump();
+});
+```
 
 To add your own game or library, read [ADD_CONTENT.md](doc/ADD_CONTENT.md).

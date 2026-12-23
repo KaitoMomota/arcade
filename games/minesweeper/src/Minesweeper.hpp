@@ -5,7 +5,6 @@
 #include "IGameModule.hpp"
 #include "IModule.hpp"
 #include "MinesweeperGame.hpp"
-#include "MinesweeperListener.hpp"
 
 typedef std::pair<std::size_t, std::size_t> gridSize_t;
 typedef std::map<Color::ColorID, Color::color_t> colorPalette_t;
@@ -18,7 +17,6 @@ public:
     void run(IDisplayModule &dsp);
     std::pair<std::size_t, std::size_t> getGridSize() { return _gridSize; }
     std::map<Color::ColorID, Color::color_t> getColorPalette()  { return _palette; };
-    std::vector<Listener *> &getGameListeners() { return _listeners; }
     int getScore() const;
     void setBestScore(int score);
     const Plugin &getPlugin() const { return pl; }
@@ -37,7 +35,6 @@ private:
         {Color::GREEN, {0, 255, 0, 255}},
         {Color::RED, {255, 0, 0, 255}},
     };
-    std::vector<Listener *> _listeners = {};
 
     MinesweeperGame game;
 };

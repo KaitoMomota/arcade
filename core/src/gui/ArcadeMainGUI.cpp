@@ -5,32 +5,16 @@
 #include "ArcadeMainGUI.hpp"
 #include "../logger/Logger.hpp"
 #include "components/ModuleSelectionButton.hpp"
-#include "events/MainGUICursorListener.hpp"
-#include "events/MainGUIDirectionListener.hpp"
-#include "events/MainGUIInjectListener.hpp"
-#include "events/MainGUIVisibilityListener.hpp"
-#include "events/WindowCloseCoreListener.hpp"
-#include "events/CoreRestartGameListener.hpp"
-#include "events/CoreHotswitchListener.hpp"
-#include "events/InputBoxListener.hpp"
 
 ArcadeMainGUI::ArcadeMainGUI(ArcadeCore *core)
 {
     this->core = core;
-    this->l.push_back(new MainGUICursorListener());
-    this->l.push_back(new MainGUIDirectionListener());
-    this->l.push_back(new MainGUIInjectListener());
-    this->l.push_back(new MainGUIVisibilityListener());
-    this->l.push_back(new WindowCloseCoreListener());
-    this->l.push_back(new CoreRestartGameListener());
-    this->l.push_back(new CoreHotswitchListener());
-    this->l.push_back(new InputBoxListener());
-}
-
-ArcadeMainGUI::~ArcadeMainGUI()
-{
-    for (Listener *listener : this->l)
-        delete listener;
+    this->events.on<KeyPressedEvent>([this](const KeyPressedEvent &event) {
+        this->onKeyPressed(event.getKey());
+    });
+    this->events.on<WindowClosedEvent>([this](const WindowClosedEvent &) {
+        this->destroy();
+    });
 }
 
 #include "GuiAssets.hpp"
@@ -89,11 +73,6 @@ std::map<Color::ColorID, Color::color_t> ArcadeMainGUI::getColorPalette()
     return this->colorPalette;
 }
 
-std::vector<Listener *> &ArcadeMainGUI::getGameListeners()
-{
-    return l;
-}
-
 const Plugin &ArcadeMainGUI::getPlugin() const
 {
     return pl;
@@ -109,19 +88,75 @@ int ArcadeMainGUI::getScore() const
     return 0;
 }
 
-std::vector<ModuleSelectionButton> &ArcadeMainGUI::getGraphicalButtons()
+void ArcadeMainGUI::onKeyPressed(ArcadeKey key)
 {
-    return this->graphicals;
+    if (key == QUIT_KEY)
+        this->destroy();
+    else if (key == GUI_MENU_KEY) {
+        this->setVisible(true);
+        this->update();
+    } else if (this->isVisible())
+        this->onMenuKey(key);
+    else
+        this->onGameKey(key);
 }
 
-std::vector<ModuleSelectionButton> &ArcadeMainGUI::getGameButtons()
+void ArcadeMainGUI::onMenuKey(ArcadeKey key)
 {
-    return this->games;
+    switch (key) {
+        case ArcadeKey::UP:
+            this->moveCursor(-1);
+            break;
+        case ArcadeKey::DOWN:
+            this->moveCursor(1);
+            break;
+        case ArcadeKey::LEFT:
+            this->direction = CursorDirection::LEFT;
+            break;
+        case ArcadeKey::RIGHT:
+            this->direction = CursorDirection::RIGHT;
+            break;
+        case INJECT_KEY:
+            this->inject();
+            break;
+        default:
+            this->onInputKey(key);
+    }
 }
 
-std::vector<UsernameInput> &ArcadeMainGUI::getTextInputs()
+void ArcadeMainGUI::onInputKey(ArcadeKey key)
 {
-    return this->inputs;
+    for (UsernameInput &input : this->inputs) {
+        if (key == ArcadeKey::COMMA)
+            input.toggleCaps();
+        else if (key == ArcadeKey::BACKSPACE)
+            input.removeCharacter();
+        else
+            input.addCharacter(key);
+    }
+}
+
+void ArcadeMainGUI::onGameKey(ArcadeKey key)
+{
+    if (key == ArcadeKey::R)
+        this->restartGame();
+    if (key == ArcadeKey::F1)
+        this->jumpNextGraphicalModule();
+    if (key == ArcadeKey::F2)
+        this->jumpNextGameModule();
+}
+
+void ArcadeMainGUI::moveCursor(int offset)
+{
+    bool isLeft = this->direction == CursorDirection::LEFT;
+    std::vector<ModuleSelectionButton> &btns = isLeft ? this->graphicals : this->games;
+    std::size_t &cursor = isLeft ? this->graphicalCursor : this->gameCursor;
+
+    if (cursor + offset >= btns.size())
+        return;
+    btns[cursor].setColor(Color::ColorID::PURPLE);
+    cursor += offset;
+    btns[cursor].setColor(Color::ColorID::RED);
 }
 
 void ArcadeMainGUI::drawBackground(IDisplayModule &dsp)
@@ -164,7 +199,7 @@ void ArcadeMainGUI::restartGame()
 
 void ArcadeMainGUI::jumpNextGraphicalModule()
 {
-    std::vector<ModuleSelectionButton> &btns = this->getGraphicalButtons();
+    std::vector<ModuleSelectionButton> &btns = this->graphicals;
     if (btns.size() < 1)
         return;
     this->graphicalCursor = graphicalCursor + 1 >= btns.size() ? 0 : graphicalCursor + 1;
@@ -173,7 +208,7 @@ void ArcadeMainGUI::jumpNextGraphicalModule()
 
 void ArcadeMainGUI::jumpNextGameModule()
 {
-    std::vector<ModuleSelectionButton> &btns = this->getGameButtons();
+    std::vector<ModuleSelectionButton> &btns = this->games;
     if (btns.size() < 1)
         return;
     this->gameCursor = gameCursor + 1 >= btns.size() ? 0 : gameCursor + 1;

@@ -4,11 +4,11 @@
 #include "IModule.hpp"
 #include "Inputs.hpp"
 #include "Color.hpp"
+#include "EventManager.hpp"
 #include <vector>
 #include <map>
 
 class IDisplayModule;
-class Listener;
 
 class IGameModule : public IModule {
 public:
@@ -39,10 +39,10 @@ public:
     virtual std::map<Color::ColorID, Color::color_t> getColorPalette() = 0;
 
     /**
-     * @brief Return the list of listeners
-     * Will be used to dispatch the events to those listeners.
+     * @brief Return the event manager of this game
+     * The core emits on it every event sent by the graphics library
      */
-    virtual std::vector<Listener *> &getGameListeners() = 0;
+    const EventManager &getEventManager() const { return this->events; }
 
     /**
      * @brief Get the score when changing game
@@ -55,6 +55,8 @@ public:
      * Will be used to allow the game to show the best score done
      */
     virtual void setBestScore(int score) = 0;
+protected:
+    EventManager events;
 };
 
 #endif /* !IGAMEMODULE_HPP_ */
