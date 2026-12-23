@@ -4,6 +4,10 @@ A small arcade platform in C++20. The core knows nothing about the games or the 
 
 ![Demo](doc/demo.gif)
 
+The same game in a terminal with ncurses:
+
+![Demo with ncurses](doc/demo_ncurses.gif)
+
 The classes are documented here: [kaitomomota.github.io/arcade](https://kaitomomota.github.io/arcade/)
 
 ## Team
@@ -31,7 +35,8 @@ The other libraries are `lib/arcade_allegro5.so` and `lib/arcade_ncurses.so`.
 
 | Key | |
 | --- | --- |
-| Arrows, `Enter` | choose a library and a game in the menu |
+| Arrows, `Enter` or mouse | choose a game and a library in the menu |
+| Letters, `Backspace` | change the player name in the menu |
 | `F1` | next graphics library |
 | `F2` | next game |
 | `R` | restart the game |
@@ -44,7 +49,7 @@ In the minesweeper, left click reveals a cell and right click puts a flag.
 
 Each library exports one C function, `getGraphics` or `getGame`. The core opens the file with `dlopen`, looks for these symbols and gets an `IDisplayModule` or an `IGameModule`.
 
-Games draw sprites, texts and rectangles on a grid, never in pixels. Each graphics library converts the grid to its own window, that is why the same game works in a terminal.
+Games draw sprites, texts and rectangles on a grid, never in pixels. Each graphics library converts the grid to its own window, that is why the same game works in a terminal. The menu is drawn the same way and fits in a 80x24 terminal.
 
 Events go the other way: the library creates them and the core sends them to the game. A game registers a function for each type of event it needs:
 
